@@ -1,59 +1,14 @@
-## Authentication
+## Getting Started with the VirtualCare API
 
-### API Credentials
+In general, the VirtualCare API is a RESTful system that uses JSON for data transmission. It uses both a set of developer credentials and an access token generated for a user account to operate on data in the system.
 
-API credentials consist of a unique identifier and an SHA1 hash. The values must be passed in your requests via custom HTTP headers **X-Developer-Id** and **X-Api-Key**. These will be provided by SnapMD developers. You will begin with sandbox keys, and be provided with separate production keys when your app is approved.
+### Communicating with the API
 
-### Tokens
+When you send requests to the VirtualCare API, you will need to provide your assigned developer ID and API access key to verify your access. These are sent to our API via the headers `X-Developer-Id` and `X-Api-Key`. The values for these are assigned when you sign up for the API program. For most actions, you will also need to send an OAuth 2.0 Bearer token gained by logging in as an authorized user. You can find out how to gain this token in the discussion on our API utility functions.
 
-Authentication in the API is handled through OAuth2 bearer token authentication. To retrieve 
-a token, you POST a login resource to the API. Any activity on behalf of a user must use this method of authentication.
+*Note:* You will be assigned test keys for our "sandbox" environment initially. This environment allows you to experiment and develop your solution against test data. When you are ready, we will certify your implementation and issue production credentials.
 
-### POST /v2/account/token
 
-    POST http://snap.local/api/v2/account/token HTTP/1.1
-    User-Agent: Fiddler
-    Host: snap.local
-    Content-Type: application/json
-    X-Developer-Id: ******
-    X-Api-Key: ******
+### API Reference
 
-    { 
-      'userTypeId': 1, // 1: patient/customer, 2: clinician/admin
-      'hospitalId' : 1,
-      'email' : <email>,
-      'password' : <password>
-    }
-	
-The response payload is
-	
-    {
-      "data": [
-        {
-          "access_token": <token>
-        }
-      ],
-      "total": 1
-    }
-
-### GET /api/hello
-
-We have our version of Hello World to verify proper setup.
-
-Request: 
-
-    GET /api/hello  HTTP/1.1
-    User-Agent: Fiddler
-    Host: snap.local
-    Content-Type: application/json
-    Authorization: Bearer ***********
-    X-Developer-Id: ******
-    X-Api-Key: ******
-
-The value of "hello" is the username associated with the token; Response body:
-
-	{ "hello" : string } 
-
-### API Call Documentation
-
-Documentation for individual APIs can be found at https://sandbox.connectedcare.md/api/help
+While we feel that 90% of our customer's needs will be documented here, we also offer a full [API Reference](https://sandbox.connectedcare.md/api/help) for our clients. Please note that while we can provide support for the "core" API demonstrated here on the wiki, API calls documented in the reference and not here are considered part of our "extended" API, which is supported only on a best-effort basis.
