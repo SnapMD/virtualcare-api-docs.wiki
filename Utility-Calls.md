@@ -1,6 +1,6 @@
 The following calls are important to the usage of the API and are either required by other calls or do not fit into another category.
 
-## Authorization Tokens
+## <a name="authToken"></a>Authorization Tokens
 To manipulate data via the API, you need to provide a valid authorization token. The use of the token follows [OAuth 2.0 Bearer Token](https://tools.ietf.org/html/rfc6750) conventions.
 
 This API call will log in a specified user and return an access token that should then be provided in the API call headers. The token is normally valid for a 24 hour period from generation, but your code should not depend on this exact timing. You should not store this token in any kind of persistent storage on your side, as it acts as username and password for any calls and is sensitive data.
@@ -45,7 +45,7 @@ X-Api-Key: ****
 }
 ```
 
-## Hello Test
+## <a name="hello"></a>Hello Test
 
 To test your use of the bearer token works and that the API system is functioning properly, we offer a "hello" endpoint. If you run into any issues when using the API, you can use this to verify your token and API key are valid.
 
@@ -71,11 +71,11 @@ Authorization: Bearer ****
 }
 ```
 
-## Get Timezones
+## <a name="getTz"></a>Get Timezones
 
 In some calls, we use or require a numeric ID for a timezone. You can match this ID up with the user's timezone by making this request.
 
-To use this endpoint, make a get request to `/api/timezone`. There are no special parameters to use this call, just make sure the correct headers are in place for your request.
+To use this endpoint, make a get request to `/api/timezone`. There are no special parameters to use this call, just make sure the correct headers are in place for your request. The response back is an array of objects with the time zone's ID in the VCM system as `id` and a descriptive name of the timezone in English as `name`.
 
 *Note:* You do not need to pass an authentication header to get this list.
 

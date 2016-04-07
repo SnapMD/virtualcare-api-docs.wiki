@@ -1,6 +1,6 @@
 There are many things you can do with patients and the below calls should cover most of what you need to get users into our system and manage them. You'll need to be logged in as a clinician or admin with the correct roles in order to use these calls.
 
-## Checking For Patient By E-Mail Address
+## <a name="userCheck"></a>Checking For Patient By E-Mail Address
 Before creating a patient or trying to manipulate a patient, it is very helpful to verify that they aren't already in the system. We identify accounts based on the e-mail address they use for login.
 
 To use this endpoint, make a get request to `v2/admin/patients`. Include the query string value `email` with the e-mail address you are checking. If a patient is found, their basic profile information is returned. If the patient does not exist, an error message is returned indicating such.
@@ -42,7 +42,7 @@ X-Api-Key: ****
 "Patient user not found."
 ```
 
-## User Details
+## <a name="userDetails"></a>User Details
 For some calls, like making a patient inactive, you'll need more detail than the basic check call returns. For this situation, you can request full detail for a patient's profile.
 
 To use this endpoint, make a get request to `v2/admin/patients/onboardDetail`. Include the query string value `email` with the e-mail address you are checking. If a patient is found, extended details are returned for the account associated with the e-mail address. If the patient does not exist, an error message is returned indicating such.
