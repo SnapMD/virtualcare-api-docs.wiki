@@ -79,3 +79,60 @@ X-Api-Key: ****
   }
 }
 ```
+
+
+## <a name="userCreate"></a>Creating a Patient
+For a patient to have a consultation on the VCM system, they must have an account on it. If you have confirmed that the patient isn't in our system, you can create an account for them with the following call.
+
+To create a user, you will need to post a JSON request to `/api/v2/admin/patients` with the following parameters:
+
+* firstName - (string) The patient's first name
+* lastName - (string) The patient's last (family) name
+* email - (string) The e-mail address for the user. This will be their login
+* dob - (string) An [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date representing the patient's date of birth
+* address - (string) The address of the patient
+* countryId - (integer) The ID of the country where the user resides. You can find a list of country IDs with the [Utility-Calls#getCountry](Get Country) API call
+* timeZoneId - (integer) The ID of the timezone for the user. You can find a list of timezones with the [Utility-Calls#getTz](Get Timezone) API call
+* mobileNumberWithCountryCode - (string) The user's mobile number (used for SMS appointment reminders)
+* gender - (character) Either M for male or F for female
+
+You will get back a JSON response with a success message and the user's patient ID if the creation was a success.
+
+Note that you must provide a bearer authentication token for a user that has permission to create users.
+
+### Example:
+
+The following example shows the creation of a patient and a successful response.
+
+#### Request
+```json
+POST https://sandbox.connectedcare.md/api/v2/admin/patients
+
+X-Developer-Id: ****
+Authorization: Bearer ****
+X-Api-Key: ****
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "jdoe@example.com",
+  "dob": "1981-12-10T10:01:01Z",
+  "address": "121 W Lexington Dr, Glendale, CA 91203",
+  "countryId": 1,
+  "timeZoneId": 83,
+  "mobileNumberWithCountryCode": "+1-555-555-4321",
+  "gender": "M"
+}
+```
+
+#### Response
+```json
+{
+  "data": [
+    {
+      "patientId": 3338
+    }
+  ],
+  "message": "Success"
+}
+```
