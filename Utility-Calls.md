@@ -109,3 +109,39 @@ X-Api-Key: ****
   "success": true
 }
 ```
+
+## <a name="getCountry"></a>Get Countries and Country Codes
+
+In some calls, we use or require a numeric ID for a country or need to know the country calling code for a phone number. By making this request, you can get both items.
+
+To use this endpoint, make a get request to `/api/countrycode`. There are no special parameters to use this call, just make sure the correct headers are in place for your request. The response back is an array of objects with the country's ID code in the VCM system as `id`, the calling code as `code`, and the English name as `name`.
+
+*Note:* You do not need to pass an authentication header to get this list.
+
+### Example:
+
+The following example shows a test of the country code endpoint.
+
+*Note:* The response has been shortened from the actual response you will get back.
+
+#### Request
+```
+GET https://sandbox.connectedcare.md/api/countrycode
+
+X-Developer-Id: ****
+X-Api-Key: ****
+```
+
+#### Response
+```json
+{
+  "data": [
+    {
+      "id": 1,
+      "code": "+1",
+      "name": "United States"
+    }
+  ],
+  "success": true
+}
+```
