@@ -136,3 +136,25 @@ X-Api-Key: ****
   "message": "Success"
 }
 ```
+
+## <a name="userDelete"></a>Deactivating A Patient
+If you need to remove a patient's access to the VCM system, it's very easy to deactivate their account. Note that you will not remove any data from the system, but rather just render their account inactive. This preserves data that may be required in the future and allows you to re-activate a user should it be needed.
+
+To use this endpoint, make a delete request to `v2/admin/patients/ID` where ID is the patient ID for the user. You can find the patient ID by requesting the [#userDetails](details) for the patient's e-mail address.
+
+If the call is successful, a 204 status code will be returned with no response body. If the ID passed does not exist in the system, a 404 will be returned.
+
+*Note:* Once deactivated, there is currently no way to re-activate a patient via the API directly.
+
+### Example:
+
+The following example shows us deactivating a patient with the ID 3338.
+
+#### Request
+```
+DELETE https://sandbox.connectedcare.md/api/v2/admin/patients/3338
+
+X-Developer-Id: ****
+Authorization: Bearer ****
+X-Api-Key: ****
+```
