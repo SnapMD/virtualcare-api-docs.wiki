@@ -1,159 +1,39 @@
-## SnapMD Single Sign-on (SSO)
+For clients that maintain their own customer login system, we offer the ability to conduct [single sign-on (SSO)](https://en.wikipedia.org/wiki/Single_sign-on) through our system. This will make the use of the VCM system more seamless to patients and enable you more control over who can access consultations.
 
-SnapMD provides JWT (JSON Web Token) authentication via asymmetrical authentication. 
+Our SSO is handled via [JSON Web Token (JWT)](https://en.wikipedia.org/wiki/JSON_Web_Token) using asymmetrical authentication. What this means, is we offer a way for you to log users into our system that is both easy to use and secure. It also is simple enough that it should fit into most systems with minimal work.
 
-### JWT implementation
 
-The architecture of our JWT option is similar to that [used by Zendesk](https://support.zendesk.com/hc/en-us/articles/204279616)
+## Requirements for SSO
 
-You start with a token that looks like this:
+While you don't need to have API access to implement SSO, the VCM system needs to have a matching account for the patient. In practice, this usually means that you will need to create the patient's account via our API. You can find out how that part works with our [patient management examples](Patient-Management).
 
-```JSON
-{
-    "typ": "JWT",
-    "alg": "RS256"
-}.{
-    "unique_name": "Aaron", // not used
-    "email": "aaron.lord@snap.md",
-    "role": "patient",
-    "iss": "flashmd",
-    "aud": "snapmd",
-    "exp": "1445382649"
-};
-```
+When you request for SSO to be setup for your site, we will need the public half of a 2048 bit RSA keypair and the issuer name you will be using in your JWT data. Instructions for these both can be provided when you request SSO be enabled.
 
-This payload is then encrypted using the private key, and appended to a querystring
+The keypair is used for cryptographically signing the JWT data and ensuring that the login request is from your servers. This also prevents an attacker from tampering with the JWT data.
 
-    https://sandbox.connectedcare.md/customer.access?jwt=token_goes_here
-    
-Once you have the querystring, nothing fancy is required, such as a web service call or anything. The customer access handler can be accessed via a regular HTTP GET request through a browser.
+The issuer name is how we match your request to the correct public key we have on file and your site.
 
-### Generating encryption keys
+## Using JWT
 
-Third-party developers will generate their own 2048-bit RSA public/private key pair and provide the *public key* to SnapMD developers who will then activate the account for SSO.  **Please note that the public key needs to be provided in PEM or XML format.**
+For most purposes, we recommend using a JWT library in the programming language your site is using. While it is possible to build the token manually, there is more chance for coding errors to happen. You can find a great list of JWT libraries at [JWT.io](https://jwt.io/#libraries-io). Make sure the library you pick supports RS256 along with signing, and you'll have everything you need for generating the data.
 
-Mac and Linux users can use `ssh-keygen` to generate a key.
+### JWT Requirements
 
-Windows users can generate a new key from Powershell:
+While there are many fields that can be used in JWT, there are only a few required minimum fields that we currently verify. They are as follows:
 
-Instantiate a new RSA instance:
+* email - (string) The e-mail address for the user. This is used to identify the account in the VCM system.
+* role - (string) The role of the user to be logged on. Normally, it will be "patient"
+* iss - (string) The issuer. This should be the issuer name that you verified with SnapMD support when setting up SSO.
+* aud - (string) The audience for this token. It should always be "snapmd".
+* exp - (integer) A timestamp ([UNIX time](https://en.wikipedia.org/wiki/Unix_time)) indicating a time after which the token should be considered invalid. We recommend it be the current time plus 5-15 minutes. You can use longer expiration periods in sandbox for troubleshooting.
 
-    PS C:\projects> $rsa = New-Object System.Security.Cryptography.RSACryptoServiceProvider -ArgumentList 2048
+*Note:* We do not check the referer header or do any source restriction on SSO calls. We verify the token by the cryptographic signature on it. As such, the private key you use for signing must be protected at all times. With it, an attacker can impersonate any patient on your VCM site.
 
-Generate your private key and store it in a safe place:
 
-    PS C:\projects> $rsa.ToXmlString($true)
+### Using the JWT Token String
 
-Generate your public key and send it to SnapMD using the SSO request form in Zendesk:
+Once you feed the data into the JWT library you're using, you'll get back a string of characters. This is the signed token that allows the patient to log in directly.
 
-    PS C:\projects> $rsa.ToXmlString($false)
+You will combine this JWT token with your website address to create the login URL that the user will access. The format is `https://DOMAIN/customer.access?jwt=TOKEN` where "DOMAIN" is the domain for your VCM site and TOKEN is the JWT token you created for the patient.
 
-### C# example
-
-The example below uses the `System.IdentityModel.Tokens` namespace.
-
-```C#
-public virtual string Encode(string name, string email)
-{
-    var handler = new JwtSecurityTokenHandler();
-
-    if (_token == null)
-    {
-        var tk421 = BuildToken(name, email);
-        _token = tk421 as JwtSecurityToken;
-    }
-
-    return handler.WriteToken(_token);
-}
-
-protected override SecurityToken BuildToken(string name, string email)
-{
-    var claimList = new List<Claim>
-    {
-        new Claim(ClaimTypes.Name, name),
-        new Claim(ClaimTypes.Email, email),
-        new Claim(ClaimTypes.Role, "patient")
-    };
-
-    var handler = new JwtSecurityTokenHandler();
-
-    var tk421 = handler.CreateToken(
-
-        subject: new ClaimsIdentity(claimList),
-        signingCredentials:
-            new SigningCredentials(_key,
-             SecurityAlgorithms.RsaSha256Signature,
-             SecurityAlgorithms.Sha1Digest),
-
-        signatureProvider: new AsymmetricSignatureProvider(_key, SecurityAlgorithms.RsaSha1Signature, true),
-        audience: "snapmd",
-        issuer: "flashmd");
-    return tk421;
-}
-```
-
-### PHP Example
-​
-The example below uses the [PHP-JWT](https://github.com/firebase/php-jwt) library to create and encrypt the token. It is returned as $token. It also builds the login URI to which the user needs to be redirected as $loginUri.
-​
-```PHP
-use \Firebase\JWT\JWT;
-​
-function createToken($emailAddress, $userRole, $issuer, $audience, $expireAt, $privateKey) {
-    $token = array(
-        "email" => $emailAddress,
-        "role" => $userRole,
-        "iss" => $issuer,
-        "aud" => $audience,
-        "exp" => $expireAt,
-    );
-​
-    $jwt = JWT::encode($token, $privateKey, 'RS256');
-​
-    return $jwt;
-}
-
-function buildLoginUri($websiteDomain, $accessToken) {
-	return 'https://' . $websiteDomain . '/customer.access?jwt=' . $accessToken;
-}
-​
-$email = 'jdoe@example.com';
-$role = 'patient';
-$expires = time() + 60; //Expire 60 seconds after issuing
-$domain = 'example.connectedcare.md'; //The domain of the hospital
-​
-$privateKey = openssl_pkey_get_private('file://' . __DIR__ . '/private.key');
-​
-$token = createToken($email, $role, 'examplehealth', 'snapmd', $expires, $privateKey);
-
-$loginUri = buildLoginUri($domain, $token);
-```
-
-### Python Example
-​
-The example below uses the [pyjwt](https://github.com/jpadilla/pyjwt/) library to create and encrypt the token. It is returned as encodedToken. It also builds the login URI to which the user needs to be redirected as loginUri.
-​
-```python
-#!/bin/python
-import time
-import jwt
-​
-def create_token(email, role, issuer, audience, expires, pk):
-    token = {'email': email, 'role': role, 'iss': issuer, 'aud': audience, 'exp': expires}
-    return jwt.encode(token, pk, algorithm='RS256')
-​
-def build_login_uri(domain, token):
-    return 'https://' + domain + '/customer.access?jwt=' + token
-​
-email = 'jdoe@example.com'
-role = 'patient'
-expires = int(time.time()) + 60 #Expire 60 seconds after issuing
-domain = 'example.connectedcare.md'
-​
-with open('private.key', 'rb') as pkFile:
-    privateKey = pkFile.read()
-​
-encodedToken = create_token(email, role, 'examplehealth', 'snapmd', expires, privateKey)
-​
-loginUri = build_login_uri(domain, encodedToken)
-```
+Simply redirect the user to this login URL, or provide a clickable link that will take them to it, and the user will be taken to their patient homepage on the VCM system.
