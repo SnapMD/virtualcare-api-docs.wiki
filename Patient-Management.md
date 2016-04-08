@@ -95,6 +95,8 @@ To create a user, you will need to post a JSON request to `/api/v2/admin/patient
 * timeZoneId - (integer) The ID of the timezone for the user. You can find a list of timezones with the [Utility-Calls#getTz](Get Timezone) API call
 * mobileNumberWithCountryCode - (string) The user's mobile number (used for SMS appointment reminders)
 * gender - (character) Either M for male or F for female
+* preventSendingInvitation - (boolean) Optional. Set to "true" if you want to supress the patient getting an account creation e-mail from the VCM system. Useful for account creation for SSO purposes. Defaults to "false".
+* status - (integer) Optional. Set to "1" if you want the user activated immediately. This makes the most sense if you set `preventSendingInvitation` to true. Defaults to "-1" which means the user account is not active.
 
 You will get back a JSON response with a success message and the user's patient ID if the creation was a success.
 
