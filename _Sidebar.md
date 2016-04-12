@@ -7,3 +7,4 @@
 * Examples
  * [Utility Calls](Utility-Calls)
  * [Patient Management](Patient-Management)
+ * [Scheduling Appointments](Scheduling-Appointments)
