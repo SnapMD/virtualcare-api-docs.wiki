@@ -22,7 +22,7 @@ For most purposes, we recommend using a JWT library in the programming language 
 While there are many fields that can be used in JWT, there are only a few required minimum fields that we currently verify. They are as follows:
 
 * email - (string) The e-mail address for the user. This is used to identify the account in the VCM system.
-* role - (string) The role of the user to be logged on. Normally, it will be "patient"
+* role - (string) The role of the user to be logged on. Currently, only "patient" is supported.
 * iss - (string) The issuer. This should be the issuer name that you verified with SnapMD support when setting up SSO.
 * aud - (string) The audience for this token. It should always be "snapmd".
 * exp - (integer) A timestamp ([UNIX time](https://en.wikipedia.org/wiki/Unix_time)) indicating a time after which the token should be considered invalid. We recommend it be the current time plus 5-15 minutes. You can use longer expiration periods in sandbox for troubleshooting.
