@@ -1,3 +1,202 @@
-Our scheduling API is undergoing a rewrite to work with the new schedule block feature, which will make it easier to build hours of operation. The documentation for this will be updated soon.
+A central point of the Virtual Care Management system is handling appointments between patients and clinicians. In the system, this means managing both availability blocks and scheduling encounters within those blocks.
 
-In the meantime, if you are a current client, look at our [legacy scheduling API](Legacy-Scheduling).
+While each call is itself a standalone action, managing appointments requires organizing each action into a series of steps to complete the process.
+
+*Note:* This page is still being built out. If you don't see what you feel you need, please contact us for support.
+
+## The Process of Scheduling an Appointment
+
+Scheduling an appointment can be broken into a series of steps that mirror much of what you would do manually in a traditional appointment book.
+
+ 1. Check the schedule and find an open time where a doctor can see the patient.
+ 2. If there isn't any availability scheduled, create some, if possible.
+ 3. Take basic information on why the patient wishes to see a doctor.
+ 4. Mark down the appointment to reserve the time block with the intake information you gathered.
+
+Overall, the process is very straightforward, although you may need to make several API calls to get the required information to make the appointment in the system. These extra API calls are documented for the endpoints where they are required.
+
+--------------------------------
+
+## <a name="createAppointment"></a>Creating an Appointment
+Creating an appointment requires an open availability block for the provider you wish the patient to see.
+
+To create an appointment, you will need to post a JSON request to `/api/v2.1/clinicians/appointments` with the following parameters:
+
+* appointmentTypeCode - (integer) Either 1 for a scheduled "future" appointment or 2 for an "on-demand" appointment.
+* availabilityBlockId - (GUID) The GUID for the appointment block in which you are scheduling the appointment.
+* startTime - (string) An [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time indicating the start time of the appointment.
+* endTime - (string) An [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time indicating the end time of the appointment.
+* intakeMetadata - An [intake metadata](https://sandbox.connectedcare.md/api/Help/ResourceModel?modelName=AppointmentIntakeMetadata) item.
+* participants -  (array) An array of [participants](https://sandbox.connectedcare.md/api/Help/ResourceModel?modelName=AppointmentParticipantRequest)
+* waiveFee - (boolean) Optional. A boolean indicating if the appointment fee should be waived or not. Defaults to false.
+
+If the scheduling was a success, you will get back an object with an [appointment](https://sandbox.connectedcare.md/api/Help/ResourceModel?modelName=AppointmentResponse) in the data field.
+
+If an availability block does not exist for the appointment time, you will get back an error message with a 400 status code. If there is a conflicting appointment, you will get back an error message with a 409 status code.
+
+Note that you must provide a bearer authentication token for a user that has permission to create appointments.
+
+### Example:
+
+The following example shows us scheduling an appointment to an existing availability block.
+
+#### Request
+```
+POST
+https://sandbox.connectedcare.md/api/v2.1/clinicians/appointments
+
+
+X-Developer-Id: ****
+X-Api-Key: ****
+Authorization: ****
+
+```
+
+#### Response
+```json
+{
+  "appointmentTypeCode": 1,
+  "availabilityBlockId": "6f54cd14-80bc-40b7-9ba7-89f8eb4546f2",
+  "startTime": "2016-05-06T10:15:00.000",
+  "endTime": "2016-05-06T10:45:00.000",
+  "intakeMetadata": {
+    "additionalNotes": "<strong>Bold text</strong> and <em>italic text</em>.",
+    "concerns": [
+      {
+        "isPrimary": true,
+        "customCode": {
+          "code": 3262,
+          "description": "Stomach and Abdominal Pain"
+        }
+      }
+    ]
+  },
+  "participants": [
+    {
+      "attendenceCode": 1,
+      "personId": "85673c2c-f429-4d90-8ffd-6b750f20c8ae",
+      "person": {
+        "id": "85673c2c-f429-4d90-8ffd-6b750f20c8ae",
+        "name": {
+          "given": "Kotoori",
+          "prefix": "",
+          "suffix": "",
+          "family": "Sarasa"
+        },
+        "providerId": 131,
+        "statusCode": 1,
+        "contactTypeCode": 2,
+        "phones": [
+          {
+            "id": "49e7e769-32be-43b8-9276-4b76b65fd329",
+            "use": "home",
+            "value": "+15555551212"
+          }
+        ]
+      },
+      "participantTypeCode": 2
+    },
+    {
+      "appointmentId": 0,
+      "attendenceCode": 1,
+      "personId": "3fbcfe23-7f18-4222-809a-2a9af209c118",
+      "person": {
+        "id": "3fbcfe23-7f18-4222-809a-2a9af209c118",
+        "name": {
+          "given": "Michael",
+          "prefix": "",
+          "suffix": "",
+          "family": "TestPatient"
+        },
+        "providerId": 131,
+        "statusCode": 1,
+        "contactTypeCode": 1,
+        "phones": [
+          {
+            "id": "7943dd7c-e45d-4a85-a090-016747692ed9",
+            "use": "mobile",
+            "value": "+1-555-555-1234"
+          }
+        ]
+      },
+      "participantTypeCode": 1
+    }
+  ],
+  "waiveFee": false
+}
+```
+
+
+## <a name="listAppointment"></a>Listing Appointments
+When you need to see what appointments are scheduled, you can send an API request to see upcoming appointments.
+
+To use this endpoint, make a get request to `v2.1/clinicians/appointments?ProviderId=***`. The "ProviderId" query string parameter is required and must be set to your provider ID. This is the same ID used as the "hospital" ID in other calls.
+
+There are many query string parameters you can use to narrow the list, but if you do not include any, you will get a full list. The optional query string parameters you can use include:
+
+* startDate - (string) A string in ISO 8601 format representing a date or date and time for the beginning of your search.
+* endDate - (string) A string in ISO 8601 format representing a date or date and time for the end of your search.
+
+It is important to set at least a startDate when requesting a list. If you do not provide either parameter, you will get back all appointments at all times for your site.
+
+If you have appointments in the date range, you will get back an object with an [appointment](https://sandbox.connectedcare.md/api/Help/ResourceModel?modelName=AppointmentResponse) in the data field.
+
+Note that you must provide a bearer authentication token for a user that has permission to view appointments for the provider.
+
+### Example:
+
+The following example shows us requesting a list of all upcoming appointments.
+
+#### Request
+```
+GET https://sandbox.connectedcare.md/api/v2.1/clinicians/appointments?ProviderId=123
+
+X-Developer-Id: ****
+X-Api-Key: ****
+Authorization: ****
+
+```
+
+#### Response
+```json
+{
+  "data": [
+    {
+      "appointmentId": "5524e95d-7cac-4043-8e85-89adc9f12927",
+      "patientId": 3381,
+      "clinicianId": 234,
+      "appointmentStatusCode": "Scheduled",
+      "participants": [
+        {
+          "participantId": "7c77885e-6b3f-49ab-95ed-3be17ea55029",
+          "person": {
+            ...
+          },
+          "status": 1,
+          "attendenceCode": 1,
+          "personId": "3fbcfe23-7f18-4222-809a-2a9af209c118",
+          "participantTypeCode": 1
+        },
+        {
+          "participantId": "aa132e10-c549-4f58-a916-fdcd57bb6809",
+          "person": {
+            ...
+          },
+          "status": 1,
+          "attendenceCode": 1,
+          "personId": "85673c2c-f429-4d90-8ffd-6b750f20c8ae",
+          "participantTypeCode": 2
+        }
+      ],
+      "availabilityBlockId": "f3a3c1a8-7177-4a99-ac73-fde8a46249f6",
+      "waiveFee": false,
+      "startTime": "2016-05-04T12:00:00+01:00",
+      "endTime": "2016-05-04T12:30:00+01:00",
+      "appointmentTypeCode": 1,
+      "intakeMetadata": {
+        ...
+      }
+    }
+  ],
+  "total": 1
+}```
