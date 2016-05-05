@@ -41,7 +41,7 @@ Note that you must provide a bearer authentication token for a user that has per
 The following example shows us scheduling an appointment to an existing availability block.
 
 #### Request
-```
+```json
 POST
 https://sandbox.connectedcare.md/api/v2.1/clinicians/appointments
 
@@ -50,17 +50,10 @@ X-Developer-Id: ****
 X-Api-Key: ****
 Authorization: ****
 
-```
-
-#### Response
-```json
 {
   "appointmentTypeCode": 1,
-  "availabilityBlockId": "6f54cd14-80bc-40b7-9ba7-89f8eb4546f2",
-  "startTime": "2016-05-06T10:15:00.000",
-  "endTime": "2016-05-06T10:45:00.000",
   "intakeMetadata": {
-    "additionalNotes": "<strong>Bold text</strong> and <em>italic text</em>.",
+    "additionalNotes": "None! <strong>Bold </strong><em>Ital</em>",
     "concerns": [
       {
         "isPrimary": true,
@@ -73,6 +66,7 @@ Authorization: ****
   },
   "participants": [
     {
+      "appointmentId": 0,
       "attendenceCode": 1,
       "personId": "85673c2c-f429-4d90-8ffd-6b750f20c8ae",
       "person": {
@@ -103,7 +97,7 @@ Authorization: ****
       "person": {
         "id": "3fbcfe23-7f18-4222-809a-2a9af209c118",
         "name": {
-          "given": "Michael",
+          "given": "John",
           "prefix": "",
           "suffix": "",
           "family": "TestPatient"
@@ -115,14 +109,103 @@ Authorization: ****
           {
             "id": "7943dd7c-e45d-4a85-a090-016747692ed9",
             "use": "mobile",
-            "value": "+1-555-555-1234"
+            "value": "+1-555-555-2345"
           }
         ]
       },
       "participantTypeCode": 1
     }
   ],
-  "waiveFee": false
+  "waiveFee": true,
+  "availabilityBlockId": "c9565bf7-fce6-441c-8acb-eef047fdfadc",
+  "startTime": "2016-05-06T14:15:00+0100",
+  "endTime": "2016-05-06T14:45:00+0100"
+}
+```
+
+#### Response
+```json
+{
+  "data": [
+    {
+      "appointmentId": "e9365425-a9a8-48f7-9f62-20be2140fcef",
+      "patientId": 3381,
+      "clinicianId": 234,
+      "appointmentStatusCode": "Scheduled",
+      "participants": [
+        {
+          "participantId": "a3e7f1ab-bada-4f36-a92b-6191d274c860",
+          "person": {
+            "id": "85673c2c-f429-4d90-8ffd-6b750f20c8ae",
+            "name": {
+              "given": "Kotoori",
+              "prefix": "",
+              "suffix": "",
+              "family": "Sarasa"
+            },
+            "providerId": 131,
+            "statusCode": 1,
+            "contactTypeCode": 2,
+            "phones": [
+              {
+                "id": "49e7e769-32be-43b8-9276-4b76b65fd329",
+                "use": "home",
+                "value": "+15555551212"
+              }
+            ]
+          },
+          "status": 1,
+          "attendenceCode": 1,
+          "personId": "85673c2c-f429-4d90-8ffd-6b750f20c8ae",
+          "participantTypeCode": 2
+        },
+        {
+          "participantId": "aad91a91-2d0f-409e-9c19-333bfa77e300",
+          "person": {
+            "id": "3fbcfe23-7f18-4222-809a-2a9af209c118",
+            "name": {
+              "given": "John",
+              "prefix": "",
+              "suffix": "",
+              "family": "TestPatient"
+            },
+            "providerId": 131,
+            "statusCode": 1,
+            "contactTypeCode": 1,
+            "phones": [
+              {
+                "id": "7943dd7c-e45d-4a85-a090-016747692ed9",
+                "use": "mobile",
+                "value": "+1-555-555-2345"
+              }
+            ]
+          },
+          "status": 1,
+          "attendenceCode": 1,
+          "personId": "3fbcfe23-7f18-4222-809a-2a9af209c118",
+          "participantTypeCode": 1
+        }
+      ],
+      "availabilityBlockId": "c9565bf7-fce6-441c-8acb-eef047fdfadc",
+      "waiveFee": true,
+      "startTime": "2016-05-06T15:15:00+01:00",
+      "endTime": "2016-05-06T15:45:00+01:00",
+      "appointmentTypeCode": 1,
+      "intakeMetadata": {
+        "concerns": [
+          {
+            "customCode": {
+              "code": 3262,
+              "description": "Stomach and Abdominal Pain"
+            },
+            "isPrimary": true
+          }
+        ],
+        "additionalNotes": "None! <strong>Bold </strong><em>Ital</em>"
+      }
+    }
+  ],
+  "total": 1
 }
 ```
 
