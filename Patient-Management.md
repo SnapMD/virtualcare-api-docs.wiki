@@ -18,6 +18,7 @@ Headers Sent:
 * X-Api-Key: ****
 
 #### Response (User Found)
+Response Code (Success): 200 OK
 ```json
 {
   "data": {
@@ -35,7 +36,8 @@ Headers Sent:
 }
 ```
 
-#### Response (No User)
+#### Response (No Such User)
+Response Code (User Not Found): 404 Not Found
 ```json
 "Patient user not found."
 ```
@@ -62,6 +64,7 @@ Headers Sent:
 * X-Api-Key: ****
 
 #### Response
+Response Code (Success): 200 OK
 ```json
 {
   "data": {
@@ -111,6 +114,7 @@ Headers Sent:
 * X-Api-Key: ****
 
 Request Body:
+Response Code (Success): 200 OK
 ```json
 {
   "firstName": "John",
@@ -157,3 +161,8 @@ Headers Sent:
 * X-Developer-Id: ****
 * Authorization: Bearer ****
 * X-Api-Key: ****
+
+#### Response
+Response Code (Success): 204 No Content
+
+No content is returned from this call, just the status code.

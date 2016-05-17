@@ -36,6 +36,7 @@ Request Body:
 ```
 
 #### Response
+Response Code (Success): 200 OK
 ```json
 {
    "data": [
@@ -66,6 +67,7 @@ Headers Sent:
 * Authorization: Bearer ****
 
 #### Response
+Response Code (Success): 200 OK
 ```json
 {
   "hello": "user@example.com!"
@@ -94,6 +96,7 @@ Headers Sent:
 * X-Api-Key: ****
 
 #### Response
+Response Code (Success): 200 OK
 ```json
 {
   "data": [
@@ -132,6 +135,7 @@ Headers Sent:
 * X-Api-Key: ****
 
 #### Response
+Response Code (Success): 200 OK
 ```json
 {
   "data": [

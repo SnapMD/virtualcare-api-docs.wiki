@@ -124,6 +124,7 @@ Request Body:
 ```
 
 #### Response
+Response Code (Success): 200 OK
 ```json
 {
   "data": [
@@ -239,6 +240,7 @@ Headers Sent:
 * Authorization: ****
 
 #### Response
+Response Code (Success): 200 OK
 ```json
 {
   "data": [
