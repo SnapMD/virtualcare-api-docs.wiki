@@ -19,12 +19,14 @@ You will get back a JSON response with an "access_token" value that holds the be
 The following example shows a login of a clinician to hospital #131 and the response back from the server with the authentication token.
 
 #### Request
+**POST** https://sandbox.connectedcare.md/api/v2/account/token
+
+Headers Sent:
+* X-Developer-Id: ****
+* X-Api-Key: ****
+
+Request Body:
 ```json
-POST https://sandbox.connectedcare.md/api/v2/account/token
-
-X-Developer-Id: ****
-X-Api-Key: ****
-
 {
   "userTypeId": 2,
   "hospitalId": 131,
@@ -56,13 +58,12 @@ To use this endpoint, make a get request to `/api/hello`. There are no special p
 The following example shows a test of the hello endpoint using a token for the account user@example.com.
 
 #### Request
-```
-GET https://sandbox.connectedcare.md/api/hello
+**GET** https://sandbox.connectedcare.md/api/hello
 
-X-Developer-Id: ****
-X-Api-Key: ****
-Authorization: Bearer ****
-```
+Headers Sent:
+* X-Developer-Id: ****
+* X-Api-Key: ****
+* Authorization: Bearer ****
 
 #### Response
 ```json
@@ -86,12 +87,11 @@ The following example shows a test of the timezone endpoint.
 *Note:* The response has been shortened from the actual response you will get back.
 
 #### Request
-```
-GET https://sandbox.connectedcare.md/api/timezone
+**GET** https://sandbox.connectedcare.md/api/timezone
 
-X-Developer-Id: ****
-X-Api-Key: ****
-```
+Headers Sent:
+* X-Developer-Id: ****
+* X-Api-Key: ****
 
 #### Response
 ```json
@@ -125,12 +125,11 @@ The following example shows a test of the country code endpoint.
 *Note:* The response has been shortened from the actual response you will get back.
 
 #### Request
-```
-GET https://sandbox.connectedcare.md/api/countrycode
+**GET** https://sandbox.connectedcare.md/api/countrycode
 
-X-Developer-Id: ****
-X-Api-Key: ****
-```
+Headers Sent:
+* X-Developer-Id: ****
+* X-Api-Key: ****
 
 #### Response
 ```json

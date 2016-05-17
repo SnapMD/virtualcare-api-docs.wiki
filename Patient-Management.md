@@ -10,14 +10,12 @@ To use this endpoint, make a get request to `v2/admin/patients`. Include the que
 The following example shows us checking for a patient account with the e-mail address of 'patient@example.com'.
 
 #### Request
-```
-GET https://sandbox.connectedcare.md/api/v2/admin/patients?email=patient@example.com
+**GET** https://sandbox.connectedcare.md/api/v2/admin/patients?email=patient@example.com
 
-X-Developer-Id: ****
-Authorization: Bearer ****
-X-Api-Key: ****
-
-```
+Headers Sent:
+* X-Developer-Id: ****
+* Authorization: Bearer ****
+* X-Api-Key: ****
 
 #### Response (User Found)
 ```json
@@ -56,13 +54,12 @@ The following example shows us looking up the details of the patient account for
 *Note:* The response has been shortened from the actual response you will get back for a valid patient.
 
 #### Request
-```
-GET https://apidocstest.sandbox.connectedcare.md/api/v2/admin/patients/onboardDetail?email=patient@example.com
+**GET** https://apidocstest.sandbox.connectedcare.md/api/v2/admin/patients/onboardDetail?email=patient@example.com
 
-X-Developer-Id: ****
-Authorization: Bearer ****
-X-Api-Key: ****
-```
+Headers Sent:
+* X-Developer-Id: ****
+* Authorization: Bearer ****
+* X-Api-Key: ****
 
 #### Response
 ```json
@@ -106,13 +103,15 @@ Note that you must provide a bearer authentication token for a user that has per
 The following example shows the creation of a patient and a successful response.
 
 #### Request
+**POST** https://sandbox.connectedcare.md/api/v2/admin/patients
+
+Headers Sent:
+* X-Developer-Id: ****
+* Authorization: Bearer ****
+* X-Api-Key: ****
+
+Request Body:
 ```json
-POST https://sandbox.connectedcare.md/api/v2/admin/patients
-
-X-Developer-Id: ****
-Authorization: Bearer ****
-X-Api-Key: ****
-
 {
   "firstName": "John",
   "lastName": "Doe",
@@ -152,10 +151,9 @@ If the call is successful, a 204 status code will be returned with no response b
 The following example shows us deactivating a patient with the ID 3338.
 
 #### Request
-```
-DELETE https://sandbox.connectedcare.md/api/v2/admin/patients/3338
+**DELETE** https://sandbox.connectedcare.md/api/v2/admin/patients/3338
 
-X-Developer-Id: ****
-Authorization: Bearer ****
-X-Api-Key: ****
-```
+Headers Sent:
+* X-Developer-Id: ****
+* Authorization: Bearer ****
+* X-Api-Key: ****

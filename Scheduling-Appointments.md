@@ -41,15 +41,15 @@ Note that you must provide a bearer authentication token for a user that has per
 The following example shows us scheduling an appointment to an existing availability block.
 
 #### Request
+**POST** https://sandbox.connectedcare.md/api/v2.1/clinicians/appointments
+
+Headers Sent:
+* X-Developer-Id: ****
+* X-Api-Key: ****
+* Authorization: ****
+
+Request Body:
 ```json
-POST
-https://sandbox.connectedcare.md/api/v2.1/clinicians/appointments
-
-
-X-Developer-Id: ****
-X-Api-Key: ****
-Authorization: ****
-
 {
   "appointmentTypeCode": 1,
   "intakeMetadata": {
@@ -213,7 +213,7 @@ Authorization: ****
 ## <a name="listAppointment"></a>Listing Appointments
 When you need to see what appointments are scheduled, you can send an API request to see upcoming appointments.
 
-To use this endpoint, make a get request to `v2.1/clinicians/appointments?ProviderId=***`. The "ProviderId" query string parameter is required and must be set to your provider ID. This is the same ID used as the "hospital" ID in other calls.
+To use this endpoint, make a get request to `v2.1/clinicians/appointments`. Include the query string value `ProviderId` with the ID o the provider/hospital you are checking. This is the same ID used as the "hospital" ID in other calls.
 
 There are many query string parameters you can use to narrow the list, but if you do not include any, you will get a full list. The optional query string parameters you can use include:
 
@@ -231,14 +231,12 @@ Note that you must provide a bearer authentication token for a user that has per
 The following example shows us requesting a list of all upcoming appointments.
 
 #### Request
-```
-GET https://sandbox.connectedcare.md/api/v2.1/clinicians/appointments?ProviderId=123
+**GET** https://sandbox.connectedcare.md/api/v2.1/clinicians/appointments?ProviderId=123
 
-X-Developer-Id: ****
-X-Api-Key: ****
-Authorization: ****
-
-```
+Headers Sent:
+* X-Developer-Id: ****
+* X-Api-Key: ****
+* Authorization: ****
 
 #### Response
 ```json

@@ -17,15 +17,12 @@ To use this endpoint, make a get request to `v2/clinicians/staffaccounts`. There
 The following example shows us requesting all staff accounts.
 
 #### Request
-```
-GET https://sandbox.connectedcare.md/api/v2/clinicians/staffaccounts
+**GET** https://sandbox.connectedcare.md/api/v2/clinicians/staffaccounts
 
-X-Developer-Id: ****
-X-Api-Key: ****
-Authorization: ****
-
-
-```
+Headers Sent:
+* X-Developer-Id: ****
+* X-Api-Key: ****
+* Authorization: ****
 
 #### Response
 ```json
