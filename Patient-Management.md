@@ -1,6 +1,6 @@
 There are many things you can do with patients and the below calls should cover most of what you need to get users into our system and manage them. You'll need to be logged in as a clinician or admin with the correct roles in order to use these calls.
 
-## <a name="userCheck"></a>Checking For Patient By E-Mail Address
+## <a name="userCheck"></a>Checking For Patient by E-Mail Address
 Before creating a patient or trying to manipulate a patient, it is very helpful to verify that they aren't already in the system. We identify accounts based on the e-mail address they use for login.
 
 To use this endpoint, make a get request to `v2/admin/patients`. Include the query string value `email` with the e-mail address you are checking. If a patient is found, their basic profile information is returned. If the patient does not exist, an error message is returned indicating such.
@@ -70,7 +70,6 @@ X-Api-Key: ****
   "data": {
     "user": {
       "userId": 25487,
-      "userName": "b80fa755123a46d0ac65acad48d450d3",
       "email": "patient@example.com",
       "password": "",
       "userTypeId": 1,
@@ -142,7 +141,7 @@ X-Api-Key: ****
 ## <a name="userDelete"></a>Deactivating A Patient
 If you need to remove a patient's access to the VCM system, it's very easy to deactivate their account. Note that you will not remove any data from the system, but rather just render their account inactive. This preserves data that may be required in the future and allows you to re-activate a user should it be needed.
 
-To use this endpoint, make a delete request to `v2/admin/patients/ID` where ID is the patient ID for the user. You can find the patient ID by requesting the [#userDetails](details) for the patient's e-mail address.
+To use this endpoint, make a delete request to `v2/admin/patients/ID` where ID is the patient ID for the user. You can find the patient ID by requesting the [details](#userDetails) for the patient's e-mail address.
 
 If the call is successful, a 204 status code will be returned with no response body. If the ID passed does not exist in the system, a 404 will be returned.
 
