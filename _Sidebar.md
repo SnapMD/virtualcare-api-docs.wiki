@@ -8,3 +8,4 @@
 * [Patient Management](Patient-Management)
 * [Staff Management](Staff-Management)
 * [Scheduling Appointments](Scheduling-Appointments)
+* [Managing Availability](Managing-Availability)
