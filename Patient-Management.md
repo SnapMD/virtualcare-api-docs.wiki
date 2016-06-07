@@ -42,44 +42,6 @@ Response Code (User Not Found): 404 Not Found
 "Patient user not found."
 ```
 
-## <a name="userDetails"></a>User Details
-For some calls, like making a patient inactive, you'll need more detail than the basic check call returns. For this situation, you can request full detail for a patient's profile.
-
-To use this endpoint, make a get request to `v2/admin/patients/onboardDetail`. Include the query string value `email` with the e-mail address you are checking. If a patient is found, extended details are returned for the account associated with the e-mail address. If the patient does not exist, an error message is returned indicating such.
-
-Because this call is more resource intensive, it is highly recommended to only use it when you need the extended detail for your use.
-
-### Example:
-
-The following example shows us looking up the details of the patient account for 'patient@example.com'.
-
-*Note:* The response has been shortened from the actual response you will get back for a valid patient.
-
-#### Request
-**GET** https://apidocstest.sandbox.connectedcare.md/api/v2/admin/patients/onboardDetail?email=patient@example.com
-
-Headers Sent:
-* X-Developer-Id: ****
-* Authorization: Bearer ****
-* X-Api-Key: ****
-
-#### Response
-Response Code (Success): 200 OK
-```json
-{
-  "data": {
-    "user": {
-      "userId": 25487,
-      "email": "patient@example.com",
-      "password": "",
-      "userTypeId": 1,
-      "hospitalId": 131,
-    }
-  }
-}
-```
-
-
 ## <a name="userCreate"></a>Creating a Patient
 For a patient to have a consultation on the VCM system, they must have an account on it. If you have confirmed that the patient isn't in our system, you can create an account for them with the following call.
 
