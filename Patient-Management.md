@@ -1,7 +1,7 @@
 There are many things you can do with patients and the below calls should cover most of what you need to get users into our system and manage them. You'll need to be logged in as a clinician or admin with the correct roles in order to use these calls.
 
 ## <a name="userCheck"></a>Checking For Patient by E-Mail Address
-Before creating a patient or trying to manipulate a patient, it is very helpful to verify that they aren't already in the system. We identify accounts based on the e-mail address they use for login.
+Before creating a patient or trying to manipulate a patient, it is very helpful to verify that they aren't already in the system and get their internal patient ID number. Accounts are set up based on a unique e-mail address, which is used for login.
 
 To use this endpoint, make a get request to `v2/admin/patients`. Include the query string value `email` with the e-mail address you are checking. If a patient is found, their basic profile information is returned. If the patient does not exist, an error message is returned indicating such.
 
@@ -22,6 +22,7 @@ Response Code (Success): 200 OK
 ```json
 {
   "data": {
+    "patientId": 3381,
     "firstName": "Example",
     "lastName": "Patient",
     "email": "patient@example.com",
@@ -40,6 +41,55 @@ Response Code (Success): 200 OK
 Response Code (User Not Found): 404 Not Found
 ```json
 "Patient user not found."
+```
+
+## <a name="userProfile"></a>Getting Patient Profile Information
+You can check the data the Virtual Consultation Management system has about a patient once you know their internal patient ID. Information includes basic and full profile, medical history, and other related data.
+
+To use this endpoint, make a get request to `v2/patients/profile/PATIENT_ID`, where "PATIENT_ID" is the internal ID number of the patient in the VCM platform. Include the query string value `include` with one of the following words, which indicate the profile detail you want to see: "AccountDetails, Physician, Pharmacy, Anatomy, Addresses, Consultations, Tracking, All". If a patient with the ID exists in your account, the requested information is returned. If the patient does not exist, a 404 error will be returned.
+
+### Example:
+
+The following example shows us requesting address info for the patient with ID 3381.
+
+#### Request
+**GET** https://sandbox.connectedcare.md/api/v2/patients/profile/3381?include=addresses
+
+Headers Sent:
+* X-Developer-Id: ****
+* Authorization: Bearer ****
+* X-Api-Key: ****
+
+#### Response (User Found)
+Response Code (Success): 200 OK
+```json
+{
+  "data": [
+    {
+      "_dob": "1981-04-28T00:00:00Z",
+      "address": "121 W Lexington Dr, Glendale, CA 91203",
+      "addresses": [
+        {
+          "addressText": "121 W Lexington Dr, Glendale, CA 91203",
+          "isActive": true
+        }
+      ],
+      "country": "1",
+      "countryCode": "+1",
+      "createDate": "0001-01-01T00:00:00Z",
+      "dob": "4/28/1981",
+      "gender": "M",
+      "homePhone": "",
+      "lastName": "TestPatient",
+      "mobilePhone": "+1-555-555-1234",
+      "patientName": "John",
+      "schoolContact": "",
+      "schoolName": "",
+      "personId": "3fbcfe23-7f18-4222-809a-2a9af209c118"
+    }
+  ],
+  "total": 1
+}
 ```
 
 ## <a name="userCreate"></a>Creating a Patient
