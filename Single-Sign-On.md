@@ -1,39 +1,44 @@
-For clients that maintain their own customer login system, we offer the ability to conduct [single sign-on (SSO)](https://en.wikipedia.org/wiki/Single_sign-on) through our system. This will make the use of the VCM system more seamless to patients and enable you more control over who can access consultations.
+## About SSO
 
-Our SSO is handled via [JSON Web Token (JWT)](https://en.wikipedia.org/wiki/JSON_Web_Token) using asymmetrical authentication. What this means, is we offer a way for you to log users into our system that is both easy to use and secure. It also is simple enough that it should fit into most systems with minimal work.
+Clients who maintain their own customer login system may conduct [SSO](https://en.wikipedia.org/wiki/Single_sign-on) through the SnapMD virtual care management system. SSO makes SnapMD seamless to users and enables control over access to consultations.
 
+SnapMD uses [JSON Web Token (JWT)](https://en.wikipedia.org/wiki/JSON_Web_Token) to ensure that users may log in to the system securely. The JWT is easy to use and should fit into most systems with minimal work.
+
+The SSO process with JWT uses asymmetrical authentication.
 
 ## Requirements for SSO
 
-While you don't need to have API access to implement SSO, the VCM system needs to have a matching account for the patient. In practice, this usually means that you will need to create the patient's account via our API. You can find out how that part works with our [patient management examples](Patient-Management).
+SnapMD must have an account set up for a specific user before that user may implement SSO. Usually, this account can be set up, for a patient or clinician, via the SnapMD API. See the  [patient management](Patient-Management) and [clinician management](Staff-Management) pages for details.
 
-When you request for SSO to be setup for your site, we will need the public half of a 2048 bit RSA keypair and the issuer name you will be using in your JWT data. Instructions for these both can be provided when you request SSO be enabled.
+To set up SSO for a user's site, SnapMD requires the public half of a 2018 RSA key pair and the issuer name the site uses in its JWT data. Instructions for both of these will be provided when SnapMD receives an SSO request.
 
-The keypair is used for cryptographically signing the JWT data and ensuring that the login request is from your servers. This also prevents an attacker from tampering with the JWT data.
+The key pair ensures that a login request comes from a known server by signing it cryptographically. The issuer name matches a site's login request to its public key, which SnapMD has on file. These measures pevent an attacker from tampering with JWT data.
 
-The issuer name is how we match your request to the correct public key we have on file and your site.
+## JWT Libraries
 
-## Using JWT
+For most purpose, clients should use a JWT library in the programming language their site uses. While it is possible to build the token manually, there is more chance for coding errors to happen. A list of JWT libraries can be found at [JWT.io](https://jwt.io/#libraries-io). To ensure that the library can generate the required data, it must support RS256 encryption as well as signing.
 
-For most purposes, we recommend using a JWT library in the programming language your site is using. While it is possible to build the token manually, there is more chance for coding errors to happen. You can find a great list of JWT libraries at [JWT.io](https://jwt.io/#libraries-io). Make sure the library you pick supports RS256 along with signing, and you'll have everything you need for generating the data.
+## JWT Validation
 
-### JWT Requirements
+SnapMD validates the following fields in JWT:
 
-While there are many fields that can be used in JWT, there are only a few required minimum fields that we currently verify. They are as follows:
+* **email** (string): The e-mail address for the user. This is used to identify the account in the SnapMD system.
+* **role** (string): The role of the user to be logged on. Currently, "patient" and "clinican" are supported.
+* **iss** (string): The issuer. This should be the issuer name that you verified with SnapMD support when setting up SSO.
+* **aud** (string): The audience for this token. It should always be "snapmd".
+* **exp** (integer): A timestamp ([UNIX time](https://en.wikipedia.org/wiki/Unix_time)) indicating a time after which the token should be considered invalid. SnapMD recommends that it be the current time plus 5-15 minutes. Longer expiration periods can be used in the sandbox for troubleshooting.
 
-* email - (string) The e-mail address for the user. This is used to identify the account in the VCM system.
-* role - (string) The role of the user to be logged on. Currently, only "patient" is supported.
-* iss - (string) The issuer. This should be the issuer name that you verified with SnapMD support when setting up SSO.
-* aud - (string) The audience for this token. It should always be "snapmd".
-* exp - (integer) A timestamp ([UNIX time](https://en.wikipedia.org/wiki/Unix_time)) indicating a time after which the token should be considered invalid. We recommend it be the current time plus 5-15 minutes. You can use longer expiration periods in sandbox for troubleshooting.
+### Important Validation Note
 
-*Note:* We do not check the referer header or do any source restriction on SSO calls. We verify the token by the cryptographic signature on it. As such, the private key you use for signing must be protected at all times. With it, an attacker can impersonate any patient on your VCM site.
+SnapMD does not check the referer header or do any source restriction on SSO calls. A token is verified by its cryptographic signature. As such, the private key a user employs to log into the system must be protected at all times. If this key is compromised, an attacker can impersonate users on a client site.
 
+## Using the JWT Token String
 
-### Using the JWT Token String
+The JWT library, from the data provided by the client, generates a string of characters called a token string. This signed token allows a user to log directly into the system.
 
-Once you feed the data into the JWT library you're using, you'll get back a string of characters. This is the signed token that allows the patient to log in directly.
+This token is combined with a client's web site address to create the login URL that the user will access. The formats are:
 
-You will combine this JWT token with your website address to create the login URL that the user will access. The format is `https://DOMAIN/customer.access?jwt=TOKEN` where "DOMAIN" is the domain for your VCM site and TOKEN is the JWT token you created for the patient.
+* Patient access: `https://DOMAIN/customer.access?jwt=TOKEN`
+* Client access: `https://DOMAIN/clinician.access?jwt=TOKEN`
 
-Simply redirect the user to this login URL, or provide a clickable link that will take them to it, and the user will be taken to their patient homepage on the VCM system.
+In the above URLs, "DOMAIN" is the domain for the client site and TOKEN is the JWT token created for the user. Redirect the user to this login URL or provide a clickable link, and the user will be taken to their homepage in the SnapMD system.
