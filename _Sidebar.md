@@ -4,6 +4,7 @@
  * [C# Example](SSO-Example-C-Sharp)
  * [PHP Example](SSO-Example-PHP)
  * [Python Example](SSO-Example-Python)
+ * [Mobile SSO](Mobile-SSO)
 * [Utility Calls](Utility-Calls)
 * [Patient Management](Patient-Management)
 * [Staff Management](Staff-Management)
