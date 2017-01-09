@@ -4,6 +4,8 @@
 
 The Mobile SSO module is used to ensure that mobile apps can connect to the SnapMD system with the proper security and authentication protocols.
 
+![Mobile SSO diagram](mobileSSO.png)
+
 The mobile application can be launched with the following URL: snapmdconnectedcare://?jwt=xxxxxxx
 
 ## Process
@@ -36,70 +38,6 @@ It is usually best to implement these pieces as part of a single object, but tha
 
 The SnapMD API function GetUserToken() should be used to retrieve a SnapMD system access token.
 
-The following is an example of how this endpoint may be implemented:
-
-	[HttpPost]
-	// This is only an example path for this endpoint; it can be whatever the client chooses.
-	[Route("sso/token")]
-	// The critical fields are bundled into a LoginRequest object in this example.
-	public async Task<ActionResult> Token(LoginRequest model)
-	{
-		// Check to make sure the email address and password are in fact present.
-		if (!ModelState.IsValid || !model.IsValid)
-		{
-			ModelState.AddModelError("error", "Missing email username or password");
-			return new HttpStatusCodeResult(HttpStatusCode.BadRequest, "Bad Request");
-		}
-
-		// Check if a user is in the system, and if not, return an error.
-		var user = await _userManager.FindAsync(model.Email.Trim(), 1, 126);
-		if (user == null)
-		{
-			ModelState.AddModelError("", "User not found.");
-			return new HttpStatusCodeResult(HttpStatusCode.NotFound, "User not found.");
-		}
-
-		// Check if the user is disabled, and if so, return an error.
-		if (user.IsDisabled())
-		{
-			ModelState.AddModelError("", "User is disabled.");
-			return new HttpStatusCodeResult(HttpStatusCode.Unauthorized, "User is disabled.");
-		}
-
-		// Check whether the password is valid.
-		if (!PasswordUtility.Verify(model.Password.Trim(), user.Password))
-		{
-			ModelState.AddModelError("", "Invalid password.");
-			return new HttpStatusCodeResult(HttpStatusCode.Forbidden, "Invalid password.");
-		}
-
-		// Get the information required to log into the SnapMD system.
-		// This critical information was listed above.
-		// Use that information to get and return a SnapMD access token (with ISO date format).
-		// If an error occurred, return an informative status code and message.
-		var site = await GetSnapSite();
-		try
-		{
-			var token = await GetUserToken(site, user.Email, PatientRoleName);
-			return Content(JsonConvert.SerializeObject(token), "application/json");
-		}
-		catch (WebException ex)
-		{
-			if (ex.Status == WebExceptionStatus.ProtocolError)
-			{
-				var response = ex.Response as HttpWebResponse;
-				if (response != null)
-				{
-					using (var reader = new StreamReader(response.GetResponseStream()))
-					{
-						return new HttpStatusCodeResult(response.StatusCode, reader.ReadToEnd());
-					}
-				}
-			}
-			return new HttpStatusCodeResult(HttpStatusCode.BadRequest, ex.Message);
-		}
-	}
-
 ### Registration
 
 In order to implement proper SSO registration, a client must be able to do the following:
@@ -122,53 +60,6 @@ The SnapMD API function RegisterPatient() should be used to actually register th
 
 Once registration is complete, a user token is returned, similar to how the authentication endpoint (described above) works.
 
-The following is an example of how this endpoint may be implemented:
-
-	[HttpPost]
-	// This is only an example path for this endpoint; it can be whatever the client chooses.
-	[Route("sso/account")]
-	// The critical fields are bundled into a RegRequest object in this example.
-	public async Task<ActionResult> Register(RegRequest request)
-	{
-
-		// Get the critical site information, then get a token and register the patient.
-		// Otherwise, return an error message.
-		var site = await GetSnapSite();
-		var token = await GetAdminToken(site);
-		var password = request.Password;
-		try
-		{
-			await RegiterPatient(site, request, token.access_token);
-		}
-		catch (WebException ex)
-		{
-			if (ex.Status == WebExceptionStatus.ProtocolError)
-			{
-				var response = ex.Response as HttpWebResponse;
-				if (response != null)
-				{
-					using (var reader = new StreamReader(response.GetResponseStream()))
-					{
-						return new HttpStatusCodeResult(response.StatusCode, reader.ReadToEnd());
-					}
-				}
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest, ex.Message);
-            }
-		}
-
-		// Update the user manager.
-		var user = await _userManager.FindAsync(request.Email, (int)UserType.Customer, site.HospitalId);
-		user.Password = PasswordUtility.HashPassword(password);
-		await _userManager.Update(user).ConfigureAwait(false);
-
-		// Return a login token.
-		return await Token(new LoginRequest
-		{
-			Email = request.Email,
-			Password = password,
-		});
-	}
-
 ### Password Reset
 
 In order to implement password resets, a client must be able to do the following:
@@ -178,32 +69,124 @@ In order to implement password resets, a client must be able to do the following
 
 The SSO password reset endpoint requires one critical field, "Email", which is the user's email address. The implementation of this endpoint is completely client-specific; whatever is necessary for a particular client to be able to send a password reset email should be placed here. This can vary widely between clients.
 
-### Obtaining the User Token
+### Code Example
 
-If a client wishes to implement their own version of obtaining a SnapMD system token, using the Account Management and SSO endpoint __v2/account/token?jwt={jwtToken}__, the following is one method by which it could be done, using four pieces of critical information defined earlier in the authentication section.
+The following code goes through the process described above:
 
-	private async Task<SerializableToken> GetUserToken(SnapSite site, string emailAddress, string roleName)
+1. Authenticates with the client back end (the app partner back end)
+2. Authenticates the admin user
+3. Retrieves the patient with the email of the logged in user
+4. If the user is not found, calls the API to create a new user
+5. Builds the [JWT token for SSO](Single-Sign-On.md)
+6. Authenticates the patient with the JWT token
+
+An implementation of the password reset functionality is not included here because it should be client-specific, as explained above.
+
+```
+private string adminUserName = "admin@myprovider.com";
+private string adminPassword = "abc123!";
+private string apiUrl = "https://myprovider.connectedcare.md/api/";
+private int ourProviderId = 123;
+private string apiKey = "123";
+private string developerId = "abc";
+
+private readonly ITokenApi _tokenApi = new TokenApi(apiUrl, ourProviderId, developerId, apiKey, new WebClientWrapper(new WebClient()));
+private readonly IPatientAdminApi _patientAdminApi;
+
+// Implementation of authentication method
+public IAuthResponse Login(LoginModel model)
+{
+
+	// Authenticate the user with the client back end.
+	// If authentication fails, return an error.
+	var response = YourLoginImplementation.Authenticate(model.UserName, model.Password);
+	if (response.Status == ResponseStatus.Error)
 	{
-		using (var wc = new WebClient())
-		{
-			wc.Headers[HttpRequestHeader.ContentType] = "application/json; charset=utf-8";
-			wc.Headers.Add("X-Developer-Id", site.ApiId);
-			wc.Headers.Add("X-Api-Key", site.ApiKey);
-			string jwtToken;
-			using (var rsa = GetRsa())
-			{
-				// Use the JwtCompiler class (included in this library) to generate the token.
-				using (var jwt = new JwtCompiler("snapmd", rsa, roleName))
-				{
-					jwt.JwtSignOnUrl = "{0}";
-					var email = emailAddress;
-					jwtToken = await jwt.GetRedirectPath(email, email);
-				}
-			}
-			var tokenUrl = $"{site.BaseUrl}/api/v2/account/token?jwt={jwtToken}";
-			var resJson = await wc.DownloadStringTaskAsync(tokenUrl);
-
-			var snapToken = JsonConvert.DeserializeObject<ApiResponseV2<SerializableToken>>(resJson);
-			return snapToken.Data.First();
-		}
+		return new AuthResponse(false, "User Name or Password is invalid.");
 	}
+
+	// Log in the admin user with SnapMD.
+	// If the token isn't valid, return an error.
+	var token = _tokenApi.GetToken(adminUserName, adminPassword, UserType.Clinician);
+	if (string.IsNullOrWhiteSpace(token))
+	{
+		return new AuthResponse(false, "Error authenticating your user.");
+	}
+
+	// Use the patient admin API to retrieve the patient ID.
+	// If the patient doesn't exist in the system, their record must be created first.
+	_patientAdminApi = new PatientAdminApi(apiUrl, token, developerId, apiKey, new WebClientWrapper(new WebClient()));
+	var patient = _patientAdminApi.GetPatient(model.UserName);
+	var patientId = 0;
+	if (patient == null)
+	{
+		var record = YourPatientProfileRepository.GetPatient(model.UserName);
+		patientId = _patientAdminApi.AddPatient(new PatientOnBoardShortDetail
+		{
+			// The patient's record data should be placed here.
+		});
+	}
+	else
+	{
+		patientId = patient.PatientId;
+	}
+
+	// Create the SSO token (JWT).
+	var jwtToken = BuildToken(patientName, model.UserName, "patient");
+
+	// Get an authentication bearer token from SnapMD.
+	var patientBearerToken = _tokenApi.GetToken(jwtToken);
+
+	// If an error occurred obtaining the authentication bearer token, return the error.
+	if (patientBearerToken == null)
+	{
+		return new AuthResponse(false, "Eror authenticating your user.");
+	}
+
+	// Store the token and use it on all the API calls in this session.
+	return AuthResponse(true, "success", patientBearerToken);
+}
+
+// Implementation of registration method
+public IAuthResponse Register(RegistrationModel model)
+{
+
+	// Make sure your registration credits are valid.
+	var response = YourRegistrationImplementation.Register(model);
+	if (response.Status == ResponseStatus.Error) {
+		return new AuthResponse(false, "User Name or Password is invalid.");
+	}
+
+	// Use the patient admin API to retrieve the patient ID.
+	// If the patient doesn't exist in the system, their record must be created first.
+	_patientAdminApi = new PatientAdminApi(apiUrl, token, developerId, apiKey, new WebClientWrapper(new WebClient()));
+	var patient = _patientAdminApi.GetPatient(model.UserName);
+	var patientId = 0;
+	if (patient == null)
+	{
+		patientId = _patientAdminApi.AddPatient(new PatientOnBoardShortDetail
+		{
+			// The patient's registration data should be placed here.
+		});
+	}
+	else
+	{
+		patientId = patient.PatientId;
+	}
+
+	// Create the SSO token (JWT).
+	var jwtToken = BuildToken(patientName, model.UserName, "patient");
+
+	// Get an authentication bearer token from SnapMD.
+	var patientBearerToken = _tokenApi.GetToken(jwtToken);
+
+	// If an error occurred obtaining the authentication bearer token, return the error.
+	if (patientBearerToken == null)
+	{
+		return new AuthResponse(false, "Eror authenticating your user.");
+	}
+
+	// Store the token and use it on all the API calls in this session.
+	return AuthResponse(true, "success", patientBearerToken);
+}
+```
