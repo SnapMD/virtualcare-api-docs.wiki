@@ -11,7 +11,7 @@ The Patients API accesses and modifies data about patients. The current v2 API h
   ([GET](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Administrative_Functions/get_v2_admin_patients))
   ([POST](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Administrative_Functions/post_v2_admin_patients))
 * v2/admin/patients/{id}
-  ([DELETE](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Administrative_Functions/delete_v2_admin_patients_id)
+  ([DELETE](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Administrative_Functions/delete_v2_admin_patients_id))
 * v2/admin/patients/onboardEmailSetting
 * /v2/emails/cousers/invitations
 * v2/familygroups/couser
