@@ -1,6 +1,4 @@
-# Mobile SSO
-
-## Purpose
+# Purpose
 
 The Mobile SSO module is used to ensure that mobile apps can connect to the SnapMD system with the proper security and authentication protocols.
 
@@ -8,7 +6,7 @@ The Mobile SSO module is used to ensure that mobile apps can connect to the Snap
 
 The mobile application can be launched with the following URL: snapmdconnectedcare://?jwt=xxxxxxx
 
-## Process
+# Process
 
 Mobile SSO incorporates three different processes: SSO authentication, registration, and password reset capability.
 
@@ -16,7 +14,7 @@ The client must implement these capabilities as their own custom API endpoints, 
 
 All of the following endpoints must be public, and return publicly available HTTP statuses for both successful and erroneous execution.
 
-### SSO Authentication
+## SSO Authentication
 
 In order to implement proper SSO authentication, a client must be able to do the following:
 
@@ -38,7 +36,7 @@ It is usually best to implement these pieces as part of a single object, but tha
 
 The SnapMD API function GetUserToken() should be used to retrieve a SnapMD system access token.
 
-### Registration
+## Registration
 
 In order to implement proper SSO registration, a client must be able to do the following:
 
@@ -60,7 +58,7 @@ The SnapMD API function RegisterPatient() should be used to actually register th
 
 Once registration is complete, a user token is returned, similar to how the authentication endpoint (described above) works.
 
-### Password Reset
+## Password Reset
 
 In order to implement password resets, a client must be able to do the following:
 
@@ -69,7 +67,7 @@ In order to implement password resets, a client must be able to do the following
 
 The SSO password reset endpoint requires one critical field, "Email", which is the user's email address. The implementation of this endpoint is completely client-specific; whatever is necessary for a particular client to be able to send a password reset email should be placed here. This can vary widely between clients.
 
-### Code Example
+## Code Example
 
 The following code goes through the process described above:
 
@@ -77,7 +75,7 @@ The following code goes through the process described above:
 2. Authenticates the admin user
 3. Retrieves the patient with the email of the logged in user
 4. If the user is not found, calls the API to create a new user
-5. Builds the [JWT token for SSO](Single-Sign-On.md)
+5. Builds the [JWT token for SSO](Single-Sign-On)
 6. Authenticates the patient with the JWT token
 
 An implementation of the password reset functionality is not included here because it should be client-specific, as explained above.

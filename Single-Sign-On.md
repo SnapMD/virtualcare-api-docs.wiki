@@ -1,24 +1,24 @@
-## About SSO
+# About Single Sign On
 
-Clients who maintain their own customer login system may conduct [SSO](https://en.wikipedia.org/wiki/Single_sign-on) through the SnapMD virtual care management system. SSO makes SnapMD seamless to users and enables control over access to consultations.
+Clients who maintain their own customer login system may conduct [Single Sign On](https://en.wikipedia.org/wiki/Single_sign-on) (SSO) through the SnapMD virtual care management system. SSO makes SnapMD seamless to users and enables control over access to consultations.
 
 SnapMD uses [JSON Web Token (JWT)](https://en.wikipedia.org/wiki/JSON_Web_Token) to ensure that users may log in to the system securely. The JWT is easy to use and should fit into most systems with minimal work.
 
 The SSO process with JWT uses asymmetrical authentication.
 
-## Requirements for SSO
+# Requirements for SSO
 
-SnapMD must have an account set up for a specific user before that user may implement SSO. Usually, this account can be set up, for a patient or clinician, via the SnapMD API. See the  [patient management](Patient-Management) and [clinician management](Staff-Management) pages for details.
+SnapMD must have an account set up for a specific user before that user may implement SSO. Usually, this account can be set up, for a patient or physician, via the SnapMD API. See the API area pages for [patients](Patients) and [hospital staff](Hospitals-and-Staff) pages for details.
 
 To set up SSO for a user's site, SnapMD requires the public half of a 2018 RSA key pair and the issuer name the site uses in its JWT data. Instructions for both of these will be provided when SnapMD receives an SSO request.
 
 The key pair ensures that a login request comes from a known server by signing it cryptographically. The issuer name matches a site's login request to its public key, which SnapMD has on file. These measures pevent an attacker from tampering with JWT data.
 
-## JWT Libraries
+# JWT Libraries
 
 For most purpose, clients should use a JWT library in the programming language their site uses. While it is possible to build the token manually, there is more chance for coding errors to happen. A list of JWT libraries can be found at [JWT.io](https://jwt.io/#libraries-io). To ensure that the library can generate the required data, it must support RS256 encryption as well as signing.
 
-## JWT Validation
+# JWT Validation
 
 SnapMD validates the following fields in JWT:
 
@@ -28,11 +28,11 @@ SnapMD validates the following fields in JWT:
 * **aud** (string): The audience for this token. It should always be "snapmd".
 * **exp** (integer): A timestamp ([UNIX time](https://en.wikipedia.org/wiki/Unix_time)) indicating a time after which the token should be considered invalid. SnapMD recommends that it be the current time plus 5-15 minutes. Longer expiration periods can be used in the sandbox for troubleshooting.
 
-### Important Validation Note
+## Important Validation Note
 
 SnapMD does not check the referer header or do any source restriction on SSO calls. A token is verified by its cryptographic signature. As such, the private key a user employs to log into the system must be protected at all times. If this key is compromised, an attacker can impersonate users on a client site.
 
-## Using the JWT Token String
+# Using the JWT Token String
 
 The JWT library, from the data provided by the client, generates a string of characters called a token string. This signed token allows a user to log directly into the system.
 
