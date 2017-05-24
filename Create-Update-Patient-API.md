@@ -1,7 +1,7 @@
 ### Steps to Create and Update Patient and Patient Profile
 
 #### 1. Create access token with SnapMD issued credential, which has proper permissions 
-* Call [Token API](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Account32Management32and32SSO/post_v2_account_token) 
+* Call [Token API](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Account32Management32and32SSO/post_v2_account_token) to create access token
 ```
 POST v2/account/token
 ```
@@ -12,24 +12,46 @@ X-Developer-Id:your_developer_id
 ```
 &nbsp;&nbsp;&nbsp;body:
 ```
-{"userTypeId":2,"hospitalId":your_hospital_id,"email":"your_admin@domain.com","password":"your_password"}
+{
+  "userTypeId": 2,
+  "hospitalId": "your_hospital_id",
+  "email": "your_admin@domain.com",
+  "password": "your_password"
+}
 ```
 
 #### 2. Get Codesets and ids for Later Calls 
-
-This step must be executed before calling both patient creation and patient update API
 
 * Get list of country codes for prefixing mobileNumberWithCountryCode when creating a patient
 ```
 GET countrycode
 ``` 
-* Get Codes for Fields in Patient Profile
-``` 
-GET v2/codesets?hospitalId=hospital_id&fields=medicalconditions,medications,medicationallergies,eyecolor,haircolor,ethnicity,bloodtype,relationship,heightunit,weightunit
+&nbsp;&nbsp;&nbsp;headers:
+```
+X-Api-Key:your_api_key
+X-Developer-Id:your_developer_id
+Authorization:Bearer token_from_token_api
 ```
 * Get list of time zones for timezoneId field
 ```
  GET v2/timezones 
+```
+&nbsp;&nbsp;&nbsp;headers:
+```
+X-Api-Key:your_api_key
+X-Developer-Id:your_developer_id
+Authorization:Bearer token_from_token_api
+```
+* Get Codes for Fields in Patient Profile
+<br>This step must be executed before calling both patient creation and patient update API
+``` 
+GET v2/codesets?hospitalId=hospital_id&fields=medicalconditions,medications,medicationallergies,eyecolor,haircolor,ethnicity,bloodtype,relationship,heightunit,weightunit
+```
+&nbsp;&nbsp;&nbsp;headers:
+```
+X-Api-Key:your_api_key
+X-Developer-Id:your_developer_id
+Authorization:Bearer token_from_token_api
 ```
 #### 3. Create a Patient
 * Post basic patient info in order to create a patient record
