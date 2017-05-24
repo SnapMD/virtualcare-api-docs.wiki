@@ -1,16 +1,16 @@
 ### Steps to Create and Update Patient and Patient Profile
 
 #### 1. Create access token with SnapMD issued credential, which has proper permissions 
-* Call Token API 
+* Call [Token API](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Account32Management32and32SSO/post_v2_account_token) 
 ```
 POST v2/account/token
 ```
-headers:
+&nbsp;&nbsp;&nbsp;headers:
 ```
 X-Api-Key:your_api_key
 X-Developer-Id:your_developer_id
 ```
-body:
+&nbsp;&nbsp;&nbsp;body:
 ```
 {"userTypeId":2,"hospitalId":your_hospital_id,"email":"your_admin@domain.com","password":"your_password"}
 ```
@@ -33,17 +33,18 @@ GET v2/codesets?hospitalId=hospital_id&fields=medicalconditions,medications,medi
 ```
 #### 3. Create a Patient
 * Post basic patient info in order to create a patient record
-mobileNumberWithCountryCode must be prefixed with countryCode
+
+&nbsp;&nbsp;&nbsp;**mobileNumberWithCountryCode** must be prefixed with countryCode
 ```
 POST v2/admin/patients
 ```
-headers:
+&nbsp;&nbsp;&nbsp;headers:
 ```
 X-Api-Key:your_api_key
 X-Developer-Id:your_developer_id
 Authorization:Bearer token_from_token_api
 ```
-body:
+&nbsp;&nbsp;&nbsp;body:
 ```
 {
 "firstName": "John",
@@ -64,15 +65,15 @@ body:
 ```
 PUT patients/profile
 ```
-headers: 
+&nbsp;&nbsp;&nbsp;headers: 
 ```
 X-Api-Key:your_api_key 
 X-Developer-Id:your_developer_id 
 Authorization:Bearer token_from_token_api
 ```
-body:
-* patientId is from previous step
-some fields such as heightUnit and weightUnit are using codes from Step 2
+&nbsp;&nbsp;&nbsp;_patientId is from previous step_<br/>
+&nbsp;&nbsp;&nbsp;_some fields such as heightUnit and weightUnit are using codes from Step 2_<br/>
+&nbsp;&nbsp;&nbsp;body:<br/>
 ```
 {
 "emailAddress": "jdoe+001@example.com",
