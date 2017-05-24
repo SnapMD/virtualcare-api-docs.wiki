@@ -1,7 +1,6 @@
-#Steps to create and update patient and patient profile
+# Steps to create and update patient and patient profile
 
-#create access token with SnapMD issued credential, which has proper 
-permissions 
+# create access token with SnapMD issued credential, which has proper permissions 
 
 #POST v2/account/token
 headers:
