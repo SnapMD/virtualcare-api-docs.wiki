@@ -17,6 +17,8 @@ body:
 
 #### 2. Get Codesets and ids for Later Calls 
 
+This step must be executed before calling both patient creation and patient update API
+
 * Get list of country codes for prefixing mobileNumberWithCountryCode when creating a patient
 ```
 GET countrycode
