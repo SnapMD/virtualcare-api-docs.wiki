@@ -1,48 +1,47 @@
-# Steps to create and update patient and patient profile
+### Steps to Create and Update Patient and Patient Profile
 
-# create access token with SnapMD issued credential, which has proper permissions 
-
-### POST v2/account/token
-*headers:*
+#### 1. Create access token with SnapMD issued credential, which has proper permissions 
+* Call Token API 
+```
+POST v2/account/token
+```
+headers:
 ```
 X-Api-Key:your_api_key
 X-Developer-Id:your_developer_id
 ```
-
-*body:*
+body:
 ```
 {"userTypeId":2,"hospitalId":your_hospital_id,"email":"your_admin@domain.com","password":"your_password"}
 ```
 
-## get codesets and ids for later calls 
+#### 2. Get Codesets and ids for Later Calls 
 
+* Get list of country codes for prefixing mobileNumberWithCountryCode when creating a patient
+```
 GET countrycode
-
-## get list of country codes for prefixing mobileNumberWithCountryCode when creating a patient
-
+``` 
+* Get Codes for Fields in Patient Profile
+``` 
 GET v2/codesets?hospitalId=hospital_id&fields=medicalconditions,medications,medicationallergies,eyecolor,haircolor,ethnicity,bloodtype,relationship,heightunit,weightunit
-
-## get codes for fields in patient profile
-
-GET v2/timezones
-*for timezoneId field*
-
-## post basic patient info in order to create a patient record
-
-**mobileNumberWithCountryCode must be prefixed with countryCode**
-
+```
+* Get list of time zones for timezoneId field
+```
+ GET v2/timezones 
+```
+#### 3. Create a Patient
+* Post basic patient info in order to create a patient record
+mobileNumberWithCountryCode must be prefixed with countryCode
+```
 POST v2/admin/patients
-
-*headers:*
-
+```
+headers:
 ```
 X-Api-Key:your_api_key
 X-Developer-Id:your_developer_id
 Authorization:Bearer token_from_token_api
 ```
-
-*body:*
-
+body:
 ```
 {
 "firstName": "John",
@@ -58,18 +57,20 @@ Authorization:Bearer token_from_token_api
 "preventSendingInvitation": true
 }
 ```
-
-## update patient profile 
-
-PUT patients/profile headers: X-Api-Key:your_api_key X-Developer-Id:your_developer_id Authorization:Bearer 
-
-*token_from_token_api*
-
-*body:*
-
-patientId is from previous step
-some fields such as heightUnit and weightUnit are using codes from step 2
-
+#### 4. Update Patient Profile 
+* Call Patient Profile, Update API
+```
+PUT patients/profile
+```
+headers: 
+```
+X-Api-Key:your_api_key 
+X-Developer-Id:your_developer_id 
+Authorization:Bearer token_from_token_api
+```
+body:
+* patientId is from previous step
+some fields such as heightUnit and weightUnit are using codes from Step 2
 ```
 {
 "emailAddress": "jdoe+001@example.com",
