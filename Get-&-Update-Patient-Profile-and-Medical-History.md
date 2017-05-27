@@ -1,5 +1,5 @@
-`because update patient profile API will replace the existing values with the provided values in the PUT payload, it is important to get the existing values before performing an update.`
-* Call Patient Profile Get API
+`Because updating API for a patient profile will replace the existing values with the provided values in the PUT payload, please ensure that the existing values are obtained prior  to performing an update.`
+* Call Patient Profile 
 ```
 GET v2/patients/profile/:patientId?include=all&role=4
 ```
@@ -212,18 +212,18 @@ Authorization:Bearer token_from_token_api
 }
 ``` 
 
-* Prepare update payload base on existing data
-<br/>Then call Patient Profile Update API
+* Prepare updated payload based on existing data
+* Call Patient Profile Update API
 ```
 PUT patients/profile
 ```
-&nbsp;&nbsp;&nbsp;headers: 
+headers: 
 ```
 X-Api-Key:your_api_key 
 X-Developer-Id:your_developer_id 
 Authorization:Bearer token_from_token_api
 ```
-&nbsp;&nbsp;&nbsp;body:
+body:
 ```
 {
   "emailAddress": "jdoe+10001@example.com",
