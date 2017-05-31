@@ -1,4 +1,5 @@
-`Because updating API for a patient profile will replace the existing values with the provided values in the PUT payload, please ensure that the existing values are obtained prior  to performing an update.`
+Because updating API for a patient profile will replace the existing values with the provided values in the PUT payload, please ensure that the existing values are obtained **prior** to performing an update.
+
 * Call Patient Profile 
 ```
 GET v2/patients/profile/:patientId?include=all&role=4
