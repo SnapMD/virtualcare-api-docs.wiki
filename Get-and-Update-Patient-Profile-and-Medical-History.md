@@ -55,7 +55,7 @@ Authorization:Bearer token_from_token_api
         "state": "England",
         "stateCode": "England",
         "zip": "E12",
-        "city": ""
+        "city": "London"
       },
       "addresses": [
         {
