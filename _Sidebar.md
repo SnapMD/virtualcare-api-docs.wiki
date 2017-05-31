@@ -1,5 +1,6 @@
 **Contents**
 * [Getting Started](Getting-Started)
+* [Get and Update Patient Profile and Medical History](Get-and-Update-Patient-Profile-and-Medical-History)
 * [Single Sign-On](Single-Sign-On)
  * [C# Example](SSO-Example-C-Sharp)
  * [PHP Example](SSO-Example-PHP)
