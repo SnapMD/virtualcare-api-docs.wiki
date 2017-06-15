@@ -205,4 +205,4 @@ The following block is a sample for **Call Patient Profile**. For further detail
 ``` 
 
 Annotated Sample Follows:
-
+![Patient Profile Sample Annotated.jpeg](Patient-Profile-Sample-Annotated.jpeg)
