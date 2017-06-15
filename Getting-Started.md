@@ -11,4 +11,4 @@ When you send requests to the VCM API, you will need to provide your assigned de
 
 ### API Reference
 
-While we feel that 90% of our customer's needs will be documented here, we also offer a full [API Reference](https://sandbox.connectedcare.md/api/help) for our clients. Please note that while we can provide support for the "core" API demonstrated here on the wiki, API calls documented in the reference and not here are considered part of our "extended" API, which is supported only on a best-effort basis.
+While we feel that 90% of our customer's needs will be documented here, we also offer a full [API Reference](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/) for our clients. Please note that while we can provide support for the "core" API demonstrated here on the wiki, API calls documented in the reference and not here are considered part of our "extended" API, which is supported only on a best-effort basis.
