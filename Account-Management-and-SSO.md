@@ -40,7 +40,7 @@ Any endpoints that handle administrative functions are listed under the "Adminis
 
 Use __*GET* v2/account/token__ to get an access token for the system, and __*GET* v2.1/hello/api-keys__ to get API keys for a second level of authentication.
 
-Both uses and co-users require validated tokens to access the system. The validation process for each token type is slightly different, but the endpoints for each are structured similarly. Use __*GET*__ on these endpoints to validate tokens.
+Both users and co-users require validated tokens to access the system. The validation process for each token type is slightly different, but the endpoints for each are structured similarly. Use __*GET*__ on these endpoints to validate tokens.
 
 1. __v2/account/couser/tokens/{token}/{codesetId}__
 2. __v2/account/user/tokens/{token}/{codesetId}__
