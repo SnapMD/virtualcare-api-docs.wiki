@@ -1,6 +1,6 @@
-There are many you can do with staff accounts, and the below calls should cover most of what you will need to add them into our system and manage them. You'll need to be logged in as a user with the correct roles in order to use these calls.
+There are many tasks you can accomplish with staff accounts, and the below calls should cover most of what you will need in order to add staff into our system and manage them. You will need to be logged in as a user with the correct roles in order to use these calls.
 
-*Note:* This page is still being built out. If you need to do other tasks, please contact us for support.
+*Note:* This page is still being built out. If you need to do tasks other than those listed here, please contact us for support.
 
 ## <a name="userList"></a>Listing Staff accounts
 Many calls, including checking for availability blocks and scheduling appointments require the IDs of the clinician you will be using.
