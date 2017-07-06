@@ -3,8 +3,7 @@ There are many tasks you can accomplish with staff accounts, and the below calls
 *Note:* This page is still being built out. If you need to do tasks other than those listed here, please contact us for support.
 
 ## <a name="userList"></a>Listing Staff accounts
-Many calls, including checking for availability blocks and scheduling appointments require the IDs of the clinician you will be using.
-
+Many calls, including checking for availability blocks and scheduling appointments require the ID/IDs of the provider in question.
 
 To use this endpoint, make a get request to `v2/clinicians/staffaccounts`. There are many query string parameters you can use to narrow the list, but if you do not include any, you will get a full list. The optional query string parameters you can use include:
 
