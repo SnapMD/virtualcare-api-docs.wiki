@@ -12,11 +12,11 @@ SnapMD must have an account set up for a specific user before that user may impl
 
 To set up SSO for a user's site, SnapMD requires the public half of a 2018 RSA key pair and the issuer name the site uses in its JWT data. Instructions for both of these will be provided when SnapMD receives an SSO request.
 
-The key pair ensures that a login request comes from a known server by signing it cryptographically. The issuer name matches a site's login request to its public key, which SnapMD has on file. These measures pevent an attacker from tampering with JWT data.
+The key pair ensures that a login request comes from a known server by signing it cryptographically. The issuer name matches a site's login request to its public key, which SnapMD has on file. These measures prevent an attacker from tampering with JWT data.
 
 # JWT Libraries
 
-For most purpose, clients should use a JWT library in the programming language their site uses. While it is possible to build the token manually, there is more chance for coding errors to happen. A list of JWT libraries can be found at [JWT.io](https://jwt.io/#libraries-io). To ensure that the library can generate the required data, it must support RS256 encryption as well as signing.
+For most purposes, clients should use a JWT library in the programming language their site uses. While it is possible to build the token manually, there is more chance for coding errors to happen. A list of JWT libraries can be found at [JWT.io](https://jwt.io/#libraries-io). To ensure that the library can generate the required data, it must support RS256 encryption as well as signing.
 
 # JWT Validation
 
@@ -30,7 +30,7 @@ SnapMD validates the following fields in JWT:
 
 ## Important Validation Note
 
-SnapMD does not check the referer header or do any source restriction on SSO calls. A token is verified by its cryptographic signature. As such, the private key a user employs to log into the system must be protected at all times. If this key is compromised, an attacker can impersonate users on a client site.
+SnapMD does not check the referrer header or do any source restriction on SSO calls. A token is verified by its cryptographic signature. As such, the private key a user employs to log into the system must be protected at all times. If this key is compromised, an attacker can impersonate users on a client site.
 
 # Using the JWT Token String
 

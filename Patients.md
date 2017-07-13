@@ -1,6 +1,6 @@
 # Purpose
 
-The Patients API accesses and modifies data about patients. The current v2 API has this functionality spread over various endpoints corresponding loosely to who may access this data. In a future version of the API, the endpoints will be standardized according to their function under the "patients" resource.
+The **Patients** API accesses and modifies data about patients. The current v2 API has this functionality spread over various endpoints corresponding loosely to who may access this data. In a future version of the API, the endpoints will be standardized according to their function under the "patients" resource.
 
 # Endpoint List
 
