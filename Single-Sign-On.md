@@ -8,7 +8,7 @@ The SSO process with JWT uses asymmetrical authentication.
 
 # Requirements for SSO
 
-SnapMD must have an account set up for a specific user before that user may implement SSO. Usually, this account can be set up, for a patient or staff (provider or admin), via the SnapMD API. See the API area pages for [patients](Patients) and [hospital staff](Hospitals-and-Staff) pages for details.
+SnapMD must have an account set up for a specific user before that user may implement SSO. Usually, this account can be set up, for a patient or staff (clinician or admin), via the SnapMD API. See the API area pages for [patients](Patients) and [hospital staff](Hospitals-and-Staff) pages for details.
 
 To set up SSO for a user's site, SnapMD requires the public half of a 2018 RSA key pair and the issuer name the site uses in its JWT data. Instructions for both of these will be provided when SnapMD receives an SSO request.
 
@@ -39,7 +39,7 @@ The JWT library, from the data provided by the client, generates a string of cha
 This token is combined with a client's web site address to create the login URL that the user will access. The formats are:
 
 * Patient access: `https://DOMAIN/customer.access?jwt=TOKEN`
-* Provider access: `https://DOMAIN/clinician.access?jwt=TOKEN`
+* Clinician access: `https://DOMAIN/clinician.access?jwt=TOKEN`
 * Admin access: `https://DOMAIN/admin.access?jwt=TOKEN`
 
 In the above URLs, "DOMAIN" is the domain for the client site and TOKEN is the JWT token created for the user. Redirect the user to this login URL or provide a clickable link, and the user will be taken to their homepage in the SnapMD system.
