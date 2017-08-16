@@ -8,7 +8,7 @@ The SSO process with JWT uses asymmetrical authentication.
 
 # Requirements for SSO
 
-SnapMD must have an account set up for a specific user before that user may implement SSO. Usually, this account can be set up, for a patient or physician, via the SnapMD API. See the API area pages for [patients](Patients) and [hospital staff](Hospitals-and-Staff) pages for details.
+SnapMD must have an account set up for a specific user before that user may implement SSO. Usually, this account can be set up, for a patient or staff (provider or admin), via the SnapMD API. See the API area pages for [patients](Patients) and [hospital staff](Hospitals-and-Staff) pages for details.
 
 To set up SSO for a user's site, SnapMD requires the public half of a 2018 RSA key pair and the issuer name the site uses in its JWT data. Instructions for both of these will be provided when SnapMD receives an SSO request.
 
@@ -23,7 +23,7 @@ For most purposes, clients should use a JWT library in the programming language 
 SnapMD validates the following fields in JWT:
 
 * **email** (string): The e-mail address for the user. This is used to identify the account in the SnapMD system.
-* **role** (string): The role of the user to be logged on. Currently, "patient" and "clinican" are supported.
+* **role** (string): The role of the user to be logged on. Currently, "patient", "clinican" and "admin" are supported.
 * **iss** (string): The issuer. This should be the issuer name that you verified with SnapMD support when setting up SSO.
 * **aud** (string): The audience for this token. It should always be "snapmd".
 * **exp** (integer): A timestamp ([UNIX time](https://en.wikipedia.org/wiki/Unix_time)) indicating a time after which the token should be considered invalid. SnapMD recommends that it be the current time plus 5-15 minutes. Longer expiration periods can be used in the sandbox for troubleshooting.
@@ -39,7 +39,7 @@ The JWT library, from the data provided by the client, generates a string of cha
 This token is combined with a client's web site address to create the login URL that the user will access. The formats are:
 
 * Patient access: `https://DOMAIN/customer.access?jwt=TOKEN`
-* Clinician access: `https://DOMAIN/clinician.access?jwt=TOKEN`
+* Provider access: `https://DOMAIN/clinician.access?jwt=TOKEN`
 * Admin access: `https://DOMAIN/admin.access?jwt=TOKEN`
 
 In the above URLs, "DOMAIN" is the domain for the client site and TOKEN is the JWT token created for the user. Redirect the user to this login URL or provide a clickable link, and the user will be taken to their homepage in the SnapMD system.
