@@ -7,7 +7,7 @@
  * [Python Example](SSO-Example-Python)
  * [Mobile SSO](Mobile-SSO)
 * [Utility Calls](Utility-Calls)
-* [Patients](Patients)
+* [Patient Management](Patient-Management)
 * [Staff Management](Staff-Management)
 * [Scheduling Appointments](Scheduling-Appointments)
 * [Managing Availability](Managing-Availability)
