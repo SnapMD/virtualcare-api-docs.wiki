@@ -93,7 +93,7 @@ Sample code for client (reference - IdentityServer)
 
 In identityserver we have added HTTPGET method https://snapmd-sso.azurewebsites.net/api/inbound to verify the callback details. In this method we do additional call to get consultation details
 
-![sample -postman](Sample-1png)
+![sample -postman](Sample-1.png)
 
 Client can make additional call to get profile details
 
