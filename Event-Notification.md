@@ -60,7 +60,8 @@ private async Task<IHttpActionResult> GetConsultationId(int consultationId)
 
 
 
-Example response of HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}
+_Example response of HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}_
+```
 {                           
    "consultationId" : 41005,
    "assignedDoctorId" : 123,
@@ -82,17 +83,17 @@ Example response of HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultat
    "doctorName" : "dr joe",
    "profileImagePath" : "image path goes here"
 }
+```
 
 
-
-Note : When patient enters to waiting room from onDemand consultation, doctor information is unknown during that time. Hence doctor related properties will be missing or null from above json
+_Note : When patient enters to waiting room from onDemand consultation, doctor information is unknown during that time. Hence doctor related properties will be missing or null from above json_
 
 Sample code for client (reference - IdentityServer)
-
+![Sample - IdentityServer](Sample-2.png)
 
 In identityserver we have added HTTPGET method https://snapmd-sso.azurewebsites.net/api/inbound to verify the callback details. In this method we do additional call to get consultation details
 
-
+![sample -postman](Sample-1png)
 
 Client can make additional call to get profile details
 
