@@ -1,7 +1,7 @@
 We have added a Event Notification feature.  When a patient enters into virtual waiting room, we do a callback on the provided client callback url. 
 
 Provide secret and callback url in the Help Desk 
-
+![Secret-Callback.png](Secret-Callback.png)
 
 Secret is mandatory field. When we do a callback we provide a hash value of {secret}{responsebody}{timestamp} so you can validate the callback
 
@@ -36,6 +36,7 @@ From the request body you get the consultationId. Now you can make a call to HTT
 
 Example code calling HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}
 
+```
 private async Task<IHttpActionResult> GetConsultationId(int consultationId)
 {
     var adminToken = await SsoController.GetAdminToken(_snapSite);
@@ -54,12 +55,13 @@ private async Task<IHttpActionResult> GetConsultationId(int consultationId)
         //...
     }
 }
+```
 
 
 
 
-
-Example response of HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}
+_Example response of HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}_
+```
 {                           
    "consultationId" : 41005,
    "assignedDoctorId" : 123,
@@ -81,17 +83,17 @@ Example response of HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultat
    "doctorName" : "dr joe",
    "profileImagePath" : "image path goes here"
 }
+```
 
 
-
-Note : When patient enters to waiting room from onDemand consultation, doctor information is unknown during that time. Hence doctor related properties will be missing or null from above json
+_Note : When patient enters to waiting room from onDemand consultation, doctor information is unknown during that time. Hence doctor related properties will be missing or null from above json_
 
 Sample code for client (reference - IdentityServer)
-
+![Sample - IdentityServer](Sample-1.png)
 
 In identityserver we have added HTTPGET method https://snapmd-sso.azurewebsites.net/api/inbound to verify the callback details. In this method we do additional call to get consultation details
 
-
+![sample -postman](Sample-2.png)
 
 Client can make additional call to get profile details
 
