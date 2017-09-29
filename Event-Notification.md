@@ -36,6 +36,7 @@ From the request body you get the consultationId. Now you can make a call to HTT
 
 Example code calling HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}
 
+```
 private async Task<IHttpActionResult> GetConsultationId(int consultationId)
 {
     var adminToken = await SsoController.GetAdminToken(_snapSite);
@@ -54,7 +55,7 @@ private async Task<IHttpActionResult> GetConsultationId(int consultationId)
         //...
     }
 }
-
+```
 
 
 
