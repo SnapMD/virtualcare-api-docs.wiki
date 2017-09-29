@@ -1,7 +1,7 @@
 We have added a Event Notification feature.  When a patient enters into virtual waiting room, we do a callback on the provided client callback url. 
 
 Provide secret and callback url in the Help Desk 
-
+![Secret-Callback.png](Secret-Callback.png)
 
 Secret is mandatory field. When we do a callback we provide a hash value of {secret}{responsebody}{timestamp} so you can validate the callback
 
