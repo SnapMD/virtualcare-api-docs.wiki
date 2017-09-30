@@ -11,3 +11,4 @@
 * [Staff Management](Staff-Management)
 * [Scheduling Appointments](Scheduling-Appointments)
 * [Managing Availability](Managing-Availability)
+* [Event Notification](Event-Notification)
