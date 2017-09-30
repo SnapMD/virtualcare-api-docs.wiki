@@ -80,8 +80,7 @@ _Example response of HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consulta
    "primaryConsern" : "cold",
    "secondaryConsern" : "allergy",
    "note" : "consultation note goes here",
-   "doctorName" : "dr joe",
-   "profileImagePath" : "image path goes here"
+   "doctorName" : "dr joe"
 }
 ```
 
