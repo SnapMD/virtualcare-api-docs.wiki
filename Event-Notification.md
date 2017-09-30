@@ -34,8 +34,7 @@ _Request body of the received callback as HTTPPOST_
 
 From the request body you get the consultationId. Now you can make a call to HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId} to get the consultation details. 
 
-Example code calling HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}
-
+_Example code calling HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}_
 ```
 private async Task<IHttpActionResult> GetConsultationId(int consultationId)
 {
@@ -56,9 +55,6 @@ private async Task<IHttpActionResult> GetConsultationId(int consultationId)
     }
 }
 ```
-
-
-
 
 _Example response of HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}_
 ```
@@ -83,7 +79,6 @@ _Example response of HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consulta
    "doctorName" : "dr joe"
 }
 ```
-
 
 _Note : When patient enters to waiting room from onDemand consultation, doctor information is unknown during that time. Hence doctor related properties will be missing or null from above json_
 
