@@ -179,6 +179,7 @@ Hospitals: __v2.1/providers/profile-images__
 
 1. Use __*GET* v2/clinicians/{userId}/hospitals/{hospitalId}/roles__ to get the user's active roles
 2. Use __*GET* v2/clinicians/{userId}/limit__ GET check a user's roles and whether the roles are available in a hospital.
+3. Use __*GET* v2/clinicians/roles/infos__ to get the info of the roles, including roleId.
 
 ### Tags
 
