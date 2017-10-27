@@ -36,6 +36,17 @@ It is usually best to implement these pieces as part of a single object, but tha
 
 The SnapMD API function GetUserToken() should be used to retrieve a SnapMD system access token.
 
+```
+    //patientBearerToken 
+    //response to be used by mobile
+    public class SerializableToken
+    {
+        public string access_token { get; set; }
+
+        public DateTimeOffset? expires { get; set; }
+    }
+```
+
 ## Registration
 
 In order to implement proper SSO registration, a client must be able to do the following:
