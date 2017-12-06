@@ -28,6 +28,17 @@ Response Code (Success): 200 OK
     "email": "patient@example.com",
     "dob": "1981-12-10T01:01:01Z",
     "address": "121 W Lexington Dr, Glendale, CA 91203",
+    "addressObject": {
+         "line1": "121 W Lexington Drive",
+         "line2": "Suite 412",
+         "city": "Glendale",
+         "state": "CA",
+         "stateCode": "CA",
+         "postalCode": "91203",
+         "countryCode": "US",
+         "country": "US",
+         "addressText": "121 W Lexington Dr, Glendale, CA 91203"
+      },
     "countryId": 1,
     "timeZoneId": 83,
     "mobileNumberWithCountryCode": "+1-555-555-1212",
@@ -68,6 +79,17 @@ Response Code (Success): 200 OK
     {
       "_dob": "1981-04-28T00:00:00Z",
       "address": "121 W Lexington Dr, Glendale, CA 91203",
+      "addressObject": {
+         "line1": "121 W Lexington Drive",
+         "line2": "Suite 412",
+         "city": "Glendale",
+         "state": "CA",
+         "stateCode": "CA",
+         "postalCode": "91203",
+         "countryCode": "US",
+         "country": "US",
+         "addressText": "121 W Lexington Dr, Glendale, CA 91203"
+      },
       "addresses": [
         {
           "addressText": "121 W Lexington Dr, Glendale, CA 91203",
@@ -101,7 +123,13 @@ To create a user, you will need to post a JSON request to `/api/v2/admin/patient
 * lastName - (string) The patient's last (family) name
 * email - (string) The e-mail address for the user. This will be their login
 * dob - (string) An [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date representing the patient's date of birth
-* address - (string) The address of the patient
+* address - null - deprecated
+* addressObject - (object) The complete address of the patient
+    * line1 - (string) Line 1 of the patient address
+    * line2 - (string) Line 2 of the patient address
+    * city - (string) City of the patient address
+    * state & stateCode - (string) State code of the patient address, can be blank for non US addresses
+    * country & countryCode - (string) ISO Country code of the patient address, view codes [here](http://www.nationsonline.org/oneworld/country_code_list.htm)
 * countryId - (integer) The ID of the country where the user resides. You can find a list of country IDs with the [Utility-Calls#getCountry](Get Country) API call
 * timeZoneId - (integer) The ID of the timezone for the user. You can find a list of timezones with the [Utility-Calls#getTz](Get Timezone) API call
 * mobileNumberWithCountryCode - (string) The user's mobile number (used for SMS appointment reminders)
@@ -133,7 +161,17 @@ Response Code (Success): 200 OK
   "lastName": "Doe",
   "email": "jdoe@example.com",
   "dob": "1981-12-10T10:01:01Z",
-  "address": "121 W Lexington Dr, Glendale, CA 91203",
+  "address": null,
+  "addressObject": {
+         "line1": "121 W Lexington Drive",
+         "line2": "Suite 412",
+         "city": "Glendale",
+         "state": "CA",
+         "stateCode": "CA",
+         "postalCode": "91203",
+         "countryCode": "US",
+         "country": "US"
+      },
   "countryId": 1,
   "timeZoneId": 83,
   "mobileNumberWithCountryCode": "+1-555-555-4321",
