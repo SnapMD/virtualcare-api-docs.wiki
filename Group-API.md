@@ -50,8 +50,8 @@ Returns a group with specified _groupId_ along with members and subgroups.
 
 ## Create or update patients group
 
-| _URL_ | POST https://{{host}}/api/v2/patients/groups|
-| | PUT https://{{host}}/api/v2/patients/groups/{groupId} |
+| _URL_ | POST https://{{host}}/api/v2/patients/groups |
+| &nbsp; | PUT https://{{host}}/api/v2/patients/groups/{groupId} |
 | --- | --- |
 | _Query parameters_ | no |
 | _Body_ | SnapMD.VirtualCare.ApiModels.PatientsGroupRequest |
