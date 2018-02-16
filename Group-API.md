@@ -74,8 +74,7 @@ Removes the group with all it subgroups. If a group or any subgroup contains pat
 
 ## Assign patients to groups
 
-| _URL_ | POST https://{{host}}/api/v2/patients/groups/patients
-PUT https://{{host}}/api/v2/patients/groups/patients |
+| _URL_ | POST https://{{host}}/api/v2/patients/groups/patients <br/> PUT https://{{host}}/api/v2/patients/groups/patients |
 | --- | --- |
 | _Query parameters_ | no |
 | _Body_ | int[] GroupsIds
@@ -137,8 +136,7 @@ Returns a group with specified _groupId_ along with members and subgroups.
 
 ## Create or update providers group
 
-| _URL_ | POST https://{{host}}/api/v2/clinicians/groups
-PUT https://{{host}}/api/v2/clinicians/groups/{groupId} |
+| _URL_ | POST https://{{host}}/api/v2/clinicians/groups <br /> PUT https://{{host}}/api/v2/clinicians/groups/{groupId} |
 | --- | --- |
 | _Query parameters_ | no |
 | _Body_ | SnapMD.VirtualCare.ApiModels.ClinicianGroupRequest |
