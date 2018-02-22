@@ -12,3 +12,4 @@
 * [Scheduling Appointments](Scheduling-Appointments)
 * [Managing Availability](Managing-Availability)
 * [Event Notification](Event-Notification)
+* [Group API](Group-API)
