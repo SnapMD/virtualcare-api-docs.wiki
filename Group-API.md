@@ -24,7 +24,7 @@ Patients groups API methods are located in _SnapMD.Web.Api.Patients.Controllers.
 | --- | --- |
 | _Query parameters_ | no |
 | _Body_ | no |
-| _Result_ | List&lt;SnapMD.VirtualCare.ApiModels.PatientsGroupResponse&gt; |
+| _Result_ | [List&lt;PatientsGroupResponse&gt;](Patient-Group-API-Request-Response-Structures#list-of-patientsgroupresponse) |
 
 Returns complete patients groups tree along with patients assigned to each group. Result is a list of all top-level groups with members (patients) and subgroups.
 
@@ -34,7 +34,7 @@ Returns complete patients groups tree along with patients assigned to each group
 | --- | --- |
 | _Query parameters_ | patientId=&lt;int&gt; |
 | _Body_ | no |
-| _Result_ | List&lt;SnapMD.VirtualCare.ApiModels.PatientsGroupResponse&gt; |
+| _Result_ | [List&lt;PatientsGroupResponse&gt;](Patient-Group-API-Request-Response-Structures#list-of-patientsgroupresponse) |
 
 Returns a list of groups (at any hierarchy level) assigned to a patient with given _patientId_. No members or subgroups for groups are returned, only the groups themselves.
 
@@ -44,7 +44,7 @@ Returns a list of groups (at any hierarchy level) assigned to a patient with giv
 | --- | --- |
 | _Query parameters_ | no |
 | _Body_ | no |
-| _Result_ | SnapMD.VirtualCare.ApiModels.PatientsGroupResponse |
+| _Result_ | [PatientsGroupResponse](Patient-Group-API-Request-Response-Structures#patientsgroupresponse) |
 
 Returns a group with specified _groupId_ along with members and subgroups.
 
@@ -53,8 +53,8 @@ Returns a group with specified _groupId_ along with members and subgroups.
 | _URL_ | POST https://{{host}}/api/v2/patients/groups <br /> PUT https://{{host}}/api/v2/patients/groups/{groupId} |
 | --- | --- |
 | _Query parameters_ | no |
-| _Body_ | SnapMD.VirtualCare.ApiModels.PatientsGroupRequest |
-| _Result_ | SnapMD.VirtualCare.ApiModels.PatientsGroupResponse |
+| _Body_ | [PatientsGroupRequest](Patient-Group-API-Request-Response-Structures#patientsgrouprequest) |
+| _Result_ | [PatientsGroupResponse](Patient-Group-API-Request-Response-Structures#patientsgroupresponse) |
 
 Creates (if groupId==null, for POST only) or updates (if groupId!=null) patients group. May change any parameter of the group, including parent group id, thus changing groups hierarchy. Can not create subgroups.
 
