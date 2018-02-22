@@ -1,5 +1,5 @@
 # Patient Group API Request / Response Structures
-
+---
 ## PatientsGroupRequest
 |Name|Description|Type|Additional information|
 |--- |--- |--- |--- |
