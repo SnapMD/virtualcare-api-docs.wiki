@@ -16,8 +16,6 @@ Read-only API methods are accessible by any registered user, methods which creat
 
 # Patients groups API
 
-Patients groups API methods are located in _SnapMD.Web.Api.Patients.Controllers.PatientsGroupsController_ class.
-
 ## Get complete group tree
 
 | _URL_ | GET https://{{host}}/api/v2/patients/groups |
@@ -99,8 +97,6 @@ Removes all specified patients from all specified groups and their subgroups dow
 PUT method just adds specified patients to groups, POST completely replaces assigned patients in the groups.
 
 # Providers groups API
-
-Providers groups API methods are located in _SnapMD.Web.Api.Patients.Clinicians.GroupsController_ class.
 
 **Warning.** _ClinicianId_ in this API is actually _User.UserId_, not _HospitalStaffProfile.StaffId_.
 
