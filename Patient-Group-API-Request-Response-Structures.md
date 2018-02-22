@@ -90,3 +90,65 @@
   "parentGroupId": 1
 }
 ```
+---
+## List of PatientsGroupResponse
+|Name|Description|Type|Additional information|
+|--- |--- |--- |--- |
+|Data|The payload being returned to the requestor.|Collection of PatientsGroupResponse|None.|
+|Message|An optional message that may be useful if the response code is greater than 200 and less than 300 but needs more explanation.|string|None.|
+|Total|Used in paginated requests to indicate the number of records available. This feature is not enabled for all calls, so please contact developer support for more information.|integer|None.|
+
+#### Sample:
+```javascript
+{
+  "data": [
+    {
+      "$id": "2",
+      "patientId": 1,
+      "hospitalId": 1,
+      "modifiedDate": "2018-02-22T22:34:44.8499857Z",
+      "subGroups": [
+        {
+          "$ref": "2"
+        },
+        {
+          "$ref": "2"
+        }
+      ],
+      "members": [
+        {
+          "$id": "3",
+          "profileId": 1,
+          "hospitalId": 1,
+          "firstName": "sample string 2",
+          "lastName": "sample string 3",
+          "gender": "sample string 4",
+          "profileImagePath": "sample string 5",
+          "dob": "sample string 6"
+        },
+        {
+          "$ref": "3"
+        }
+      ],
+      "patientsIds": [
+        1,
+        2
+      ],
+      "groupId": 1,
+      "groupsIds": [
+        1,
+        2
+      ],
+      "name": "sample string 1",
+      "description": "sample string 2",
+      "statusCode": 0,
+      "parentGroupId": 1
+    },
+    {
+      "$ref": "2"
+    }
+  ],
+  "message": "sample string 1",
+  "total": 1
+}
+```
