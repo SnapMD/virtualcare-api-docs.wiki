@@ -110,7 +110,7 @@ Providers groups API methods are located in _SnapMD.Web.Api.Patients.Clinicians.
 | --- | --- |
 | _Query parameters_ | no |
 | _Body_ | no |
-| _Result_ | List&lt;SnapMD.VirtualCare.ApiModels.ClinicianGroupResponse&gt; |
+| _Result_ | [List&lt;ClinicianGroupResponse&gt;](Provider-Group-API-Request-Response-Structures#list-of-cliniciangroupresponse) |
 
 Returns complete providers groups tree along with providers assigned to each group. Result is a list of all top-level groups with members (providers) and subgroups.
 
@@ -120,7 +120,7 @@ Returns complete providers groups tree along with providers assigned to each gro
 | --- | --- |
 | _Query parameters_ | clinicianId=&lt;int&gt; |
 | _Body_ | no |
-| _Result_ | List&lt; SnapMD.VirtualCare.ApiModels.ClinicianGroupResponse &gt; |
+| _Result_ | [List&lt;ClinicianGroupResponse&gt;](Provider-Group-API-Request-Response-Structures#list-of-cliniciangroupresponse) |
 
 Returns a list of groups (at any hierarchy level) assigned to a clinician with given _clinicianId_ (which is _userId_ in fact). No members or subgroups for groups are returned, only the groups themselves.
 
@@ -130,7 +130,7 @@ Returns a list of groups (at any hierarchy level) assigned to a clinician with g
 | --- | --- |
 | _Query parameters_ | no |
 | _Body_ | no |
-| _Result_ | SnapMD.VirtualCare.ApiModels.ClinicianGroupResponse |
+| _Result_ | [ClinicianGroupResponse](Provider-Group-API-Request-Response-Structures#cliniciangroupresponse) |
 
 Returns a group with specified _groupId_ along with members and subgroups.
 
@@ -139,8 +139,8 @@ Returns a group with specified _groupId_ along with members and subgroups.
 | _URL_ | POST https://{{host}}/api/v2/clinicians/groups <br /> PUT https://{{host}}/api/v2/clinicians/groups/{groupId} |
 | --- | --- |
 | _Query parameters_ | no |
-| _Body_ | SnapMD.VirtualCare.ApiModels.ClinicianGroupRequest |
-| _Result_ | SnapMD.VirtualCare.ApiModels.ClinicianGroupResponse |
+| _Body_ | [ClinicianGroupRequest](Provider-Group-API-Request-Response-Structures#cliniciangrouprequest) |
+| _Result_ | [ClinicianGroupResponse](Provider-Group-API-Request-Response-Structures#cliniciangroupresponse) |
 
 Creates (if groupId==null, for POST only) or updates (if groupId!=null) providers group. May change any parameter of the group, including parent group id, thus changing groups hierarchy. Can not create subgroups.
 
