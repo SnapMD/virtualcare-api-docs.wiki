@@ -1,4 +1,4 @@
-# Patient Group API Request / Response Parameters
+# Patient Group API Request / Response Structures
 
 ## PatientsGroupRequest
 |Name|Description|Type|Additional information|
