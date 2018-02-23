@@ -10,13 +10,13 @@ Each hospital has its own groups which also do not intersect.
 
 In theory, a user may be assigned to any group(s)/subgroup(s), but our API respects the hierarchical structure, and users assigned to a subgroup will **also** be assigned to all of its parent groups. However, a user may be assigned to some parent groups but none of its subgroups.
 
-Patient and Provider Group APIs are almost symmetric, although provider group API is older and contains some outdated methods.
+Patient and Provider Group APIs are almost symmetric, although the Provider Group API is older and contains some outdated methods.
 
 As read-only API methods are accessible by any registered user, methods which create/modify/delete groups are accessible by hospital admins. **No other permissions (role functions) are checked!**
 
 # Patient Groups API
 
-## Get complete group tree
+## Get Complete Group Tree
 
 | _URL_ | GET https://{{host}}/api/v2/patients/groups |
 | --- | --- |
@@ -56,7 +56,7 @@ Returns a group with specified _groupId_ along with members and subgroups.
 
 Creates (if groupId==null, for POST only) or updates (if groupId!=null) patients group. May change any parameter of the group, including parent group id, thus changing the groups' hierarchy. Cannot create subgroups.
 
-This method is also able to assign patients to a group (_PatientsIds_ property of the request body), but **It&#39;s not recommended** , because it cannot un-assign patients and is inconsistent with hierarchical group structure. Use &quot;_v2/patients/groups/patients_&quot; methods below instead.
+This method is also able to assign patients to a group (_PatientsIds_ property of the request body), but **It is not recommended** , because it cannot un-assign patients and is inconsistent with hierarchical group structure. Use &quot;_v2/patients/groups/patients_&quot; methods below instead.
 
 Returns updated group definition with complete subtree (_subgroups_ property) and assigned patients (_members_ property).
 
