@@ -2,7 +2,7 @@
 
 Patients and clinicians may be assigned to groups. Groups are used for filtering and other purposes.
 
-Groups are combined into the File Tree (a hierarchy of files). More precisely, groups are combined into two distinct File Trees: Patient Groups and Provider Groups. Those two file trees do not intersect; i.e.: The provider can not be assigned to a Patient Group and vice versa.
+Groups are combined into the File Tree (a hierarchy of files). More precisely, groups are combined into two distinct File Trees: Patient Groups and Provider Groups. Those two file trees do not intersect; i.e.: The provider cannot be assigned to a Patient Group and vice versa.
 
  ![Group Dialog](group-dialog.png)
 
