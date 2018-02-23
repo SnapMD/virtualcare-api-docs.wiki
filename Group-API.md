@@ -2,19 +2,19 @@
 
 Patients and clinicians may be assigned to groups. Groups are used for filtering and other purposes.
 
-Groups are combined into the tree, more precisely, two distinct trees: patients groups and providers groups. Those two trees do not intersect, i.e. provider can not be assigned to patients group and vice versa.
+Groups are combined into the File Tree (a hierarchy of files). More precisely, groups are combined into two distinct File Trees: Patient Groups and Provider Groups. Those two file trees do not intersect; i.e.: The provider can not be assigned to a Patient Group and vice versa.
 
  ![Group Dialog](group-dialog.png)
 
 Each hospital has its own groups which also do not intersect.
 
-In theory, user may be assigned to any groups/subgroups, but in fact API respects the hierarchical structure and users assigned to a subgroup will also be assigned to all its parent groups. Although the user may be assigned to some parent group and none of its subgroups.
+In theory, a user may be assigned to any group(s)/subgroup(s), but our API respects the hierarchical structure, and users assigned to a subgroup will **also** be assigned to all of its parent groups. However, a user may be assigned to some parent groups but none of its subgroups.
 
-Patient and provider groups APIs are almost symmetric, although provider groups API is older and contains some outdated methods.
+Patient and provider group APIs are almost symmetric, although provider group API is older and contains some outdated methods.
 
-Read-only API methods are accessible by any registered user, methods which create/modify/delete groups are accessible by hospital admins. **No other permissions (role functions) are checked!**
+As read-only API methods are accessible by any registered user, methods which create/modify/delete groups are accessible by hospital admins. **No other permissions (role functions) are checked!**
 
-# Patients groups API
+# Patient Groups API
 
 ## Get complete group tree
 
@@ -24,9 +24,9 @@ Read-only API methods are accessible by any registered user, methods which creat
 | _Body_ | no |
 | _Result_ | [List&lt;PatientsGroupResponse&gt;](Patient-Group-API-Request-Response-Structures#list-of-patientsgroupresponse) |
 
-Returns complete patients groups tree along with patients assigned to each group. Result is a list of all top-level groups with members (patients) and subgroups.
+Returns complete patient group file tree along with patients assigned to each group. Result is a list of all top-level groups with members (patients) and subgroups.
 
-## Get groups assigned to particular patient
+## Get Groups Assigned to Particular Patient
 
 | _URL_ | GET https://{{host}}/api/v2/patients/groups |
 | --- | --- |
@@ -36,7 +36,7 @@ Returns complete patients groups tree along with patients assigned to each group
 
 Returns a list of groups (at any hierarchy level) assigned to a patient with given _patientId_. No members or subgroups for groups are returned, only the groups themselves.
 
-## Get particular patients group
+## Get Particular Patients Group
 
 | _URL_ | GET https://{{host}}/api/v2/patients/groups/{groupId} |
 | --- | --- |
@@ -46,7 +46,7 @@ Returns a list of groups (at any hierarchy level) assigned to a patient with giv
 
 Returns a group with specified _groupId_ along with members and subgroups.
 
-## Create or update patients group
+## Create or Update Patients Group
 
 | _URL_ | POST https://{{host}}/api/v2/patients/groups <br /> PUT https://{{host}}/api/v2/patients/groups/{groupId} |
 | --- | --- |
@@ -54,13 +54,13 @@ Returns a group with specified _groupId_ along with members and subgroups.
 | _Body_ | [PatientsGroupRequest](Patient-Group-API-Request-Response-Structures#patientsgrouprequest) |
 | _Result_ | [PatientsGroupResponse](Patient-Group-API-Request-Response-Structures#patientsgroupresponse) |
 
-Creates (if groupId==null, for POST only) or updates (if groupId!=null) patients group. May change any parameter of the group, including parent group id, thus changing groups hierarchy. Can not create subgroups.
+Creates (if groupId==null, for POST only) or updates (if groupId!=null) patients group. May change any parameter of the group, including parent group id, thus changing the groups' hierarchy. Cannot create subgroups.
 
-This method is also able to assign patients to a group (_PatientsIds_ property of the request body), but **It&#39;s not recommended** , because it can&#39;t unassign patients and is inconsistent with hierarchical groups structure. Use &quot;_v2/patients/groups/patients_&quot; methods below instead.
+This method is also able to assign patients to a group (_PatientsIds_ property of the request body), but **It&#39;s not recommended** , because it cannot un-assign patients and is inconsistent with hierarchical group structure. Use &quot;_v2/patients/groups/patients_&quot; methods below instead.
 
 Returns updated group definition with complete subtree (_subgroups_ property) and assigned patients (_members_ property).
 
-## Remove patients group
+## Remove Patients Group
 
 | _URL_ | DELETE https://{{host}}/api/v2/patients/groups/{groupId} |
 | --- | --- |
@@ -68,9 +68,9 @@ Returns updated group definition with complete subtree (_subgroups_ property) an
 | _Body_ | no |
 | _Result_ | HTTP response code and string message |
 
-Removes the group with all it subgroups. If a group or any subgroup contains patients, request fails.
+Removes the group with all its subgroups. If a group or any subgroup contains patients, request fails.
 
-## Assign patients to groups
+## Assign Patients to Groups
 
 | _URL_ | POST https://{{host}}/api/v2/patients/groups/patients <br/> PUT https://{{host}}/api/v2/patients/groups/patients |
 | --- | --- |
@@ -79,11 +79,11 @@ Removes the group with all it subgroups. If a group or any subgroup contains pat
 int[] PatientsIds |
 | _Result_ | HTTP response code |
 
-Assigns all specified patients to all specified groups and their parents up to the top level groups.
+Assigns all specified patients to all specified groups and their parents up to the top-level groups.
 
-PUT method just adds specified patients to groups, POST completely replaces assigned patients in the groups.
+PUT method just adds specified patients to groups; POST completely replaces assigned patients in the groups.
 
-## Removes patients from groups
+## Remove Patients from Groups
 
 | _URL_ | DELETE https://{{host}}/api/v2/patients/groups/patients |
 | --- | --- |
@@ -94,13 +94,13 @@ int[] PatientsIds |
 
 Removes all specified patients from all specified groups and their subgroups down to the terminal level groups.
 
-PUT method just adds specified patients to groups, POST completely replaces assigned patients in the groups.
+PUT method just adds specified patients to groups; POST completely replaces assigned patients in the groups.
 
-# Providers groups API
+# Provider Groups API
 
 **Warning.** _ClinicianId_ in this API is actually _User.UserId_, not _HospitalStaffProfile.StaffId_.
 
-## Get complete group tree
+## Get Complete Group Tree
 
 | _URL_ | GET https://{{host}}/api/v2/clinicians/groups |
 | --- | --- |
@@ -108,9 +108,9 @@ PUT method just adds specified patients to groups, POST completely replaces assi
 | _Body_ | no |
 | _Result_ | [List&lt;ClinicianGroupResponse&gt;](Provider-Group-API-Request-Response-Structures#list-of-cliniciangroupresponse) |
 
-Returns complete providers groups tree along with providers assigned to each group. Result is a list of all top-level groups with members (providers) and subgroups.
+Returns complete provider groups tree along with providers assigned to each group. Result is a list of all top-level groups with members (providers) and subgroups.
 
-## Get groups assigned to particular provider
+## Get Groups Assigned to Particular Provider
 
 | _URL_ | GET https://{{host}}/api/v2/clinicians/groups |
 | --- | --- |
@@ -118,9 +118,9 @@ Returns complete providers groups tree along with providers assigned to each gro
 | _Body_ | no |
 | _Result_ | [List&lt;ClinicianGroupResponse&gt;](Provider-Group-API-Request-Response-Structures#list-of-cliniciangroupresponse) |
 
-Returns a list of groups (at any hierarchy level) assigned to a clinician with given _clinicianId_ (which is _userId_ in fact). No members or subgroups for groups are returned, only the groups themselves.
+Returns a list of groups (at any hierarchy level) assigned to a clinician with given _clinicianId_ (which is actually  _userId_ ). No members or subgroups for groups are returned, only the groups themselves.
 
-## Get particular providers group
+## Get Particular Providers Group
 
 | _URL_ | GET https://{{host}}/api/v2/clinicians/groups/{groupId} |
 | --- | --- |
@@ -130,7 +130,7 @@ Returns a list of groups (at any hierarchy level) assigned to a clinician with g
 
 Returns a group with specified _groupId_ along with members and subgroups.
 
-## Create or update providers group
+## Create or Update Providers Group
 
 | _URL_ | POST https://{{host}}/api/v2/clinicians/groups <br /> PUT https://{{host}}/api/v2/clinicians/groups/{groupId} |
 | --- | --- |
@@ -138,13 +138,13 @@ Returns a group with specified _groupId_ along with members and subgroups.
 | _Body_ | [ClinicianGroupRequest](Provider-Group-API-Request-Response-Structures#cliniciangrouprequest) |
 | _Result_ | [ClinicianGroupResponse](Provider-Group-API-Request-Response-Structures#cliniciangroupresponse) |
 
-Creates (if groupId==null, for POST only) or updates (if groupId!=null) providers group. May change any parameter of the group, including parent group id, thus changing groups hierarchy. Can not create subgroups.
+Creates (if groupId==null, for POST only) or updates (if groupId!=null) providers group. May change any parameter of the group, including parent group id, thus changing groups' hierarchy. Cannot create subgroups.
 
-This method is also able to assign providers to a group (_ClinicianIds_ property of the request body), but **It&#39;s not recommended** , because it can&#39;t unassign providers and is inconsistent with hierarchical groups structure. Use &quot;_v2/clinicians/groups/clinicians_&quot; methods below instead.
+This method is also able to assign providers to a group (_ClinicianIds_ is property of the request body), but **It is not recommended** , because it cannot un-assign providers and is inconsistent with hierarchical groups structure. Use &quot;_v2/clinicians/groups/clinicians_&quot; methods below instead.
 
 Returns updated group definition with complete subtree (_subgroups_ property) and assigned providers (_members_ property).
 
-## Remove providers group
+## Remove Providers Group
 
 | _URL_ | DELETE https://{{host}}/api/v2/clinicians/groups/{groupId} |
 | --- | --- |
@@ -152,9 +152,9 @@ Returns updated group definition with complete subtree (_subgroups_ property) an
 | _Body_ | no |
 | _Result_ | HTTP response code and string message |
 
-Removes the group with all it subgroups. If a group or any subgroup contains providers, request fails.
+Removes the group with all its subgroups. If a group or any subgroup contains providers, request fails.
 
-## Assign providers to groups
+## Assign Providers to Groups
 
 | _URL_ | POST https://{{host}}/api/v2/clinicians/groups/clinicians |
 | --- | --- |
@@ -165,9 +165,9 @@ int[] ClinicianIds |
 
 Assigns all specified providers to all specified groups and their parents up to the top level groups. Group assignment is completely replaced, so providers not in a list are removed from a group.
 
-PUT method just adds specified patients to groups, POST completely replaces assigned patients in the groups.
+PUT method just adds specified providers to groups; POST completely replaces assigned providers in the groups.
 
-## Assign providers to a group
+## Assign Providers to a Group
 
 | _URL_ | PUT https://{{host}}/api/v2/ clinicians/groups/{groupId}/clinicians |
 | --- | --- |
@@ -177,7 +177,7 @@ PUT method just adds specified patients to groups, POST completely replaces assi
 
 Assigns all specified providers to a specified group and its parents up to the top level groups.
 
-## Removes providers from a group
+## Remove Providers from a Group
 
 | _URL_ | DELETE https://{{host}}/api/v2/clinicians/groups/{groupId}/clinicians |
 | --- | --- |
@@ -187,7 +187,7 @@ Assigns all specified providers to a specified group and its parents up to the t
 
 Removes all specified providers from a specified group and its subgroups down to the terminal level groups.
 
-## Removes providers from a group (obsolete)
+## Remove Providers from a Group (obsolete)
 
 | _URL_ | DELETE https://{{host}}/api/v2/clinicians/groups/{groupId}/clinicians/{clinicianId} |
 | --- | --- |
@@ -195,6 +195,6 @@ Removes all specified providers from a specified group and its subgroups down to
 | _Body_ | int[] ClinicianIds |
 | _Result_ | HTTP response code |
 
-Removes  specified provider from a specified group.
+Removes specified provider from a specified group.
 
 This method is not recommended, because it does not remove provider from subgroups. Use &quot;_v2/clinicians/groups/{groupId}/clinicians_&quot; above instead.
