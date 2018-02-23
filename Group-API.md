@@ -10,7 +10,7 @@ Each hospital has its own groups which also do not intersect.
 
 In theory, a user may be assigned to any group(s)/subgroup(s), but our API respects the hierarchical structure, and users assigned to a subgroup will **also** be assigned to all of its parent groups. However, a user may be assigned to some parent groups but none of its subgroups.
 
-Patient and provider group APIs are almost symmetric, although provider group API is older and contains some outdated methods.
+Patient and Provider Group APIs are almost symmetric, although provider group API is older and contains some outdated methods.
 
 As read-only API methods are accessible by any registered user, methods which create/modify/delete groups are accessible by hospital admins. **No other permissions (role functions) are checked!**
 
