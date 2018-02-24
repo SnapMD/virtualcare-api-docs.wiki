@@ -56,7 +56,7 @@ Returns a group with specified _groupId_ along with members and subgroups.
 
 Creates (if groupId==null, for POST only) or updates (if groupId!=null) patients group. May change any parameter of the group, including parent group id, thus changing the groups' hierarchy. Cannot create subgroups.
 
-This method is also able to assign patients to a group (_PatientsIds_ property of the request body), but **It is not recommended** , because it cannot un-assign patients and is inconsistent with hierarchical group structure. Use &quot;_v2/patients/groups/patients_&quot; methods below instead.
+This method is also able to assign patients to a group (_PatientsIds_ property of the request body), but **it is not recommended**, because it cannot un-assign patients and is inconsistent with hierarchical group structure. Use &quot;_v2/patients/groups/patients_&quot; methods below instead.
 
 Returns updated group definition with complete subtree (_subgroups_ property) and assigned patients (_members_ property).
 
