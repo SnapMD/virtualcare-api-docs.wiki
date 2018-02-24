@@ -9,7 +9,7 @@
 * [Utility Calls](Utility-Calls)
 * [Patient Management](Patient-Management)
 * [Staff Management](Staff-Management)
+* [Group API](Group-API)
 * [Scheduling Appointments](Scheduling-Appointments)
 * [Managing Availability](Managing-Availability)
 * [Event Notification](Event-Notification)
-* [Group API](Group-API)
