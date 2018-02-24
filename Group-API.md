@@ -140,7 +140,7 @@ Returns a group with specified _groupId_ along with members and subgroups.
 
 Creates (if groupId==null, for POST only) or updates (if groupId!=null) providers group. May change any parameter of the group, including parent group id, thus changing groups' hierarchy. Cannot create subgroups.
 
-This method is also able to assign providers to a group (_ClinicianIds_ is property of the request body), but **It is not recommended** , because it cannot un-assign providers and is inconsistent with hierarchical groups structure. Use &quot;_v2/clinicians/groups/clinicians_&quot; methods below instead.
+This method is also able to assign providers to a group (_ClinicianIds_ is property of the request body), but **it is not recommended**, because it cannot un-assign providers and is inconsistent with hierarchical groups structure. Use &quot;_v2/clinicians/groups/clinicians_&quot; methods below instead.
 
 Returns updated group definition with complete subtree (_subgroups_ property) and assigned providers (_members_ property).
 
