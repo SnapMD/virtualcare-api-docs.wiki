@@ -2,7 +2,7 @@
 
 Patients and clinicians may be assigned to groups. Groups are used for filtering and other purposes.
 
-Groups are combined into the File Tree (a hierarchy of files). More precisely, groups are combined into two distinct File Trees: Patient Groups and Provider Groups. Those two file trees do not intersect; i.e.: The provider cannot be assigned to a Patient Group and vice versa.
+Groups are combined into the Group Tree (a hierarchy of groups). More precisely, groups are combined into two distinct Group Trees: Patient Groups and Provider Groups. Those two group trees do not intersect; i.e.: The provider cannot be assigned to a Patient Group and vice versa.
 
  ![Group Dialog](group-dialog.png)
 
@@ -24,7 +24,7 @@ As read-only API methods are accessible by any registered user, methods which cr
 | _Body_ | no |
 | _Result_ | [List&lt;PatientsGroupResponse&gt;](Patient-Group-API-Request-Response-Structures#list-of-patientsgroupresponse) |
 
-Returns complete patient group file tree along with patients assigned to each group. Result is a list of all top-level groups with members (patients) and subgroups.
+Returns complete patient group tree along with patients assigned to each group. Result is a list of all top-level groups with members (patients) and subgroups.
 
 ## Get Groups Assigned to Particular Patient
 
