@@ -163,7 +163,7 @@ Removes the group with all its subgroups. If a group or any subgroup contains pr
 int[] ClinicianIds |
 | _Result_ | HTTP response code |
 
-Assigns all specified providers to all specified groups and their parents up to the top level groups. Group assignment is completely replaced, so providers not in a list are removed from a group.
+**Assigns all specified providers to all specified groups and their parents up to the top level groups.** Group assignment is completely replaced, so providers not in a list are removed from a group.
 
 PUT method just adds specified providers to groups; POST completely replaces assigned providers in the groups.
 
