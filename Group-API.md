@@ -79,7 +79,7 @@ Removes the group with all its subgroups. If a group or any subgroup contains pa
 int[] PatientsIds |
 | _Result_ | HTTP response code |
 
-Assigns all specified patients to all specified groups and their parents up to the top-level groups.
+**Assigns all specified patients to all specified groups and their parents up to the top-level groups.**
 
 PUT method just adds specified patients to groups; POST completely replaces assigned patients in the groups.
 
