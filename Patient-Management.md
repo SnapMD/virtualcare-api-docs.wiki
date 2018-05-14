@@ -136,6 +136,7 @@ To create a user, you will need to post a JSON request to `/api/v2/admin/patient
 * gender - (character) Either M for male or F for female
 * preventSendingInvitation - (boolean) Optional. Set to "true" if you want to supress the patient getting an account creation e-mail from the VCM system. Useful for account creation for SSO purposes. Defaults to "false".
 * status - (integer) Optional. Set to "1" if you want the user activated immediately. This makes the most sense if you set `preventSendingInvitation` to true. Defaults to "-1" which means the user account is not active.
+* createUserWithoutEmail - (bool) The user can be created without email.  Set to true if you want to create user without email address (login).
 
 You will get back a JSON response with a success message and the user's patient ID if the creation was a success.
 
