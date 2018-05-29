@@ -7,7 +7,7 @@ Many calls, including checking for availability blocks and scheduling appointmen
 
 To use this endpoint, make a get request to `v2/clinicians/staffaccounts`. There are many query string parameters you can use to narrow the list, but if you do not include any, you will get a full list. The optional query string parameters you can use include:
 
-* staffNameFilter - (string) A string that is used for a staff name search. Will do partial matches against all staff members.
+* staffNameFilter - (string required) A string that is used for a staff name search. Will do partial matches against all staff members.
 * includePendingDoctors - (boolean) A boolean value that can toggle return of staff accounts that have not yet been activated. Defaults to true.
 * includeDoctorsWithoutAppointmentPermission - (boolean) A boolean value that can toggle return of staff accounts that do not have appointment permission. Defaults to true.
 
