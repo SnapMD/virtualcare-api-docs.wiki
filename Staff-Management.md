@@ -45,6 +45,7 @@ Response Code (Success): 200 OK
 }
 ```
 
+---
 ### The following example shows us creating a staff with "Patient Presenter" role
 
 If organizations and locations are to be included, organization api should be called first to get the needed ids for the request.
