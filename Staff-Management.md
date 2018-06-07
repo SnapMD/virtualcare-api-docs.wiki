@@ -11,9 +11,9 @@ To use this endpoint, make a get request to `v2/clinicians/staffaccounts`. There
 * includePendingDoctors - (boolean) A boolean value that can toggle return of staff accounts that have not yet been activated. Defaults to true.
 * includeDoctorsWithoutAppointmentPermission - (boolean) A boolean value that can toggle return of staff accounts that do not have appointment permission. Defaults to true.
 
-### Example:
+## Examples:
 
-The following example shows us requesting all staff accounts.
+### The following example shows us requesting all staff accounts.
 
 #### Request
 **GET** https://sandbox.connectedcare.md/api/v2/clinicians/staffaccounts?staffNameFilter=
@@ -44,3 +44,57 @@ Response Code (Success): 200 OK
   "total": 1
 }
 ```
+
+### The following example shows us creating a staff with "Patient Presenter" role
+
+If organizations and locations are to be included, organization api should be called first to get the needed ids for the request.
+```
+GET v2/organizations
+```
+
+#### Request
+**POST** https://yourservice.sandbox.connectedcare.md/api/v2/clinicians/staffprofile
+
+Headers Sent:
+* X-Developer-Id: ****
+* X-Api-Key: ****
+* Authorization: ****
+
+Payload:
+```json
+{
+	"userDetails":{
+		"firstName":"Presenter 1",
+		"lastName":"Staff",
+		"email":"jdoe+pp1@example.com",
+		"phoneNumber":"+12135551212",
+		"cellPhoneNumber":"+13105551212",
+		"timeZoneId":83,
+		"receiveTextAlerts":false
+	},
+	"doctorProfileDetails": {
+		"dob": "1990-01-01",
+		"practicingSinceYear": 2010,
+		"department": ""
+	},
+	"roles":[{"description":"Patient Presenter"}],
+	"tags":"",
+	"serviceOrganizations":[
+		{"id":14,"locations":[{"id":40}]}
+	]
+}
+```
+
+#### Response
+Response Code (Success): 200 OK
+```json
+{
+    "data": [
+        {
+            "userId": 2396
+        }
+    ],
+    "total": 1
+}
+```
+
