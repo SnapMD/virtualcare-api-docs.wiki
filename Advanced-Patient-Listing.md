@@ -23,7 +23,8 @@ Payload:
 ---
 ### <a name="params">Body Parameters</a>
 
-<a href="/api/Help/ResourceModel?modelName=PatientsAccountsQuery">PatientsAccountsQuery</a>    <table class="help-page-table">
+#### PatientsAccountsQuery
+<table class="help-page-table">
         <thead>
             <tr><th>Name</th><th>Description</th><th>Type</th></tr>
         </thead>
@@ -79,7 +80,7 @@ Payload:
                         <p></p>
                     </td>
                     <td class="parameter-type">
-                        <a href="/api/Help/ResourceModel?modelName=ViewType">ViewType</a>
+                        [ViewType](Patient Search Filter Enum)
                     </td>
                 </tr>
                 <tr>
