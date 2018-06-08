@@ -80,7 +80,7 @@ Payload:
                         <p></p>
                     </td>
                     <td class="parameter-type">
-                        <a href="../Patient-Search-Filter-Enum">ViewType</a>
+                        <a href="/Patient-Search-Filter-Enum">ViewType</a>
                     </td>
                 </tr>
                 <tr>
@@ -107,7 +107,7 @@ Payload:
                         <p></p>
                     </td>
                     <td class="parameter-type">
-                        Collection of <a href="../Patient-Search-PeriodQuery-Enum">PeriodQuery</a>
+                        Collection of <a href="/Patient-Search-PeriodQuery-Enum">PeriodQuery</a>
                     </td>
                 </tr>
                 <tr>
@@ -134,7 +134,7 @@ Payload:
                         <p></p>
                     </td>
                     <td class="parameter-type">
-                        Collection of <a href="../EncounterStatus-Enum">EncounterStatusQuery</a>
+                        Collection of <a href="EncounterStatus-Enum">EncounterStatusQuery</a>
                     </td>
                 </tr>
                 <tr>
@@ -143,7 +143,7 @@ Payload:
                         <p>Genders to search.</p>
                     </td>
                     <td class="parameter-type">
-                        Collection of <a href="../Gender-Enum">GenderQuery</a>
+                        Collection of <a href="Gender-Enum">GenderQuery</a>
                     </td>
                 </tr>
                 <tr>
