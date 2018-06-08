@@ -1,9 +1,26 @@
 ## POST v2/clinicians/get-patients
-This API let you get the specified patient accounts by filter.
+This API let you get the specified patient accounts by filter.  All parameters are optional.  See [Body Parameters](#params) for details.
 
 ### Example:
+#### Request
+**POST** https://yourservice.sandbox.connectedcare.md/api/v2/clinicians/get-patients
 
-#### Body Parameters
+Headers Sent:
+* X-Developer-Id: ****
+* X-Api-Key: ****
+* Authorization: ****
+
+Payload:
+```json
+{
+	"nameFilter": "denis",
+	"organizationsIds": [],
+	"take": 100
+}
+```
+
+---
+### <a name="params">Body Parameters</a>
 
 <a href="/api/Help/ResourceModel?modelName=PatientsAccountsQuery">PatientsAccountsQuery</a>    <table class="help-page-table">
         <thead>
