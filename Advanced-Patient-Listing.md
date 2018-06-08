@@ -40,7 +40,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">StartDate</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>The start date to search.</p>
                     </td>
                     <td class="parameter-type">
                         date
@@ -49,7 +49,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">EndDate</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>The end date to search.</p>
                     </td>
                     <td class="parameter-type">
                         date
@@ -67,7 +67,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">ApplyRules</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>If true, result is filtered using visibility rules</p>
                     </td>
                     <td class="parameter-type">
                         boolean
@@ -120,7 +120,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">Genders</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>Genders to search.</p>
                     </td>
                     <td class="parameter-type">
                                 Collection of <a href="/api/Help/ResourceModel?modelName=GenderQuery">GenderQuery</a>
@@ -129,7 +129,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">GroupsIds</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>Patients groups to search</p>
                     </td>
                     <td class="parameter-type">
                                 Collection of integer
@@ -147,7 +147,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">FamilyGroupId</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>Family group to search (if not null).</p>
                     </td>
                     <td class="parameter-type">
                         integer
@@ -156,7 +156,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">EthnicityId</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>Ethnicity to search (if not null).</p>
                     </td>
                     <td class="parameter-type">
                         integer
@@ -165,7 +165,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">OrganizationsIds</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>Organization to search (if not null).</p>
                     </td>
                     <td class="parameter-type">
                                 Collection of integer
@@ -174,7 +174,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">LocationsIds</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>Location to search (if not null).</p>
                     </td>
                     <td class="parameter-type">
                                 Collection of integer
@@ -183,7 +183,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">OrgsWithoutLocIds</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>Organizations where patients do not have locations.</p>
                     </td>
                     <td class="parameter-type">
                                 Collection of integer
@@ -192,7 +192,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">CountryCode</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>Country in home address to search (if not null)</p>
                     </td>
                     <td class="parameter-type">
                                 Collection of string
@@ -201,7 +201,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">RegionCode</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>State (region) in home address to search (if not null)</p>
                     </td>
                     <td class="parameter-type">
                                 Collection of string
@@ -210,7 +210,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">City</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>City in home address to search (if not null)</p>
                     </td>
                     <td class="parameter-type">
                         string
@@ -219,7 +219,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">MinAge</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>Minimum patient age (full years) to search.</p>
                     </td>
                     <td class="parameter-type">
                         integer
@@ -228,7 +228,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">MaxAge</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>Maximum patient age (full years) to search.</p>
                     </td>
                     <td class="parameter-type">
                         integer
@@ -237,7 +237,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">Subtotals</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>If true, calculate subtotals for different filter categories</p>
                     </td>
                     <td class="parameter-type">
                         boolean
