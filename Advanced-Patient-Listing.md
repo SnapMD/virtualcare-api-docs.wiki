@@ -246,7 +246,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">Skip</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>How many records to skip, when sorting the patient list by Last Name.</p>
                     </td>
                     <td class="parameter-type">
                         integer
@@ -255,7 +255,7 @@ This API let you get the specified patient accounts by filter.
                 <tr>
                     <td class="parameter-name">Take</td>
                     <td class="parameter-documentation">
-                        <p></p>
+                        <p>How many records you want returned.</p>
                     </td>
                     <td class="parameter-type">
                         integer
