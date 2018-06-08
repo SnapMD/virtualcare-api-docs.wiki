@@ -1,6 +1,7 @@
 ## POST v2/clinicians/get-patients
 This API let you search the specified patient accounts by filter.  
-All parameters are optional.  See [Body Parameters](#params) for details.
+All parameters are optional, use empty json object {} if no parameters included.
+See [Body Parameters](#params) for details.
 
 ### Example:
 #### Request
