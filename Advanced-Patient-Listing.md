@@ -1,0 +1,266 @@
+## POST v2/clinicians/get-patients
+This API let you get the specified patient accounts by filter.
+
+### Example:
+
+#### Body Parameters
+
+<a href="/api/Help/ResourceModel?modelName=PatientsAccountsQuery">PatientsAccountsQuery</a>    <table class="help-page-table">
+        <thead>
+            <tr><th>Name</th><th>Description</th><th>Type</th></tr>
+        </thead>
+        <tbody>
+                <tr>
+                    <td class="parameter-name">IncludeInactive</td>
+                    <td class="parameter-documentation">
+                        <p>If set to <c>true</c>, then include inactive patients in search.</p>
+                    </td>
+                    <td class="parameter-type">
+                        boolean
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">IncludeNotAuthorized</td>
+                    <td class="parameter-documentation">
+                        <p>If set to <c>true</c>, then include not authorized patients in search.</p>
+                    </td>
+                    <td class="parameter-type">
+                        boolean
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">NameFilter</td>
+                    <td class="parameter-documentation">
+                        <p>The filter by patient name.</p>
+                    </td>
+                    <td class="parameter-type">
+                        string
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">StartDate</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        date
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">EndDate</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        date
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">ViewType</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        <a href="/api/Help/ResourceModel?modelName=ViewType">ViewType</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">ApplyRules</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        boolean
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">ApplyRulesToClinician</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        globally unique identifier
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">EncPeriods</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                                Collection of <a href="/api/Help/ResourceModel?modelName=PeriodQuery">PeriodQuery</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">EncStart</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        date
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">EncEnd</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        date
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">EncStatuses</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">Collection of <a href="/api/Help/ResourceModel?modelName=EncounterStatusQuery">EncounterStatusQuery</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">Genders</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                                Collection of <a href="/api/Help/ResourceModel?modelName=GenderQuery">GenderQuery</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">GroupsIds</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                                Collection of integer
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">NoSubgroupsIds</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                                Collection of integer
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">FamilyGroupId</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        integer
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">EthnicityId</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        integer
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">OrganizationsIds</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                                Collection of integer
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">LocationsIds</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                                Collection of integer
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">OrgsWithoutLocIds</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                                Collection of integer
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">CountryCode</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                                Collection of string
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">RegionCode</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                                Collection of string
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">City</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        string
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">MinAge</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        integer
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">MaxAge</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        integer
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">Subtotals</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        boolean
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">Skip</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        integer
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">Take</td>
+                    <td class="parameter-documentation">
+                        <p></p>
+                    </td>
+                    <td class="parameter-type">
+                        integer
+                    </td>
+                </tr>
+        </tbody>
+    </table>
+
