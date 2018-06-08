@@ -80,7 +80,7 @@ Payload:
                         <p></p>
                     </td>
                     <td class="parameter-type">
-                        <a href="/Patient-Search-Filter-Enum">ViewType</a>
+                        <a href="Patient-Search-Filter-Enum">ViewType</a>
                     </td>
                 </tr>
                 <tr>
@@ -107,7 +107,7 @@ Payload:
                         <p></p>
                     </td>
                     <td class="parameter-type">
-                        Collection of <a href="/Patient-Search-PeriodQuery-Enum">PeriodQuery</a>
+                        Collection of <a href="Patient-Search-PeriodQuery-Enum">PeriodQuery</a>
                     </td>
                 </tr>
                 <tr>
