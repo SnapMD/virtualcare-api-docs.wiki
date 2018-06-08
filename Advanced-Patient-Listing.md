@@ -133,7 +133,8 @@ Payload:
                     <td class="parameter-documentation">
                         <p></p>
                     </td>
-                    <td class="parameter-type">Collection of <a href="/api/Help/ResourceModel?modelName=EncounterStatusQuery">EncounterStatusQuery</a>
+                    <td class="parameter-type">
+                        Collection of <a href="../EncounterStatus-Enum">EncounterStatusQuery</a>
                     </td>
                 </tr>
                 <tr>
@@ -142,7 +143,7 @@ Payload:
                         <p>Genders to search.</p>
                     </td>
                     <td class="parameter-type">
-                                Collection of <a href="/api/Help/ResourceModel?modelName=GenderQuery">GenderQuery</a>
+                        Collection of <a href="../Gender-Enum">GenderQuery</a>
                     </td>
                 </tr>
                 <tr>
