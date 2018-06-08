@@ -80,7 +80,7 @@ Payload:
                         <p></p>
                     </td>
                     <td class="parameter-type">
-                        [ViewType](Patient Search Filter Enum)
+                        <a href="../Patient-Search-Filter-Enum">ViewType</a>
                     </td>
                 </tr>
                 <tr>
@@ -107,7 +107,7 @@ Payload:
                         <p></p>
                     </td>
                     <td class="parameter-type">
-                                Collection of <a href="/api/Help/ResourceModel?modelName=PeriodQuery">PeriodQuery</a>
+                        Collection of <a href="../Patient-Search-PeriodQuery-Enum">PeriodQuery</a>
                     </td>
                 </tr>
                 <tr>
