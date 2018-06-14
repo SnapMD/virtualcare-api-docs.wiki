@@ -1,6 +1,6 @@
 We have added an Event Notification feature.  When a patient queue event occurs, we do a callback on the provided client callback url. 
 
-### Patient Queue Events (EventName):
+##### Patient Queue Events (EventName):
 1. PatientQueuePatientWaitingroomEnter
 2. PatientQueueConsultationStart
 3. PatientQueueConsultationEnd
