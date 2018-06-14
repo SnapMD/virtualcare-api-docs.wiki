@@ -1,5 +1,13 @@
-We have added an Event Notification feature.  When a patient enters into virtual waiting room, we do a callback on the provided client callback url. 
+We have added an Event Notification feature.  When a patient queue event occurs, we do a callback on the provided client callback url. 
 
+### Patient Queue Events (EventName):
+1. PatientQueuePatientWaitingroomEnter
+2. PatientQueueConsultationStart
+3. PatientQueueConsultationEnd
+4. PatientQueuePatientRemovedByProvider
+5. PatientQueuePatientDismissed
+6. PatientQueueConsultationDropped
+---
 Provide secret and callback url in the Help Desk 
 ![Secret-Callback.png](Secret-Callback.png)
 
