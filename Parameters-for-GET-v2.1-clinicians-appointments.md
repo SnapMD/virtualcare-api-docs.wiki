@@ -9,7 +9,7 @@
                 <p>The appointment type codes to be searched.</p>
             </td>
             <td class="parameter-type">
-                        Collection of <a href="/api/Help/ResourceModel?modelName=AppointmentTypeCode">AppointmentTypeCode</a>
+                        Collection of <a href="AppointmentTypeCode">AppointmentTypeCode</a>
             </td>
             <td class="parameter-annotations">
                     <p>None.</p>
