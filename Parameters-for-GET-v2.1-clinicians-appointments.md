@@ -21,7 +21,7 @@
                 <p>The appointment status codes to be searched.</p>
             </td>
             <td class="parameter-type">
-                        Collection of <a href="/api/Help/ResourceModel?modelName=AppointmentStatusCode">AppointmentStatusCode</a>
+                        Collection of <a href="AppointmentStatusCode">AppointmentStatusCode</a>
             </td>
             <td class="parameter-annotations">
                     <p>None.</p>
