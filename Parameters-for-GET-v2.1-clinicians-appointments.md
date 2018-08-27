@@ -1,4 +1,4 @@
-new parameter **ExcludeTotalCount=fals**, if total count is not needed
+### new parameter **ExcludeTotalCount=fals**, if total count is not needed
 
 <table class="help-page-table">
 <thead>
