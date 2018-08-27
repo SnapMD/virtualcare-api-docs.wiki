@@ -220,7 +220,8 @@ There are many query string parameters you can use to narrow the list, but if yo
 
 * startDate - (string) A string in ISO 8601 format representing a date or date and time for the beginning of your search.
 * endDate - (string) A string in ISO 8601 format representing a date or date and time for the end of your search.
-* excludeTotalCount - (boolean) true or false (default false) to return total count of search result.  Because get total count is a resource intensive process, excludeTotalCount=true should be set if total is not needed for the response.
+* excludeTotalCount - (boolean) true or false (default false) to return total count of search result.  
+##### Because get total count is a resource intensive process, __excludeTotalCount=true__ should be included if total is not needed for the response.
 
 It is important to set at least a startDate when requesting a list. If you do not provide either parameter, you will get back all appointments at all times for your site.
 
