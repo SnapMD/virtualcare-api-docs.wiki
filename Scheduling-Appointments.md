@@ -214,12 +214,13 @@ Response Code (Success): 200 OK
 ## <a name="listAppointment"></a>Listing Appointments
 When you need to see what appointments are scheduled, you can send an API request to see upcoming appointments.
 
-To use this endpoint, make a get request to `v2.1/clinicians/appointments`. Include the query string with parameters from the [Parameter List](Parameters-for-GET-v2.1-clinicians-appointments).
+To use this endpoint, make a get request to `v2.1/clinicians/appointments`. Include the query string with parameters from the [Parameter List](Parameters-for-GET-v2.1-clinicians-appointments).  
 
 There are many query string parameters you can use to narrow the list, but if you do not include any, you will get a full list. The optional query string parameters you can use include:
 
 * startDate - (string) A string in ISO 8601 format representing a date or date and time for the beginning of your search.
 * endDate - (string) A string in ISO 8601 format representing a date or date and time for the end of your search.
+* excludeTotalCount - (boolean) true or false (default false) to return total count of search result.  Because get total count is a resource intensive process, excludeTotalCount=true should be set if total is not needed for the response.
 
 It is important to set at least a startDate when requesting a list. If you do not provide either parameter, you will get back all appointments at all times for your site.
 
@@ -232,7 +233,7 @@ Note that you must provide a bearer authentication token for a user that has per
 The following example shows us requesting a list of all upcoming appointments.
 
 #### Request
-**GET** https://sandbox.connectedcare.md/api/v2.1/clinicians/appointments?ProviderId=123
+**GET** https://sandbox.connectedcare.md/api/v2.1/clinicians/appointments?excludeTotalCount=true
 
 Headers Sent:
 * X-Developer-Id: ****
