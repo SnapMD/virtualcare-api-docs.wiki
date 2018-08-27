@@ -214,7 +214,7 @@ Response Code (Success): 200 OK
 ## <a name="listAppointment"></a>Listing Appointments
 When you need to see what appointments are scheduled, you can send an API request to see upcoming appointments.
 
-To use this endpoint, make a get request to `v2.1/clinicians/appointments`. Include the query string value `ProviderId` with the ID o the provider/hospital you are checking. This is the same ID used as the "hospital" ID in other calls.
+To use this endpoint, make a get request to `v2.1/clinicians/appointments`. Include the query string with parameters from the [Parameter List](Parameters-for-GET-v2.1-clinicians-appointments).
 
 There are many query string parameters you can use to narrow the list, but if you do not include any, you will get a full list. The optional query string parameters you can use include:
 
