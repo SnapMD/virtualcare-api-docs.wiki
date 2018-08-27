@@ -1,3 +1,5 @@
+**new parameter ExcludeTotalCount, if total count is not needed**
+
 <table class="help-page-table">
 <thead>
     <tr><th>Name</th><th>Description</th><th>Type</th><th>Additional information</th></tr>
@@ -154,6 +156,18 @@
             </td>
             <td class="parameter-type">
                 date
+            </td>
+            <td class="parameter-annotations">
+                    <p>None.</p>
+            </td>
+        </tr>
+        <tr>
+            <td class="parameter-name">ExcludeTotalCount</td>
+            <td class="parameter-documentation">
+                <p>Excludes total count</p>
+            </td>
+            <td class="parameter-type">
+                boolean
             </td>
             <td class="parameter-annotations">
                     <p>None.</p>
