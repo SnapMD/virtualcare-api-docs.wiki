@@ -15,8 +15,75 @@ Patient and Provider Group APIs are almost symmetric, although the Provider Grou
 As read-only API methods are accessible by any registered user, methods which create/modify/delete groups are accessible by hospital admins. **No other permissions (role functions) are checked!**
 
 # Patient Groups API
+## Get Group Tree (new)
+
+| _URL_ | GET https://{{host}}/api/v2/patients/groups/tree |
+| --- | --- |
+| _Result_ | [List&lt;PatientsGroupResponse&gt;](Patient-Group-API-Request-Response-Structures#list-of-patientsgroupresponse) |
+
+Returns either specified group with subgroups or a list of top-level groups with subgroups..
+
+### _Query parameters_
+<table class="help-page-table">
+    <thead>
+        <tr><th>Name</th><th>Description</th><th>Type</th><th>Additional information</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+                <td class="parameter-name">groupId</td>
+                <td class="parameter-documentation">
+                    <p>Id of the group to return subtree or null to return top-level groups.</p>
+                </td>
+                <td class="parameter-type">
+                    integer
+                </td>
+                <td class="parameter-annotations">
+                        <p>None.</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="parameter-name">maxDepth</td>
+                <td class="parameter-documentation">
+                    <p>Include maximum maxDepth levels of hiererchy. Non-positive values are considered as 1.</p>
+                </td>
+                <td class="parameter-type">
+                    integer
+                </td>
+                <td class="parameter-annotations">
+                            <p>Default value is 2147483647</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="parameter-name">subgroups</td>
+                <td class="parameter-documentation">
+                    <p>Blank-separated list of subgroups ids which should be included to the response regardless of maxDepth.</p>
+                </td>
+                <td class="parameter-type">
+                    string
+                </td>
+                <td class="parameter-annotations">
+                        <p>None.</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="parameter-name">includeMembers</td>
+                <td class="parameter-documentation">
+                    <p>Include patientIds of group members.</p>
+                </td>
+                <td class="parameter-type">
+                    boolean
+                </td>
+                <td class="parameter-annotations">
+                            <p>Default value is False</p>
+                </td>
+            </tr>
+    </tbody>
+</table>
+
+---
 
 ## Get Complete Group Tree
+**Use [v2/patients/groups/tree](#get-group-tree-new) instead if the complete tree is not need.**
 
 | _URL_ | GET https://{{host}}/api/v2/patients/groups |
 | --- | --- |
@@ -40,7 +107,7 @@ Returns a list of groups (at any hierarchy level) assigned to a patient with giv
 
 | _URL_ | GET https://{{host}}/api/v2/patients/groups/{groupId} |
 | --- | --- |
-| _Query parameters_ | no |
+| _Query parameters_ | includeMembers=&lt;bool&gt; (default true) |
 | _Body_ | no |
 | _Result_ | [PatientsGroupResponse](Patient-Group-API-Request-Response-Structures#patientsgroupresponse) |
 
