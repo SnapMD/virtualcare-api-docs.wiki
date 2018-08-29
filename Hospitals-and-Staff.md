@@ -60,7 +60,6 @@ The Hospitals and Staff API handles information about hospitals and the staff th
 * v2/physicians/medicalcodes
 * v2/physicians/medicalcodingsconfiguration/{consultationId}
 * v2/physicians/soapnotes
-* v2/snapmd/hospital/diagnosticcodingsystem/{hospitalId}
 * v2.1/clinicians/profile
 * v2.1/clinicians/profile-images
 * v2.1/patients/profile-images
@@ -154,7 +153,6 @@ Use the following endpoints to handle medical codes and coding systems.
 1. Use __*POST* v2/physicians/consultation/medicalcodes__ to add or update medical codes.
 2. Use __*GET* v2/physicians/medicalcodes__ to access medical codes.
 3. Use __*GET* v2/physicians/medicalcodingsconfiguration/{consultationId}__ to get medical code details by encounter ID.
-4. Use __*GET*__ or __*PUT* v2/snapmd/hospital/diagnosticcodingsystem/{hospitalId}__ to get information about the secondary (diagnostic) coding system for a hospital.
 
 Use __*POST* v2/physicians/soapnotes__ to create a new Soap Note. Soap Notes contain medical codes and information about encounters and patients.
 
