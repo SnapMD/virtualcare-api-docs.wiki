@@ -125,11 +125,6 @@ Use __*GET*__ on one of the following endpoints to get information about people 
 2. __v2.1/providers/{hospitalId}/patients__: Get patients in a hospital.
 3. __v2.1/providers/{hospitalId}/patients/{patientId}__: Get information about a particular patient in a hospital by their ID.
 
-Use the following endpoints to manipulate a hospital's operating hours.
-
-1. Use __/v2/hospital/{hospitalId}/operatinghours__ to access (__*GET*__), edit (__*PUT*__), or create (__*POST*__) operating hours.
-2. Use __*DELETE* /v2/hospital/operatinghours/{id}__ to delete a hospital's operating hours.
-
 Use __*GET* v2/departments/hospital/{hospitalId}__ to get department information by hospital ID.
 
 
