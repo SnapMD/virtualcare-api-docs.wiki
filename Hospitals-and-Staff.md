@@ -47,7 +47,6 @@ The Hospitals and Staff API handles information about hospitals and the staff th
 * v2/hospitals/stafflist
 * v2/integrations/externalappointments/{hospitalId}
 * v2/locations
-* v2/locations/{id}
 * v2/physicians
 * v2/physicians/{id}
 * v2/physicians/consultation/medicalcodes
@@ -126,7 +125,6 @@ Use __*GET* v2/integrations/externalappointments/{hospitalId}__ to get external 
 Use the following endpoints to edit hospital locations.
 
 1. Use __*GET*__ or __*POST* v2/locations__ to access hospital locations or to create a new hospital location.
-2. Use __*PUT* v2/locations/{id}__ to edit a hospital location.
 
 ### Medical Codes
 
