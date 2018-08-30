@@ -26,7 +26,6 @@ The Hospitals and Staff API handles information about hospitals and the staff th
 * v2/clinicians/groups/{groupId}
 * v2/clinicians/groups/{groupId}/clinicians/{clinicianId}
 * v2/clinicians/hospitals/{hospitalId}/tags
-* v2/clinicians/patientinteraction
 * v2/clinicians/patients
 * v2/clinicians/pendingstaffprofile
 * v2/clinicians/pendingstaffprofile/{pendingUserId}
@@ -160,8 +159,7 @@ Use __*POST* v2/physicians/soapnotes__ to create a new Soap Note. Soap Notes con
 
 Use the following endpoints to get patient information related to a hospital.
 
-1. Use __*GET* v2/clinicians/patientinteraction__ to check if a physician interacts with patients directly.
-2. Use __*GET*__ or __*PUT* v2/clinicians/patients__ to access or edit patient profiles in a hospital.
+1. Use __*GET*__ or __*PUT* v2/clinicians/patients__ to access or edit patient profiles in a hospital.
 
 ### Profile Images
 
