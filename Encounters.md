@@ -11,7 +11,6 @@ The Encounters API handles interactions between patients and medical staff. Medi
 * v2/clinicians/dashboard/consultations/{startDate}/{endDate}
 * v2/consultations/{consultationId}/snapshots
 * v2/consultations/{consultationId}/snapshots/{shapshotFileId}
-* v2/participants/appointments
 * v2/patients/{patientId}/consultations
 * v2/patients/{patientId}/consultations/status/{statusId}
 * v2/patients/activeconsultations/{consultationId}
@@ -40,7 +39,6 @@ The Encounters API handles interactions between patients and medical staff. Medi
 * v2.1/clinicians/consultations/{id}/markasfullfill
 * v2.1/clinicians/consultations/{id}/participant-video-key
 * v2.1/clinicians/consultations/{id}/verbose
-* v2.1/participants/consultations
 * v2.1/patients/{personId}/encounters
 * v2.1/patients/consultations/{consultationid}/markasfullfill
 * v2.1/patients/consultations/on-demand
@@ -125,13 +123,6 @@ Use __*GET*__ on one of the following endpoints to retrieve information about pa
    * __v2/patients/consultations/participants/{participantId}__: Update a participant in an encounter
 3. Use __*GET* v2/patients/consultations/participants__ to get information about an encounter's participants.
 4. Use __*DELETE* v2/patients/consultations/participants/{participantId}/invitation__ to decline an invitation to be a particpant in an encounter.
-
-### Recent Encounters
-
-Use __*GET*__ on one of the following endpoints to retrieve information about the last encounter the current user was involved in.
-
-1. __v2/participants/appointments__
-2. __v2.1/participants/consultations__
 
 ### Remote Conferences
 
