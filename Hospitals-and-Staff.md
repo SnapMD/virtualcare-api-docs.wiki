@@ -42,8 +42,6 @@ The Hospitals and Staff API handles information about hospitals and the staff th
 * v2/doctorspeciality/hospital/{hospitalId}
 * v2/hospital
 * v2/hospital/{hospitalId}
-* v2/hospitalAddress
-* v2/hospitaladdress/{id}
 * v2/hospitals
 * v2/hospitals/providers/{partialName}
 * v2/hospitals/stafflist
@@ -113,11 +111,6 @@ Use __*GET*__ on one of the following endpoints to get a list of hospitals by se
 
 * __v2/hospitals/providers/{partialName}__
 * __v2.1/providers/list/{partialName}__
-
-Use __*GET*__ on one of the following endpoints to get information about hospital addresses.
-
-1. Use __*GET* v2/hospitalAddress__ to get the current user's hospital address.
-2. Use __*GET* v2/hospitaladdress{id}__ to get a hospital address by ID.
 
 Use __*GET*__ on one of the following endpoints to get information about people in a hospital.
 
