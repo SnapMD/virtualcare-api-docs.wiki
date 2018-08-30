@@ -45,7 +45,6 @@ The Hospitals and Staff API handles information about hospitals and the staff th
 * v2/hospitals
 * v2/hospitals/providers/{partialName}
 * v2/hospitals/stafflist
-* v2/hospitals/within-users-limit
 * v2/integrations/externalappointments/{hospitalId}
 * v2/locations
 * v2/locations/{id}
@@ -119,10 +118,6 @@ Use __*GET*__ on one of the following endpoints to get information about people 
 3. __v2.1/providers/{hospitalId}/patients/{patientId}__: Get information about a particular patient in a hospital by their ID.
 
 Use __*GET* v2/departments/hospital/{hospitalId}__ to get department information by hospital ID.
-
-
-Use __*GET* v2/hospitals/within-users-limit__ to validate whether the number of users for a hospital is within the required limit.
-
 
 Use __*GET* v2/integrations/externalappointments/{hospitalId}__ to get external appointments related to a hospital.
 
