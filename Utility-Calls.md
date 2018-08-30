@@ -1,150 +1,135 @@
-The following calls are important to the usage of the API and are either required by other calls or do not fit into another category.
+# Utility Calls
 
-## <a name="authToken"></a>Authorization Tokens
-To manipulate data via the API, you need to provide a valid authorization token. The use of the token follows [OAuth 2.0 Bearer Token](https://tools.ietf.org/html/rfc6750) conventions.
+## Purpose
 
-This API call will log in a specified user and return an access token that should then be provided in the API call headers. The token is normally valid for a 24 hour period from generation, but your code should not depend on this exact timing. You should not store this token in any kind of persistent storage on your side, as it acts as username and password for any calls and is sensitive data.
+The Utility Calls API handles internal calls that are useful for managing settings. These settings include the roles that users have, integration data, cache handling, and code information.
 
-To gain a token, you will need to post a JSON request to `/api/v2/account/token` with the following parameters:
+## Endpoint List
 
-* userTypeId - (integer) 1 for patient, 2 for clinician or admin
-* hospitalId - (integer) the numeric ID of the hospital where the account exists
-* email - (string) The login e-mail address for the user
-* password - (string) The user's password
+* v2/caches
+* v2/clinicians/rolefunctions/{id}
+* v2/clinicians/roles
+* v2/clinicians/roles/{id}
+* v2/clinicians/roles/{id}/staff
+* v2/clinicians/roles/{roleId}/all-functions
+* v2/clinicians/roles/{roleId}/available-functions
+* v2/clinicians/roles/{roleId}/functions
+* v2/clinicians/roles/{roleId}/functions/{functionId}
+* v2/clinicians/roles/{roleId}/on-off
+* v2/clinicians/roles/{roleId}/staffprofiles
+* v2/clinicians/roles/functions
+* v2/clinicians/roles/infos
+* v2/clinicians/roles/names/{roleName}
+* v2/codesets
+* v2/CptCodes
+* v2/helpcenter/admin/url
+* v2/helpcenter/customer/url
+* v2/helpcenter/physician/url
+* v2/integrations/hospitalpartner/{hospitalId}
+* v2/integrations/hospitalpartner/{hospitalId}/partner/{partnerId}
+* v2/integrations/hospitalpartner/{hospitalId}/partner/{partnerId}/fields
+* v2/integrations/hospitalstaff/synced/{userId}
+* v2/integrations/partner
+* v2/integrations/partner/{partnerId}
+* v2/integrations/partnersettings/{partnerId}
+* v2/integrations/patients/synced/{patientId}
+* v2/meetings/{meetingId}/participants
+* v2/people
+* v2/people/{personId}/telecoms
+* v2/people/{personId}/telecoms/{telecomId}
+* v2/smstemplates
+* v2/smstemplates/hospitals/{id}
+* v2/smstemplates/{smsTemplateId}
+* v2.1/log-messages
+* v2.1/patients/registrations/availability
+* v2.1/people
+* v2.1/users/current-time
 
-You will get back a JSON response with an "access_token" value that holds the bearer token you need to present on other calls.
+## Recipes
 
-### Example:
+Any endpoints that handle administrative functions are listed under the "Administrative Functions" page.
 
-The following example shows a login of a clinician to hospital #131 and the response back from the server with the authentication token.
+### Getting Help Center URLs
 
-#### Request
-**POST** https://sandbox.connectedcare.md/api/v2/account/token
+The help center URLs for ZenDesk which a user would need depend on their user type.
+<br>
+Administrators: __v2/helpcenter/admin/url__
+<br>
+Hospital Clients: __v2/helpcenter/customer/url__
+<br>
+Physicians: __v2/helpcenter/physician/url__
 
-Headers Sent:
-* X-Developer-Id: ****
-* X-Api-Key: ****
+### Meetings
 
-Request Body:
-```json
-{
-  "userTypeId": 2,
-  "hospitalId": 131,
-  "email": "doctor@example.com",
-  "password": "TotallySecretPassword"
-}
-```
+Use __*GET* v2/meetings/{meetingId}/participants__ to get a list of participants in a meeting.
 
-#### Response
-Response Code (Success): 200 OK
-```json
-{
-   "data": [
-    {
-      "access_token": "UTaHYiz3OhGO_ykeWdYQStFlKgr..."
-    }
-  ],
-  "total": 1
-}
-```
+### Partner Integrations and Configurations
 
-## <a name="hello"></a>Hello Test
+1. Use __*GET*__ or __*POST* v2/integrations/partner__ to access or create partner information.
+2. Use __v2/integrations/partner/{partnerId}__ to access, delete, or edit a partner. To edit the partner, use __*PUT*__, not __*POST*__.
+3. Use __*GET*__ or __*PUT* v2/integrations/partnersettings/{partnerId}__ to access or edit partner settings.
+4. Use __*GET*__ or __*POST* v2/integrations/hospitalpartner/{hospitalId}__ to access or set up partners configured for a specific hospital.
+5. Use __v2/integrations/hospitalpartner/{hospitalId}/partner/{partnerId}__ to access, edit, or delete partner settings. To edit the settings, use __*PUT*__, not __*POST*__.
+6. Use __*GET* v2/integrations/hospitalpartner/{hospitalId}/partner/{partnerId}/fields__ to get hospital settings that a partner needs to set up.
 
-To test your use of the bearer token works and that the API system is functioning properly, we offer a "hello" endpoint. If you run into any issues when using the API, you can use this to verify your token and API key are valid.
+Part of partner configuration sometimes involves linking profies to a third party EHR (electronic health record) system. The following endpoints get whether profiles are synced to a third party EHR.
+<br>
+User profile: __v2/integrations/hospitalstaff/synced/{userId}__
+<br>
+Patient profile: __v2/integrations/patients/synced/{patientId}__
 
-To use this endpoint, make a get request to `/api/hello`. There are no special parameters to use this call, just make sure the correct headers are in place for your request.
+### People
 
-### Example:
+Patients, physicians, and other users are handled in the system as "people," which encapsulates all of their common attributes.
 
-The following example shows a test of the hello endpoint using a token for the account user@example.com.
+1. Use __*GET* v2.1/people__ to get a person by their email address.
+2. Use __*POST* v2/people__ to create a person in the system.
+3. Use __*GET*__ or __*POST* v2/people/{personId}/telecoms__ to get existing or add new telecoms connected to a person.
+4. Use __*DELETE* v2/people/{personId}/telecoms/{telecomId}__ to delete a telecom connected to a person.
 
-#### Request
-**GET** https://sandbox.connectedcare.md/api/hello
+### Roles
 
-Headers Sent:
-* X-Developer-Id: ****
-* X-Api-Key: ****
-* Authorization: Bearer ****
+To manipulate roles, a user must have the necessary permissions to add or edit roles and their functions. Use __*GET*__ on the following endpoints to ensure that users have the proper permissions for role editing.
 
-#### Response
-Response Code (Success): 200 OK
-```json
-{
-  "hello": "user@example.com!"
-}
-```
+1. __v2/clinicians/rolefunctions/{id}__: Whether a user has permission to add or edit roles
 
-## <a name="getTz"></a>Get Timezones
+Use the following endpoints to manipulate roles. These endpoints do not involve assignment to users or modification of users' permissions, but rather general information that the system uses when evaluating roles themselves.
 
-In some calls, we use or require a numeric ID for a timezone. You can match this ID up with the user's timezone by making this request.
+1. Use __*GET*__ or __*POST* v2/clinicians/roles__ to access roles in the system or add new roles.
+2. Use __*DELETE* v2/clinicians/roles/{id}__ to delete a role from the system.
+3. Use __*GET* v2/clinicians/roles/infos__ to get all information about a role.
+4. Use __*GET* v2/clinicians/roles/names/{roleName}__ to make sure a role name is valid.
 
-To use this endpoint, make a get request to `/api/timezone`. There are no special parameters to use this call, just make sure the correct headers are in place for your request. The response back is an array of objects with the time zone's ID in the VCM system as `id` and a descriptive name of the timezone in English as `name`.
+Use the following endpoints to manipulate functions which are associated with roles:
 
-*Note:* You do not need to pass an authentication header to get this list.
+1. Use __*POST*__ or __*DELETE* v2/clinicians/roles/{roleId}/all-functions__ to add all available role functions to, or remove all available role functions from, a particular role.
+2. Use __*GET* v2/clinicians/roles/{roleId}/available-functions__ to access available functions that can be assigned to a role.
+3. Use __*GET*__ or __*POST* v2/clinicians/roles/{roleId}/functions__ to get whether a function is assigned to a role, or add a function to a role.
+4. Use __*DELETE* v2/clinicians/roles/{roleId}/functions/{functionId}__ to delete a function from a role.
+5. Use __*GET* v2/clinicians/roles/functions__ to get all available role functions.
 
-### Example:
+Use the following endpoints to associate roles with staff members:
 
-The following example shows a test of the timezone endpoint.
+1. Use __*POST*__ or __*DELETE* v2/clinicians/roles/{id}/staff__ to assign a role to, or delete a role from, a staff member.
+2. Use __*GET* v2/clinicians/roles/{roleId}/staffprofiles__ to get all staff profiles which have a particular role.
+3. Use __*PUT* v2/clinicians/roles/{roleId}/on-off__ to activate or deactivate a role a staff member has, without removing the role from their profile.
 
-*Note:* The response has been shortened from the actual response you will get back.
+### SMS Templates
 
-#### Request
-**GET** https://sandbox.connectedcare.md/api/timezone
+Use the following endpoints to handle SMS messaging.
 
-Headers Sent:
-* X-Developer-Id: ****
-* X-Api-Key: ****
+1. Use __*POST* v2/smstemplates__ to create a new SMS template.
+2. Use __*GET*__ or __*PUT* v2/smstemplates/hospitals/{id}__ to access or edit a SMS template associated with a hospital
+3. Use __*DELETE* v2/smstemplates/{smsTemplateId}__ to delete a SMS template.
 
-#### Response
-Response Code (Success): 200 OK
-```json
-{
-  "data": [
-    {
-      "id": 1,
-      "name": "(GMT) Casablanca"
-    },
-    {
-      "id": 2,
-      "name": "(GMT) Greenwich Mean Time : Dublin, Edinburgh, Lisbon, London"
-    }
-  ],
-  "success": true
-}
-```
+### System Support
 
-## <a name="getCountry"></a>Get Countries and Country Codes
+The following endpoints are used to help support the system in running well.
 
-In some calls, we use or require a numeric ID for a country or need to know the country calling code for a phone number. By making this request, you can get both items.
-
-To use this endpoint, make a get request to `/api/countrycode`. There are no special parameters to use this call, just make sure the correct headers are in place for your request. The response back is an array of objects with the country's ID code in the VCM system as `id`, the calling code as `code`, and the English name as `name`.
-
-*Note:* You do not need to pass an authentication header to get this list.
-
-### Example:
-
-The following example shows a test of the country code endpoint.
-
-*Note:* The response has been shortened from the actual response you will get back.
-
-#### Request
-**GET** https://sandbox.connectedcare.md/api/countrycode
-
-Headers Sent:
-* X-Developer-Id: ****
-* X-Api-Key: ****
-
-#### Response
-Response Code (Success): 200 OK
-```json
-{
-  "data": [
-    {
-      "id": 1,
-      "code": "+1",
-      "name": "United States"
-    }
-  ],
-  "success": true
-}
-```
+1. Use __*DELETE* v2/caches__ to delete memory caches.
+2. Use __*GET* v2/codesets__ to get code sets.
+3. Use __*GET* v2/CptCodes__ to get CPT codes.
+4. Use __*POST* v2.1/log-messages__ to store system log messages.
+5. Use __*GET* v2.1/patients/registrations/availability__ to get whether a patient can be registered in the system.
+6. Use __*GET* v2.1/users/current-time__ to get the current time in the user's time zone.
+7. Use __*GET* v2/timezones__ to get a list of time zones used by system participants.
