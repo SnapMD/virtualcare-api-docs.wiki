@@ -25,9 +25,6 @@ The Utility Calls API handles internal calls that are useful for managing settin
 * v2/helpcenter/admin/url
 * v2/helpcenter/customer/url
 * v2/helpcenter/physician/url
-* v2/integrations/hospitalpartner/{hospitalId}
-* v2/integrations/hospitalpartner/{hospitalId}/partner/{partnerId}
-* v2/integrations/hospitalpartner/{hospitalId}/partner/{partnerId}/fields
 * v2/integrations/hospitalstaff/synced/{userId}
 * v2/integrations/partner
 * v2/integrations/partner/{partnerId}
@@ -68,9 +65,6 @@ Use __*GET* v2/meetings/{meetingId}/participants__ to get a list of participants
 1. Use __*GET*__ or __*POST* v2/integrations/partner__ to access or create partner information.
 2. Use __v2/integrations/partner/{partnerId}__ to access, delete, or edit a partner. To edit the partner, use __*PUT*__, not __*POST*__.
 3. Use __*GET*__ or __*PUT* v2/integrations/partnersettings/{partnerId}__ to access or edit partner settings.
-4. Use __*GET*__ or __*POST* v2/integrations/hospitalpartner/{hospitalId}__ to access or set up partners configured for a specific hospital.
-5. Use __v2/integrations/hospitalpartner/{hospitalId}/partner/{partnerId}__ to access, edit, or delete partner settings. To edit the settings, use __*PUT*__, not __*POST*__.
-6. Use __*GET* v2/integrations/hospitalpartner/{hospitalId}/partner/{partnerId}/fields__ to get hospital settings that a partner needs to set up.
 
 Part of partner configuration sometimes involves linking profies to a third party EHR (electronic health record) system. The following endpoints get whether profiles are synced to a third party EHR.
 <br>
