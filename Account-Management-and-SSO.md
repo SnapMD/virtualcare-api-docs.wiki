@@ -16,7 +16,6 @@ The Account Management and SSO API handles account details and SSO information. 
 * v2/admin/pendingaccounts/{id}
 * v2/clinicians/staffaccounts
 * v2/clinicians/staffs/activation
-* v2/mail/participants/{participantId}
 * /v2/mail/resetPassword
 * v2.1/hello/api-keys
 * v2/patient/onboard/createPassword
@@ -56,10 +55,6 @@ Staff: __*POST* v2/clinicians/staffs/activation__
 Patients: __*PUT* v2/patients/account-activation__
 
 A patient account's password can be changed using __*PUT* v2/patient/onboard/createPassword__, while other patient account settings can be accessed or changed using __*GET*__ or __*PUT* v2/patients/accountsettings__. Send an email to reset an account password with __*POST* /v2/mail/resetPassword__.
-
-### Invitations
-
-Use __*POST* v2/mail/participants/{participantId}__ to send an email invitation to a participant.
 
 ### Patient Account Handling
 
