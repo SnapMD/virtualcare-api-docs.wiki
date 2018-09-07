@@ -42,7 +42,7 @@ _Request body of the received callback as HTTPPOST_
 
 From the request body you get the consultationId. Now you can make a call to HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId} to get the consultation details. 
 
-_Example code calling HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}_
+##### _Example code calling HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}_
 ```
 private async Task<IHttpActionResult> GetConsultationId(int consultationId)
 {
@@ -64,7 +64,7 @@ private async Task<IHttpActionResult> GetConsultationId(int consultationId)
 }
 ```
 
-_Example response of HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}_
+##### _Example response of HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}_
 ```
 {                           
    "consultationId" : 41005,
