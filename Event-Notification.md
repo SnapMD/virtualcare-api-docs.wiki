@@ -40,7 +40,7 @@ _Request body of the received callback as HTTPPOST_
 }
 ```
 
-From the request body you get the consultationId. Now you can make a call to HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId} to get the consultation details. 
+From the request body you get the consultationId. Now you can make a call to HTTPGET - {ApiBaseUrl}/api/v2/patients/consultations/{consultationId}/all to get the consultation details. 
 
 ##### _Example GET - {ApiBaseUrl}/api/v2/patients/consultations/{consultationId}/all_
 request header
