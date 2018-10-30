@@ -42,29 +42,8 @@ _Request body of the received callback as HTTPPOST_
 
 From the request body you get the consultationId. Now you can make a call to HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId} to get the consultation details. 
 
-##### _Example code calling HTTPGET - {ApiBaseUrl}/api/v3/admin/consultations/{consultationId}_
-```
-private async Task<IHttpActionResult> GetConsultationId(int consultationId)
-{
-    var adminToken = await SsoController.GetAdminToken(_snapSite);
-
-    using (var wc = new WebClient())
-    {
-        wc.Headers[HttpRequestHeader.ContentType] = "application/json; charset=utf-8";
-        wc.Headers.Add("X-Developer-Id", _snapSite.ApiId);
-        wc.Headers.Add("X-Api-Key", _snapSite.ApiKey);
-        wc.Headers.Add("Authorization", $"Bearer {adminToken.access_token}");
-        var getConsultationApiUrl = $"{_snapSite.BaseUrl}/api/v3/admin/consultations/{consultationId}";
-        var result = await wc.DownloadStringTaskAsync(getConsultationApiUrl);
-        //...
-        //...
-        //... code elided. result will have the consultation details 
-        //...
-    }
-}
-```
-
-##### _Example response of HTTPGET - {ApiBaseUrl}/api/v2/patients/consultations/{consultationId}/all_
+##### _Example GET - {ApiBaseUrl}/api/v2/patients/consultations/{consultationId}/all_
+request header
 ```
 Authorization: Bearer {{admin_access_token}}
 Time-Zone: US Mountain Standard Time
