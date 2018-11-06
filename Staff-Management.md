@@ -16,7 +16,7 @@ To use this endpoint, make a get request to `v2/clinicians/staffaccounts`. There
 ### The following example shows us requesting all staff accounts.
 
 #### Request
-**GET** https://sandbox.connectedcare.md/api/v2/clinicians/staffaccounts?staffNameFilter=
+**GET** https://sandbox.connectedcare.md/api/v2/clinicians/staffaccounts?staffNameFilter=john%20doe
 
 Headers Sent:
 * X-Developer-Id: ****
@@ -32,13 +32,18 @@ Response Code (Success): 200 OK
       "staffId": 234,
       "userId": 31031,
       "profileImagePath": "/Images/Doctor-Female.gif",
-      "fullName": "Kotoori Sarasa",
+      "fullName": "John Doe",
       "phone": "+15555551212",
-      "roles": "Doctor",
       "isActivated": true,
-      "emailId": "doctor@example.com",
-      "canMakeAppointments": true,
-      "groupIds": []
+      "emailId": "jdoe123@example.com",
+      "canHaveConsultation": true,
+      "personId": "278618fa-d553-46b2-849a-51bf07170873",
+      "groupIds": [],
+      "roleList": [
+          "Provider",
+            "Patient Presenter"
+      ],
+      "roles": "Provider, Patient Presenter"
     }
   ],
   "total": 1
