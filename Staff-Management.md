@@ -16,7 +16,7 @@ To use this endpoint, make a get request to `v2/clinicians/staffaccounts`. There
 ### The following example shows us requesting all staff accounts.
 
 #### Request
-**GET** https://sandbox.connectedcare.md/api/v2/clinicians/staffaccounts?staffNameFilter=john%20doe
+**GET** https://yourdomain.com/api/v2/clinicians/staffaccounts?staffNameFilter=john%20doe
 
 Headers Sent:
 * X-Developer-Id: ****
