@@ -1,25 +1,25 @@
 <h3>Create a user session.</h3>
+
 <p><strong>POST v3/auth/user-sessions</strong><br />
 <br />
+<strong>Request</strong></p>
 
-<strong>Request</strong>
-
-<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
+<table cellpadding="&quot;1&quot;" cellspacing="&quot;1&quot;">
 	<caption>Headers</caption>
 	<tbody>
 		<tr>
-			<td>X-Developer-Id</td>
+			<td><strong>X-Developer-Id</strong></td>
 			<td><em>developer id</em></td>
 		</tr>
 		<tr>
-			<td>X-Api-Key</td>
+			<td><strong>X-Api-Key</strong></td>
 			<td><em>api key</em></td>
 		</tr>
 	</tbody>
 </table>
 &nbsp;
 
-<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:600px&quot;>
+<table cellpadding="&quot;1&quot;" cellspacing="&quot;1&quot;">
 	<caption>Parameters (Payload)</caption>
 	<tbody>
 		<tr>
@@ -57,7 +57,7 @@
 <br />
 <strong>Response</strong>
 
-<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
+<table cellpadding="&quot;1&quot;" cellspacing="&quot;1&quot;">
 	<tbody>
 		<tr>
 			<td>apiSessionId</td>
@@ -81,19 +81,19 @@
 <br />
 <strong>Request</strong>
 
-<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
+<table cellpadding="&quot;1&quot;" cellspacing="&quot;1&quot;">
 	<caption>Headers</caption>
 	<tbody>
 		<tr>
-			<td>X-Developer-Id</td>
+			<td><strong>X-Developer-Id</strong></td>
 			<td><em>developer id</em></td>
 		</tr>
 		<tr>
-			<td>X-Api-Key</td>
+			<td><strong>X-Api-Key</strong></td>
 			<td><em>api key</em></td>
 		</tr>
 		<tr>
-			<td>Authorization</td>
+			<td><strong>Authorization</strong></td>
 			<td><em>Bearer {{access_token}}</em></td>
 		</tr>
 	</tbody>
@@ -104,25 +104,24 @@
 <h3>Renew a user session base on earlier unclosed session.&nbsp; earlier session will be closed after renewed.</h3>
 <strong>POST v3/auth/user-sessions/renewal</strong><br />
 <br />
-
 <strong>Request</strong>
 
-<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
+<table cellpadding="&quot;1&quot;" cellspacing="&quot;1&quot;">
 	<caption>Headers</caption>
 	<tbody>
 		<tr>
-			<td>X-Developer-Id</td>
+			<td><strong>X-Developer-Id</strong></td>
 			<td><em>developer id</em></td>
 		</tr>
 		<tr>
-			<td>X-Api-Key</td>
+			<td><strong>X-Api-Key</strong></td>
 			<td><em>api key</em></td>
 		</tr>
 	</tbody>
 </table>
 &nbsp;
 
-<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:600px&quot;>
+<table cellpadding="&quot;1&quot;" cellspacing="&quot;1&quot;">
 	<caption>Parameters (Payload)</caption>
 	<tbody>
 		<tr>
@@ -155,7 +154,7 @@
 <br />
 <strong>Response</strong>
 
-<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
+<table cellpadding="&quot;1&quot;" cellspacing="&quot;1&quot;">
 	<tbody>
 		<tr>
 			<td>apiSessionId</td>
