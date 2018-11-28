@@ -100,8 +100,7 @@
 </table>
 &nbsp;
 
-<hr /><strong>Endpoint</strong>
-
+<hr />
 <h3>Renew a user session base on earlier unclosed session.&nbsp; earlier session will be closed after renewed.</h3>
 <strong>POST v3/auth/user-sessions/renewal</strong><br />
 <br />
