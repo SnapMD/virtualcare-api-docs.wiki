@@ -1,11 +1,10 @@
-<p><strong>v3/auth/user-sessions</strong><br />
+<h3>Create a user session.</h3>
+<p><strong>POST v3/auth/user-sessions</strong><br />
 <br />
-<strong>Method: POST</strong></p>
 
-<p>Create a user session.</p>
 <strong>Request</strong>
 
-<table border=&quot;1&quot; cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
+<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
 	<caption>Headers</caption>
 	<tbody>
 		<tr>
@@ -20,7 +19,7 @@
 </table>
 &nbsp;
 
-<table border=&quot;1&quot; cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:600px&quot;>
+<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:600px&quot;>
 	<caption>Parameters (Payload)</caption>
 	<tbody>
 		<tr>
@@ -58,7 +57,7 @@
 <br />
 <strong>Response</strong>
 
-<table border=&quot;1&quot; cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
+<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
 	<tbody>
 		<tr>
 			<td>apiSessionId</td>
@@ -85,7 +84,7 @@
 <p>Delete current user session.</p>
 <strong>Request</strong>
 
-<table border=&quot;1&quot; cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
+<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
 	<caption>Headers</caption>
 	<tbody>
 		<tr>
@@ -106,14 +105,13 @@
 
 <hr /><strong>Endpoint</strong>
 
-<p><strong>v3/auth/user-sessions/renewal</strong><br />
+<h3p>Renew a user session base on earlier unclosed session.&nbsp; earlier session will be closed after renewed.</h3>
+<strong>POST v3/auth/user-sessions/renewal</strong><br />
 <br />
-<strong>Method: POST</strong></p>
 
-<p>Renew a user session base on earlier unclosed session.&nbsp; earlier session will be closed after renewed.</p>
 <strong>Request</strong>
 
-<table border=&quot;1&quot; cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
+<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
 	<caption>Headers</caption>
 	<tbody>
 		<tr>
@@ -128,7 +126,7 @@
 </table>
 &nbsp;
 
-<table border=&quot;1&quot; cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:600px&quot;>
+<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:600px&quot;>
 	<caption>Parameters (Payload)</caption>
 	<tbody>
 		<tr>
@@ -161,7 +159,7 @@
 <br />
 <strong>Response</strong>
 
-<table border=&quot;1&quot; cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
+<table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
 	<tbody>
 		<tr>
 			<td>apiSessionId</td>
