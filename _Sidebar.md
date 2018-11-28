@@ -14,4 +14,6 @@
 * [Managing Availability](Managing-Availability)
 * [Event Notification](Event-Notification)
 * V3 API
+  * [User Sessions](V3-API-User-Sessions)
   * [Appointments](V3-API-Appointments)
+  * [Consultations](V3-API-Consultations)
