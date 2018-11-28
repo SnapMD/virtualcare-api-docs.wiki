@@ -44,12 +44,12 @@ Get a list appointments for the&nbsp;<br />
 		<tr>
 			<td>appointmentTypeCodes</td>
 			<td>int (array)</td>
-			<td><em>0 or more, see&nbsp;<a href="https://app.assembla.com/spaces/snap-md/wiki/Appointment_Encounter_Enums">Appointment Enums</a>&nbsp;for definition</em></td>
+			<td><em>0 or more, see&nbsp;<a href="Appointment-Encounter-Enums">Appointment Enums</a>&nbsp;for definition</em></td>
 		</tr>
 		<tr>
 			<td>encounterTypeCodes</td>
 			<td>int (array)</td>
-			<td><em>0 or more, see&nbsp;<a href="https://app.assembla.com/spaces/snap-md/wiki/Appointment_Encounter_Enums">Encounter Enums</a>&nbsp;for definition</em></td>
+			<td><em>0 or more, see&nbsp;<a href="Appointment-Encounter-Enums">Encounter Enums</a>&nbsp;for definition</em></td>
 		</tr>
 		<tr>
 			<td>take</td>
