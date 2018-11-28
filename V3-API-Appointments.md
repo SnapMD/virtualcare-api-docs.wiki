@@ -64,528 +64,105 @@ Get a list appointments for the&nbsp;<br />
 	</tbody>
 </table>
 
-**sample response**:
-```
+<strong>sample response</strong>:
+
+<pre>
 [
     {
-        "appointmentId": "e71709e2-af49-4bd0-9aa0-0cdae41144b3",
-        "patientId": 2196,
-        "clinicianId": 2228,
-        "appointmentStatusCode": "Fulfilled",
-        "participants": [
+        &quot;appointmentId&quot;: &quot;bce88004-e8c6-45a3-a351-eed2489d838d&quot;,
+        &quot;patientId&quot;: 2196,
+        &quot;appointmentStatusCode&quot;: &quot;Scheduled&quot;,
+        &quot;participants&quot;: [
             {
-                "participantId": "7a716ef4-0a8c-404a-8380-ae9e908b3c98",
-                "person": {
-                    "id": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                    "name": {
-                        "given": "Dan",
-                        "prefix": "",
-                        "suffix": "",
-                        "family": "Kir Patient"
+                &quot;participantId&quot;: &quot;88159949-55a5-4a65-ae0c-48ecdf794154&quot;,
+                &quot;person&quot;: {
+                    &quot;id&quot;: &quot;62be1e84-4c3a-4765-b916-b59fbec058e5&quot;,
+                    &quot;name&quot;: {
+                        &quot;given&quot;: &quot;Dan&quot;,
+                        &quot;prefix&quot;: &quot;&quot;,
+                        &quot;suffix&quot;: &quot;&quot;,
+                        &quot;family&quot;: &quot;Kir Patient&quot;
                     },
-                    "providerId": 126,
-                    "statusCode": 1,
-                    "contactTypeCode": 1,
-                    "phones": [
+                    &quot;providerId&quot;: 126,
+                    &quot;statusCode&quot;: 1,
+                    &quot;contactTypeCode&quot;: 1,
+                    &quot;phones&quot;: [
                         {
-                            "id": "bea8a5e0-45b4-4827-a66f-07cba121e68e",
-                            "use": "home",
-                            "value": "12345"
+                            &quot;id&quot;: &quot;bea8a5e0-45b4-4827-a66f-07cba121e68e&quot;,
+                            &quot;use&quot;: &quot;home&quot;,
+                            &quot;value&quot;: &quot;12345&quot;
                         },
                         {
-                            "id": "5e94d32b-2200-4c56-bf66-9c1e52099b97",
-                            "use": "mobile",
-                            "value": "+111231231212"
+                            &quot;id&quot;: &quot;5e94d32b-2200-4c56-bf66-9c1e52099b97&quot;,
+                            &quot;use&quot;: &quot;mobile&quot;,
+                            &quot;value&quot;: &quot;+111231231212&quot;
                         }
                     ]
                 },
-                "status": 1,
-                "attendenceCode": 1,
-                "personId": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                "participantTypeCode": 1
-            },
-            {
-                "participantId": "ec7fd19b-bb96-4e0d-9490-d1f377c1f78b",
-                "person": {
-                    "id": "1a0135a6-75cf-4a26-a9b1-5c2f4ef65dad",
-                    "name": {
-                        "given": "Dan",
-                        "family": "Kir"
-                    },
-                    "providerId": 126,
-                    "statusCode": 1,
-                    "contactTypeCode": 2,
-                    "phones": [
-                        {
-                            "id": "7c035c1b-81f1-4996-820e-450ad034a92b",
-                            "use": "home",
-                            "value": "+1123123123"
-                        },
-                        {
-                            "id": "c81d07c2-de9b-4ca6-94bf-b32de9b0ce7e",
-                            "use": "mobile",
-                            "value": "+1123123123"
-                        }
-                    ]
-                },
-                "status": 1,
-                "attendenceCode": 1,
-                "personId": "1a0135a6-75cf-4a26-a9b1-5c2f4ef65dad",
-                "participantTypeCode": 2
+                &quot;status&quot;: 1,
+                &quot;attendenceCode&quot;: 1,
+                &quot;personId&quot;: &quot;62be1e84-4c3a-4765-b916-b59fbec058e5&quot;,
+                &quot;participantTypeCode&quot;: 1
             }
         ],
-        "consultationId": 16590,
-        "dismissed": false,
-        "serviceTypeName": "Self-Scheduling",
-        "availabilityBlockId": "4800081c-6f1a-43be-9921-84a950b0694f",
-        "waiveFee": false,
-        "startTime": "2018-11-26T08:27:00-09:00",
-        "endTime": "2018-11-26T08:30:00-09:00",
-        "appointmentTypeCode": 3,
-        "intakeMetadata": {
-            "concerns": [
-                {
-                    "customCode": {
-                        "code": 2306,
-                        "description": "Cough"
-                    },
-                    "isPrimary": true
-                }
-            ],
-            "additionalNotes": ""
-        },
-        "encounterTypeCode": 3,
-        "where": "+111231231212",
-        "whereUse": "1",
-        "serviceTypeId": 296
+        &quot;consultationId&quot;: 16570,
+        &quot;dismissed&quot;: false,
+        &quot;serviceTypeName&quot;: &quot;On-Demand&quot;,
+        &quot;waiveFee&quot;: false,
+        &quot;startTime&quot;: &quot;2018-11-22T06:47:32.913-09:00&quot;,
+        &quot;endTime&quot;: &quot;2018-11-22T07:02:32.913-09:00&quot;,
+        &quot;appointmentTypeCode&quot;: 2,
+        &quot;intakeMetadata&quot;: {},
+        &quot;encounterTypeCode&quot;: 1,
+        &quot;serviceTypeId&quot;: 295
     },
     {
-        "appointmentId": "58d1f2a7-a32b-46ec-b616-a56b018b0b74",
-        "patientId": 2196,
-        "clinicianId": 2228,
-        "appointmentStatusCode": "Fulfilled",
-        "participants": [
+        &quot;appointmentId&quot;: &quot;6367f4af-747b-4167-8add-8cae39f79916&quot;,
+        &quot;patientId&quot;: 2196,
+        &quot;appointmentStatusCode&quot;: &quot;Scheduled&quot;,
+        &quot;participants&quot;: [
             {
-                "participantId": "e49d05ec-b5af-40bf-88b9-bcec2bed9886",
-                "person": {
-                    "id": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                    "name": {
-                        "given": "Dan",
-                        "prefix": "",
-                        "suffix": "",
-                        "family": "Kir Patient"
+                &quot;participantId&quot;: &quot;f03ec931-4e31-4e88-8c8b-0a4d582224f9&quot;,
+                &quot;person&quot;: {
+                    &quot;id&quot;: &quot;62be1e84-4c3a-4765-b916-b59fbec058e5&quot;,
+                    &quot;name&quot;: {
+                        &quot;given&quot;: &quot;Dan&quot;,
+                        &quot;prefix&quot;: &quot;&quot;,
+                        &quot;suffix&quot;: &quot;&quot;,
+                        &quot;family&quot;: &quot;Kir Patient&quot;
                     },
-                    "providerId": 126,
-                    "statusCode": 1,
-                    "contactTypeCode": 1,
-                    "phones": [
+                    &quot;providerId&quot;: 126,
+                    &quot;statusCode&quot;: 1,
+                    &quot;contactTypeCode&quot;: 1,
+                    &quot;phones&quot;: [
                         {
-                            "id": "bea8a5e0-45b4-4827-a66f-07cba121e68e",
-                            "use": "home",
-                            "value": "12345"
+                            &quot;id&quot;: &quot;bea8a5e0-45b4-4827-a66f-07cba121e68e&quot;,
+                            &quot;use&quot;: &quot;home&quot;,
+                            &quot;value&quot;: &quot;12345&quot;
                         },
                         {
-                            "id": "5e94d32b-2200-4c56-bf66-9c1e52099b97",
-                            "use": "mobile",
-                            "value": "+111231231212"
+                            &quot;id&quot;: &quot;5e94d32b-2200-4c56-bf66-9c1e52099b97&quot;,
+                            &quot;use&quot;: &quot;mobile&quot;,
+                            &quot;value&quot;: &quot;+111231231212&quot;
                         }
                     ]
                 },
-                "status": 1,
-                "attendenceCode": 1,
-                "personId": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                "participantTypeCode": 1
-            },
-            {
-                "participantId": "918c2838-a627-47fd-916f-84f99064b71a",
-                "person": {
-                    "id": "1a0135a6-75cf-4a26-a9b1-5c2f4ef65dad",
-                    "name": {
-                        "given": "Dan",
-                        "family": "Kir"
-                    },
-                    "providerId": 126,
-                    "statusCode": 1,
-                    "contactTypeCode": 2,
-                    "phones": [
-                        {
-                            "id": "7c035c1b-81f1-4996-820e-450ad034a92b",
-                            "use": "home",
-                            "value": "+1123123123"
-                        },
-                        {
-                            "id": "c81d07c2-de9b-4ca6-94bf-b32de9b0ce7e",
-                            "use": "mobile",
-                            "value": "+1123123123"
-                        }
-                    ]
-                },
-                "status": 1,
-                "attendenceCode": 1,
-                "personId": "1a0135a6-75cf-4a26-a9b1-5c2f4ef65dad",
-                "participantTypeCode": 2
+                &quot;status&quot;: 1,
+                &quot;attendenceCode&quot;: 1,
+                &quot;personId&quot;: &quot;62be1e84-4c3a-4765-b916-b59fbec058e5&quot;,
+                &quot;participantTypeCode&quot;: 1
             }
         ],
-        "consultationId": 16589,
-        "dismissed": false,
-        "serviceTypeName": "Self-Scheduling",
-        "availabilityBlockId": "4800081c-6f1a-43be-9921-84a950b0694f",
-        "waiveFee": false,
-        "startTime": "2018-11-26T08:12:00-09:00",
-        "endTime": "2018-11-26T08:15:00-09:00",
-        "appointmentTypeCode": 3,
-        "intakeMetadata": {
-            "concerns": [
-                {
-                    "customCode": {
-                        "code": 2305,
-                        "description": "Fever (100+)"
-                    },
-                    "isPrimary": true
-                }
-            ],
-            "additionalNotes": ""
-        },
-        "encounterTypeCode": 3,
-        "where": "+111231231212",
-        "whereUse": "1",
-        "serviceTypeId": 296
-    },
-    {
-        "appointmentId": "90a56dbb-9bab-4e47-bcc4-3fd25a60bd21",
-        "patientId": 2196,
-        "appointmentStatusCode": "Scheduled",
-        "participants": [
-            {
-                "participantId": "bb8f3e05-de8b-4688-b1e4-54b2d37ccd20",
-                "person": {
-                    "id": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                    "name": {
-                        "given": "Dan",
-                        "prefix": "",
-                        "suffix": "",
-                        "family": "Kir Patient"
-                    },
-                    "providerId": 126,
-                    "statusCode": 1,
-                    "contactTypeCode": 1,
-                    "phones": [
-                        {
-                            "id": "bea8a5e0-45b4-4827-a66f-07cba121e68e",
-                            "use": "home",
-                            "value": "12345"
-                        },
-                        {
-                            "id": "5e94d32b-2200-4c56-bf66-9c1e52099b97",
-                            "use": "mobile",
-                            "value": "+111231231212"
-                        }
-                    ]
-                },
-                "status": 1,
-                "attendenceCode": 1,
-                "personId": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                "participantTypeCode": 1
-            }
-        ],
-        "consultationId": 16577,
-        "dismissed": false,
-        "serviceTypeName": "On-Demand",
-        "waiveFee": false,
-        "startTime": "2018-11-23T05:16:30.707-09:00",
-        "endTime": "2018-11-23T05:31:30.707-09:00",
-        "appointmentTypeCode": 2,
-        "intakeMetadata": {},
-        "encounterTypeCode": 1,
-        "serviceTypeId": 295
-    },
-    {
-        "appointmentId": "622ed71f-fe8b-402e-b27d-5fed5a83170a",
-        "patientId": 2196,
-        "appointmentStatusCode": "Scheduled",
-        "participants": [
-            {
-                "participantId": "c0fc7788-7618-44d0-9d46-9e8111e445e9",
-                "person": {
-                    "id": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                    "name": {
-                        "given": "Dan",
-                        "prefix": "",
-                        "suffix": "",
-                        "family": "Kir Patient"
-                    },
-                    "providerId": 126,
-                    "statusCode": 1,
-                    "contactTypeCode": 1,
-                    "phones": [
-                        {
-                            "id": "bea8a5e0-45b4-4827-a66f-07cba121e68e",
-                            "use": "home",
-                            "value": "12345"
-                        },
-                        {
-                            "id": "5e94d32b-2200-4c56-bf66-9c1e52099b97",
-                            "use": "mobile",
-                            "value": "+111231231212"
-                        }
-                    ]
-                },
-                "status": 1,
-                "attendenceCode": 1,
-                "personId": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                "participantTypeCode": 1
-            }
-        ],
-        "consultationId": 16576,
-        "dismissed": false,
-        "serviceTypeName": "On-Demand",
-        "waiveFee": false,
-        "startTime": "2018-11-23T04:59:06.937-09:00",
-        "endTime": "2018-11-23T05:14:06.937-09:00",
-        "appointmentTypeCode": 2,
-        "intakeMetadata": {},
-        "encounterTypeCode": 1,
-        "serviceTypeId": 295
-    },
-    {
-        "appointmentId": "d33a86a1-76b9-466c-a85f-11bd1e53b8af",
-        "patientId": 2196,
-        "appointmentStatusCode": "Scheduled",
-        "participants": [
-            {
-                "participantId": "dbae1555-c1b6-4984-b29b-601c3a60e077",
-                "person": {
-                    "id": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                    "name": {
-                        "given": "Dan",
-                        "prefix": "",
-                        "suffix": "",
-                        "family": "Kir Patient"
-                    },
-                    "providerId": 126,
-                    "statusCode": 1,
-                    "contactTypeCode": 1,
-                    "phones": [
-                        {
-                            "id": "bea8a5e0-45b4-4827-a66f-07cba121e68e",
-                            "use": "home",
-                            "value": "12345"
-                        },
-                        {
-                            "id": "5e94d32b-2200-4c56-bf66-9c1e52099b97",
-                            "use": "mobile",
-                            "value": "+111231231212"
-                        }
-                    ]
-                },
-                "status": 1,
-                "attendenceCode": 1,
-                "personId": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                "participantTypeCode": 1
-            }
-        ],
-        "consultationId": 16575,
-        "dismissed": false,
-        "serviceTypeName": "On-Demand",
-        "waiveFee": false,
-        "startTime": "2018-11-23T04:37:06.443-09:00",
-        "endTime": "2018-11-23T04:52:06.443-09:00",
-        "appointmentTypeCode": 2,
-        "intakeMetadata": {},
-        "encounterTypeCode": 1,
-        "serviceTypeId": 295
-    },
-    {
-        "appointmentId": "7c70cc55-3236-47c4-ba07-795902e1cc27",
-        "patientId": 2196,
-        "appointmentStatusCode": "Scheduled",
-        "participants": [
-            {
-                "participantId": "33d6188e-b973-43e2-b78a-576c2dab7c98",
-                "person": {
-                    "id": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                    "name": {
-                        "given": "Dan",
-                        "prefix": "",
-                        "suffix": "",
-                        "family": "Kir Patient"
-                    },
-                    "providerId": 126,
-                    "statusCode": 1,
-                    "contactTypeCode": 1,
-                    "phones": [
-                        {
-                            "id": "bea8a5e0-45b4-4827-a66f-07cba121e68e",
-                            "use": "home",
-                            "value": "12345"
-                        },
-                        {
-                            "id": "5e94d32b-2200-4c56-bf66-9c1e52099b97",
-                            "use": "mobile",
-                            "value": "+111231231212"
-                        }
-                    ]
-                },
-                "status": 1,
-                "attendenceCode": 1,
-                "personId": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                "participantTypeCode": 1
-            }
-        ],
-        "consultationId": 16574,
-        "dismissed": false,
-        "serviceTypeName": "On-Demand",
-        "waiveFee": false,
-        "startTime": "2018-11-23T04:28:20.397-09:00",
-        "endTime": "2018-11-23T04:43:20.397-09:00",
-        "appointmentTypeCode": 2,
-        "intakeMetadata": {},
-        "encounterTypeCode": 1,
-        "serviceTypeId": 295
-    },
-    {
-        "appointmentId": "68286300-6d54-438c-96d9-8acedef35e83",
-        "patientId": 2196,
-        "appointmentStatusCode": "Scheduled",
-        "participants": [
-            {
-                "participantId": "008d0586-3186-4893-b3c3-4d7d6772eb56",
-                "person": {
-                    "id": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                    "name": {
-                        "given": "Dan",
-                        "prefix": "",
-                        "suffix": "",
-                        "family": "Kir Patient"
-                    },
-                    "providerId": 126,
-                    "statusCode": 1,
-                    "contactTypeCode": 1,
-                    "phones": [
-                        {
-                            "id": "bea8a5e0-45b4-4827-a66f-07cba121e68e",
-                            "use": "home",
-                            "value": "12345"
-                        },
-                        {
-                            "id": "5e94d32b-2200-4c56-bf66-9c1e52099b97",
-                            "use": "mobile",
-                            "value": "+111231231212"
-                        }
-                    ]
-                },
-                "status": 1,
-                "attendenceCode": 1,
-                "personId": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                "participantTypeCode": 1
-            }
-        ],
-        "consultationId": 16573,
-        "dismissed": false,
-        "serviceTypeName": "On-Demand",
-        "waiveFee": false,
-        "startTime": "2018-11-23T04:16:56.797-09:00",
-        "endTime": "2018-11-23T04:31:56.797-09:00",
-        "appointmentTypeCode": 2,
-        "intakeMetadata": {},
-        "encounterTypeCode": 1,
-        "serviceTypeId": 295
-    },
-    {
-        "appointmentId": "bce88004-e8c6-45a3-a351-eed2489d838d",
-        "patientId": 2196,
-        "appointmentStatusCode": "Scheduled",
-        "participants": [
-            {
-                "participantId": "88159949-55a5-4a65-ae0c-48ecdf794154",
-                "person": {
-                    "id": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                    "name": {
-                        "given": "Dan",
-                        "prefix": "",
-                        "suffix": "",
-                        "family": "Kir Patient"
-                    },
-                    "providerId": 126,
-                    "statusCode": 1,
-                    "contactTypeCode": 1,
-                    "phones": [
-                        {
-                            "id": "bea8a5e0-45b4-4827-a66f-07cba121e68e",
-                            "use": "home",
-                            "value": "12345"
-                        },
-                        {
-                            "id": "5e94d32b-2200-4c56-bf66-9c1e52099b97",
-                            "use": "mobile",
-                            "value": "+111231231212"
-                        }
-                    ]
-                },
-                "status": 1,
-                "attendenceCode": 1,
-                "personId": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                "participantTypeCode": 1
-            }
-        ],
-        "consultationId": 16570,
-        "dismissed": false,
-        "serviceTypeName": "On-Demand",
-        "waiveFee": false,
-        "startTime": "2018-11-22T06:47:32.913-09:00",
-        "endTime": "2018-11-22T07:02:32.913-09:00",
-        "appointmentTypeCode": 2,
-        "intakeMetadata": {},
-        "encounterTypeCode": 1,
-        "serviceTypeId": 295
-    },
-    {
-        "appointmentId": "6367f4af-747b-4167-8add-8cae39f79916",
-        "patientId": 2196,
-        "appointmentStatusCode": "Scheduled",
-        "participants": [
-            {
-                "participantId": "f03ec931-4e31-4e88-8c8b-0a4d582224f9",
-                "person": {
-                    "id": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                    "name": {
-                        "given": "Dan",
-                        "prefix": "",
-                        "suffix": "",
-                        "family": "Kir Patient"
-                    },
-                    "providerId": 126,
-                    "statusCode": 1,
-                    "contactTypeCode": 1,
-                    "phones": [
-                        {
-                            "id": "bea8a5e0-45b4-4827-a66f-07cba121e68e",
-                            "use": "home",
-                            "value": "12345"
-                        },
-                        {
-                            "id": "5e94d32b-2200-4c56-bf66-9c1e52099b97",
-                            "use": "mobile",
-                            "value": "+111231231212"
-                        }
-                    ]
-                },
-                "status": 1,
-                "attendenceCode": 1,
-                "personId": "62be1e84-4c3a-4765-b916-b59fbec058e5",
-                "participantTypeCode": 1
-            }
-        ],
-        "consultationId": 16569,
-        "dismissed": false,
-        "serviceTypeName": "On-Demand",
-        "waiveFee": false,
-        "startTime": "2018-11-22T06:40:17.49-09:00",
-        "endTime": "2018-11-22T06:55:17.49-09:00",
-        "appointmentTypeCode": 2,
-        "intakeMetadata": {},
-        "encounterTypeCode": 1,
-        "serviceTypeId": 295
+        &quot;consultationId&quot;: 16569,
+        &quot;dismissed&quot;: false,
+        &quot;serviceTypeName&quot;: &quot;On-Demand&quot;,
+        &quot;waiveFee&quot;: false,
+        &quot;startTime&quot;: &quot;2018-11-22T06:40:17.49-09:00&quot;,
+        &quot;endTime&quot;: &quot;2018-11-22T06:55:17.49-09:00&quot;,
+        &quot;appointmentTypeCode&quot;: 2,
+        &quot;intakeMetadata&quot;: {},
+        &quot;encounterTypeCode&quot;: 1,
+        &quot;serviceTypeId&quot;: 295
     }
 ]
-```
+</pre>
