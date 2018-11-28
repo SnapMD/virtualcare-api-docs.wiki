@@ -75,13 +75,10 @@
 </table>
 &nbsp;
 
-<hr /><strong>Endpoint</strong>
-
-<p><strong>v3/auth/user-sessions</strong><br />
+<hr />
+<h3>Delete current user session.</h3>
+<strong>DELETE v3/auth/user-sessions</strong><br />
 <br />
-<strong>Method: DELETE</strong></p>
-
-<p>Delete current user session.</p>
 <strong>Request</strong>
 
 <table cellpadding=&quot;1&quot; cellspacing=&quot;1&quot; style=&quot;width:500px&quot;>
@@ -105,7 +102,7 @@
 
 <hr /><strong>Endpoint</strong>
 
-<h3p>Renew a user session base on earlier unclosed session.&nbsp; earlier session will be closed after renewed.</h3>
+<h3>Renew a user session base on earlier unclosed session.&nbsp; earlier session will be closed after renewed.</h3>
 <strong>POST v3/auth/user-sessions/renewal</strong><br />
 <br />
 
