@@ -1,4 +1,4 @@
-<table border="1" cellpadding="1" cellspacing="1" style="width:700px">
+<table cellpadding="1" cellspacing="1" style="width:700px">
 	<caption>AppointmentStatusCode</caption>
 	<tbody>
 		<tr>
@@ -40,7 +40,7 @@
 </table>
 &nbsp;
 
-<table border="1" cellpadding="1" cellspacing="1" style="width:700px">
+<table cellpadding="1" cellspacing="1" style="width:700px">
 	<caption>AppointmentTypeCode</caption>
 	<tbody>
 		<tr>
@@ -72,7 +72,7 @@
 </table>
 &nbsp;
 
-<table border="1" cellpadding="1" cellspacing="1" style="width:700px">
+<table cellpadding="1" cellspacing="1" style="width:700px">
 	<caption>EncounterTypeCode</caption>
 	<tbody>
 		<tr>
