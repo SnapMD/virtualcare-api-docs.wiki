@@ -4,7 +4,7 @@
 Get a list appointments for the&nbsp;<br />
 <br />
 <strong>Request</strong>
-<table border="1" cellpadding="1" cellspacing="1">
+<table cellpadding="1" cellspacing="1">
 	<caption>Headers</caption>
 	<tbody>
 		<tr>
@@ -23,7 +23,7 @@ Get a list appointments for the&nbsp;<br />
 </table>
 &nbsp;
 
-<table border="1" cellpadding="1" cellspacing="1">
+<table cellpadding="1" cellspacing="1">
 	<caption>Parameters (QueryString)</caption>
 	<tbody>
 		<tr>
