@@ -1,4 +1,4 @@
-### Get a list appointments for given parameters.
+<h3>Get a list appointments for given parameters.</h3>
 
 <strong>GET v3/admin/appointments</strong><br />
 <br />
@@ -180,7 +180,7 @@ Postman-Token: 23b19e19-54b9-46e9-9631-f62234cecf9c
 </pre>
 <hr />
 
-### Get an appointment for given appointmentId.
+<h3>Get an appointment for given appointmentId.</h3>
 <br />
 <strong>GET v3/admin/appointments/{{appointmentId}}</strong><br />
 <br />
