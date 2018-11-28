@@ -1,7 +1,7 @@
-<strong>Endpoint: v3/admin/appointments</strong><br />
+### Get a list appointments for given parameters.
+
+<strong>GET v3/admin/appointments</strong><br />
 <br />
-<strong>Method: GET</strong><br />
-Get a list appointments for the&nbsp;<br />
 <br />
 <strong>Request</strong>
 <table cellpadding="1" cellspacing="1">
@@ -63,9 +63,21 @@ Get a list appointments for the&nbsp;<br />
 		</tr>
 	</tbody>
 </table>
+<br />
 
+<strong>sample request</strong>
+<pre>
+GET /api/v3/admin/appointments?startDate=11/21/2018, 7:58:23 AM HTTP/1.1
+Host: api.dev2.snapvcm.com
+X-Developer-Id:  {{apiDeveloperId}}
+X-Api-Key:  {{apiKey}}
+Authorization:  Bearer {{accessToken}}
+time-zone:  Alaskan Standard Time
+cache-control: no-cache
+Postman-Token: 23b19e19-54b9-46e9-9631-f62234cecf9c
+</pre>
+<br />
 <strong>sample response</strong>:
-
 <pre>
 [
     {
@@ -165,4 +177,136 @@ Get a list appointments for the&nbsp;<br />
         &quot;serviceTypeId&quot;: 295
     }
 ]
+</pre>
+<hr />
+
+### Get an appointment for given appointmentId.
+<br />
+<strong>GET v3/admin/appointments/{{appointmentId}}</strong><br />
+<br />
+<strong>Request</strong>
+
+<table cellpadding="1" cellspacing="1">
+	<caption>Headers</caption>
+	<tbody>
+		<tr>
+			<td><strong>X-Developer-Id</strong></td>
+			<td><em>developer id</em></td>
+		</tr>
+		<tr>
+			<td><strong>X-Api-Key</strong></td>
+			<td><em>api key</em></td>
+		</tr>
+		<tr>
+			<td><strong>Authorization</strong></td>
+			<td>Bearer {{access_token}}</td>
+		</tr>
+	</tbody>
+</table>
+&nbsp;
+<br />
+<strong>sample request</strong>
+<pre>
+GET /api/v3/admin/appointments/773c53e6-aada-4874-8fed-58c0ef76eff8 HTTP/1.1
+Host: api.dev2.snapvcm.com
+X-Developer-Id:  {{apiDeveloperId}}
+X-Api-Key:  {{apiKey}}
+Authorization:  Bearer {{accessToken}}
+time-zone:  Alaskan Standard Time
+cache-control: no-cache
+Postman-Token: b8c81053-3c40-49c6-bb89-eb209becf77f
+</pre>
+<br />
+<strong>sample response</strong>:
+<pre>
+{
+    "appointmentId": "773c53e6-aada-4874-8fed-58c0ef76eff8",
+    "patientId": 25802,
+    "clinicianId": 8545,
+    "appointmentStatusCode": "Fulfilled",
+    "participants": [
+        {
+            "participantId": "b7ad4059-7571-4edb-ba0b-0765fef483a7",
+            "person": {
+                "id": "96a399e1-a515-4ae6-a3ec-662078aefff7",
+                "name": {
+                    "given": "Dan",
+                    "prefix": "",
+                    "suffix": "",
+                    "family": "Kir Patient"
+                },
+                "providerId": 126,
+                "statusCode": 1,
+                "contactTypeCode": 1,
+                "phones": [
+                    {
+                        "id": "d3fe1838-dfa0-482b-a6c2-7993be633e48",
+                        "use": "mobile",
+                        "value": "+11231231212"
+                    }
+                ]
+            },
+            "status": 1,
+            "attendenceCode": 1,
+            "personId": "96a399e1-a515-4ae6-a3ec-662078aefff7",
+            "participantTypeCode": 1
+        },
+        {
+            "participantId": "8833e551-fff2-4913-82a7-b17edb990ab8",
+            "person": {
+                "id": "75640dc6-ff9b-4d38-88d0-5e16a21764ec",
+                "name": {
+                    "given": "Dan",
+                    "family": "Kir"
+                },
+                "providerId": 126,
+                "statusCode": 1,
+                "contactTypeCode": 2,
+                "phones": [
+                    {
+                        "id": "1f2c2f1a-f128-4527-a50a-2a32cf6b360a",
+                        "use": "mobile",
+                        "value": "+11231231212"
+                    },
+                    {
+                        "id": "05d71505-3443-42f0-b684-65f2ebff8c6f",
+                        "use": "home",
+                        "value": "+11231231212"
+                    }
+                ]
+            },
+            "status": 1,
+            "attendenceCode": 1,
+            "personId": "75640dc6-ff9b-4d38-88d0-5e16a21764ec",
+            "participantTypeCode": 2
+        }
+    ],
+    "consultationId": 39839,
+    "dismissed": false,
+    "serviceTypeName": "Self-Scheduling",
+    "availabilityBlockId": "ded6b738-0ef9-4c08-a41b-569fa48135dc",
+    "waiveFee": false,
+    "startTime": "2018-11-27T00:32:00-09:00",
+    "endTime": "2018-11-27T00:34:00-09:00",
+    "appointmentTypeCode": 3,
+    "intakeMetadata": {
+        "concerns": [
+            {
+                "customCode": {
+                    "code": 2305,
+                    "description": "Fever (100+)"
+                },
+                "isPrimary": true
+            }
+        ],
+        "additionalNotes": ""
+    },
+    "encounterTypeCode": 3,
+    "paymentRequisites": {
+        "consultationAmount": 1700
+    },
+    "where": "+11231231212",
+    "whereUse": "1",
+    "serviceTypeId": 307
+}
 </pre>
