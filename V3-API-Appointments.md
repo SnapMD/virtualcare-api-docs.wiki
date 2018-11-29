@@ -205,6 +205,10 @@ Postman-Token: 23b19e19-54b9-46e9-9631-f62234cecf9c
 			<td><strong>Authorization</strong></td>
 			<td>Bearer {{access_token}}</td>
 		</tr>
+		<tr>
+			<td>Time-Zone</td>
+			<td>optional, timezone of time fields in response.<br />default: login user's timezone</td>
+		</tr>
 	</tbody>
 </table>
 &nbsp;
