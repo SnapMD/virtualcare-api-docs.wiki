@@ -19,6 +19,10 @@
 			<td><strong>Authorization</strong></td>
 			<td>Bearer {{access_token}}</td>
 		</tr>
+		<tr>
+			<td>Time-Zone</td>
+			<td>optional, timezone of time fields in response.  default: login user's timezone</td>
+		</tr>
 	</tbody>
 </table>
 &nbsp;
