@@ -21,7 +21,7 @@
 		</tr>
 		<tr>
 			<td>Time-Zone</td>
-			<td>optional, timezone of time fields in response.  default: login user's timezone</td>
+			<td>optional, timezone of time fields in response.<br />default: login user's timezone</td>
 		</tr>
 	</tbody>
 </table>
