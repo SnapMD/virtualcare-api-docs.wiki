@@ -19,6 +19,10 @@
 			<td><strong>Authorization</strong></td>
 			<td>Bearer {{access_token}}</td>
 		</tr>
+		<tr>
+			<td>Time-Zone</td>
+			<td>optional, timezone of time fields in response.<br />default: login user's timezone</td>
+		</tr>
 	</tbody>
 </table>
 &nbsp;<br />
@@ -38,101 +42,85 @@
 <strong>sample request</strong>
 
 <pre>
-GET /api/v3/admin/consultations/39839?ops=all HTTP/1.1
-Host: api.dev2.snapvcm.com
+GET /api/v3/admin/consultations/58425?ops=all HTTP/1.1
+Host: api.qa1.snapvcm.com
 X-Developer-Id:  {{apiDeveloperId}}
 X-Api-Key:  {{apiKey}}
 Authorization:  Bearer {{accessToken}}
 time-zone:  Alaskan Standard Time
 cache-control: no-cache
-Postman-Token: b8c81053-3c40-49c6-bb89-eb209becf77f
+Postman-Token: 5738c8d8-7872-4ecb-b256-d584c8f711ed
 </pre>
 <br />
 <strong>sample response</strong>:
 
 <pre>
 {
-    &quot;consultationId&quot;: 39839,
-    &quot;hospitalId&quot;: 126,
-    &quot;patient&quot;: {
-        &quot;userId&quot;: 8546,
-        &quot;patientId&quot;: 25802,
-        &quot;firstName&quot;: &quot;Dan&quot;,
-        &quot;lastName&quot;: &quot;Kir Patient&quot;,
-        &quot;gender&quot;: &quot;M&quot;,
-        &quot;dob&quot;: &quot;1900-01-01T00:00:00Z&quot;,
-        &quot;person&quot;: {
-            &quot;id&quot;: &quot;96a399e1-a515-4ae6-a3ec-662078aefff7&quot;,
-            &quot;name&quot;: {
-                &quot;given&quot;: &quot;Dan&quot;,
-                &quot;prefix&quot;: &quot;&quot;,
-                &quot;suffix&quot;: &quot;&quot;,
-                &quot;family&quot;: &quot;Kir Patient&quot;
+    "consultationId": 58425,
+    "hospitalId": 126,
+    "patient": {
+        "userId": 4397,
+        "patientId": 5598,
+        "firstName": "Dan2Patient2",
+        "lastName": "Park",
+        "gender": "M",
+        "dob": "1990-07-28T00:00:00Z",
+        "person": {
+            "id": "ed612fb9-5ec8-43bf-935e-bc7709de1613",
+            "name": {
+                "given": "Dan2Patient2",
+                "prefix": "",
+                "suffix": "",
+                "family": "Park"
             },
-            &quot;providerId&quot;: 126,
-            &quot;statusCode&quot;: 1,
-            &quot;contactTypeCode&quot;: 1,
-            &quot;phones&quot;: [
+            "photoUrl": "https://api.qa1.snapvcm.com/api/v2.1/images/c7cda341-665a-4104-9b2d-540caff2fb27",
+            "profileImageId": "c7cda341-665a-4104-9b2d-540caff2fb27",
+            "providerId": 126,
+            "statusCode": 1,
+            "contactTypeCode": 1,
+            "phones": [
                 {
-                    &quot;id&quot;: &quot;d3fe1838-dfa0-482b-a6c2-7993be633e48&quot;,
-                    &quot;use&quot;: &quot;mobile&quot;,
-                    &quot;value&quot;: &quot;+11231231212&quot;
+                    "id": "94b9091f-e356-43e6-b524-c9b862ef54c1",
+                    "use": "mobile",
+                    "value": "+11123123123"
                 }
             ]
         },
-        &quot;patientAddress&quot;: {
-            &quot;line1&quot;: &quot;1720 S Brand Blvd, Business Administration&quot;,
-            &quot;line2&quot;: &quot;&quot;,
-            &quot;city&quot;: &quot;Glendale&quot;,
-            &quot;state&quot;: &quot;CA&quot;,
-            &quot;stateCode&quot;: &quot;CA&quot;,
-            &quot;postalCode&quot;: &quot;91204&quot;,
-            &quot;country&quot;: &quot;US&quot;,
-            &quot;countryCode&quot;: &quot;US&quot;,
-            &quot;addressText&quot;: &quot;1720 S Brand Blvd, Business Administration, Glendale, CA 91204, US&quot;
+        "patientAddress": {
+            "line1": "1010 S Olive St",
+            "line2": "",
+            "city": "Los Angeles",
+            "state": "CA",
+            "stateCode": "CA",
+            "postalCode": "90015",
+            "country": "US",
+            "countryCode": "US",
+            "addressText": "1010 S Olive St, Los Angeles, CA 90015, US"
         },
-        &quot;encounterAddress&quot;: {
-            &quot;line1&quot;: &quot;&quot;,
-            &quot;line2&quot;: &quot;&quot;,
-            &quot;city&quot;: &quot;&quot;,
-            &quot;state&quot;: &quot;CA&quot;,
-            &quot;stateCode&quot;: &quot;CA&quot;,
-            &quot;postalCode&quot;: &quot;&quot;,
-            &quot;country&quot;: &quot;USA&quot;,
-            &quot;countryCode&quot;: &quot;US&quot;,
-            &quot;addressText&quot;: &quot;CA, US&quot;
+        "geoLocationAddress": {
+            "line1": "121 West Lexington Drive",
+            "line2": "",
+            "city": "Glendale",
+            "state": "California",
+            "stateCode": "CA",
+            "postalCode": "91203",
+            "country": "United States",
+            "countryCode": "US",
+            "addressText": "121 West Lexington Drive, Glendale, CA 91203, US"
         }
     },
-    &quot;provider&quot;: {
-        &quot;userId&quot;: 8545,
-        &quot;firstName&quot;: &quot;Dan&quot;,
-        &quot;lastName&quot;: &quot;Kir&quot;,
-        &quot;gender&quot;: &quot;M&quot;,
-        &quot;person&quot;: {
-            &quot;id&quot;: &quot;75640dc6-ff9b-4d38-88d0-5e16a21764ec&quot;,
-            &quot;name&quot;: {
-                &quot;given&quot;: &quot;Dan&quot;,
-                &quot;family&quot;: &quot;Kir&quot;
-            },
-            &quot;providerId&quot;: 126,
-            &quot;statusCode&quot;: 1,
-            &quot;contactTypeCode&quot;: 2,
-            &quot;phones&quot;: []
-        }
-    },
-    &quot;encounterTypeCode&quot;: 3,
-    &quot;concerns&quot;: [
+    "encounterTypeCode": 3,
+    "concerns": [
         {
-            &quot;concernCode&quot;: &quot;2305&quot;,
-            &quot;concernText&quot;: &quot;Fever (100+)&quot;
+            "concernCode": "2306",
+            "concernText": "Cough"
         }
     ],
-    &quot;consultationStatus&quot;: 73,
-    &quot;consultationTime&quot;: &quot;2018-11-27T09:32:00Z&quot;,
-    &quot;isScheduled&quot;: true,
-    &quot;isNoCharge&quot;: false,
-    &quot;isHealthPlanApply&quot;: false,
-    &quot;consultationAmount&quot;: 1700,
-    &quot;note&quot;: &quot;&quot;
+    "consultationStatus": 68,
+    "consultationTime": "2018-11-27T10:06:39.293-09:00",
+    "isScheduled": false,
+    "isNoCharge": false,
+    "isHealthPlanApply": false,
+    "consultationAmount": 6
 }
 </pre>
