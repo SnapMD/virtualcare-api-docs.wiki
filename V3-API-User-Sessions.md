@@ -73,8 +73,8 @@
 		</tr>
 	</tbody>
 </table>
-&nbsp;
-[Sample](V3-API-User-Sessions-Samples)
+
+[Sample Request / Response](V3-API-User-Sessions-Samples)
 <hr />
 <h3>Delete current user session.</h3>
 <strong>DELETE v3/auth/user-sessions</strong><br />
