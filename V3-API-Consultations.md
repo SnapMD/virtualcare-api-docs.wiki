@@ -34,7 +34,7 @@
 			<td>ops</td>
 			<td>string</td>
 			<td><em>comma separated values for additions fields to be included in the response.<br />
-			possible values: [soapnote, medcodes, locations, all (all three)] </em></td>
+			possible values: [<strong>soapnote, medcodes, locations, all</strong> (all three)] </em></td>
 		</tr>
 	</tbody>
 </table>
