@@ -141,12 +141,6 @@ Postman-Token: 5738c8d8-7872-4ecb-b256-d584c8f711ed
 	<caption>Body Parameters</caption>
 	<tbody>
                 <tr>
-                    <td class="parameter-name">Addresses</td>
-                    <td class="parameter-type">
-                                Collection of <a href="/api/Help/ResourceModel?modelName=AddressModel">AddressModel</a>
-                    </td>
-                </tr>
-                <tr>
                     <td class="parameter-name">HospitalId</td>
                     <td class="parameter-type">
                         integer
@@ -167,7 +161,7 @@ Postman-Token: 5738c8d8-7872-4ecb-b256-d584c8f711ed
                 <tr>
                     <td class="parameter-name">OrganizationType</td>
                     <td class="parameter-type">
-                        <a href="/api/Help/ResourceModel?modelName=OrganizationTypeCode">OrganizationTypeCode</a>
+                        2
                     </td>
                 </tr>
                 <tr>
@@ -177,15 +171,9 @@ Postman-Token: 5738c8d8-7872-4ecb-b256-d584c8f711ed
                     </td>
                 </tr>
                 <tr>
-                    <td class="parameter-name">Id</td>
-                    <td class="parameter-type">
-                        integer
-                    </td>
-                </tr>
-                <tr>
                     <td class="parameter-name">StatusCode</td>
                     <td class="parameter-type">
-                        <a href="/api/Help/ResourceModel?modelName=GlobalStatusCode">GlobalStatusCode</a>
+                        1
                     </td>
                 </tr>
 	</tbody>
