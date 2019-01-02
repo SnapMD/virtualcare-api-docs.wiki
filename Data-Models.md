@@ -60,7 +60,7 @@
                 <tr>
                     <td class="parameter-name">StatusCode</td>
                     <td class="parameter-type">
-                        <a href="/api/Help/ResourceModel?modelName=GlobalStatusCode">GlobalStatusCode</a>
+                        <a href="Data-Models#statuscode-enum">StatusCode</a>
                     </td>
                 </tr>
         </tbody>
