@@ -149,7 +149,7 @@ Postman-Token: 5738c8d8-7872-4ecb-b256-d584c8f711ed
                 <tr>
                     <td class="parameter-name">Locations</td>
                     <td class="parameter-type">
-                                Collection of <a href="/api/Help/ResourceModel?modelName=Location">Location</a>
+                                Collection of <a href="Data-Models#location">Location</a>
                     </td>
                 </tr>
                 <tr>
@@ -305,7 +305,7 @@ Postman-Token: c0acb400-6f5b-4685-b10e-1fa94f1fbbbd
                 <tr>
                     <td class="parameter-name">Locations</td>
                     <td class="parameter-type">
-                                Collection of <a href="/api/Help/ResourceModel?modelName=Location">Location</a>
+                                Collection of <a href="Data-Models#location">Location</a>
                     </td>
                 </tr>
                 <tr>
