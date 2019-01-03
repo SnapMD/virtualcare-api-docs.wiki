@@ -78,35 +78,77 @@ Postman-Token: 5738c8d8-7872-4ecb-b256-d584c8f711ed
             "hospitalId": 126,
             "locations": [
                 {
-                    "name": "Loc1",
-                    "organizationId": 72,
-                    "id": 82,
-                    "statusCode": 1,
-                    "createdDate": "2019-01-02T21:13:36.54Z",
-                    "modifiedDate": "2019-01-02T21:13:36.54Z",
-                    "createdByUserId": 31630,
-                    "modifiedByUserId": 31630
-                },
-                {
-                    "name": "O2L2",
+                    "name": "O1L2",
                     "organizationId": 72,
                     "id": 83,
                     "statusCode": 1,
                     "createdDate": "2019-01-02T21:13:36.54Z",
-                    "modifiedDate": "2019-01-02T21:13:36.54Z",
+                    "modifiedDate": "2019-01-02T23:57:06.8266667Z",
+                    "createdByUserId": 31630,
+                    "modifiedByUserId": 31630
+                },
+                {
+                    "name": "O1L3",
+                    "organizationId": 72,
+                    "id": 84,
+                    "statusCode": 1,
+                    "createdDate": "2019-01-02T23:57:06.8266667Z",
+                    "modifiedDate": "2019-01-02T23:57:06.8266667Z",
+                    "createdByUserId": 31630,
+                    "modifiedByUserId": 31630
+                },
+                {
+                    "name": "O1Loc1",
+                    "organizationId": 72,
+                    "id": 82,
+                    "statusCode": 1,
+                    "createdDate": "2019-01-02T21:13:36.54Z",
+                    "modifiedDate": "2019-01-02T23:57:06.8266667Z",
                     "createdByUserId": 31630,
                     "modifiedByUserId": 31630
                 }
             ],
-            "name": "Org1",
+            "name": "Org1-1",
             "organizationTypeId": 2,
             "id": 72,
             "statusCode": 1,
             "createdDate": "0001-01-01T00:00:00Z",
             "createdByUserId": 0
+        },
+        {
+            "addresses": [],
+            "hospitalId": 126,
+            "locations": [
+                {
+                    "name": "O2L1",
+                    "organizationId": 73,
+                    "id": 85,
+                    "statusCode": 1,
+                    "createdDate": "2019-01-03T00:07:20.2033333Z",
+                    "modifiedDate": "2019-01-03T00:07:20.2033333Z",
+                    "createdByUserId": 31630,
+                    "modifiedByUserId": 31630
+                },
+                {
+                    "name": "O2L2",
+                    "organizationId": 73,
+                    "id": 86,
+                    "statusCode": 1,
+                    "createdDate": "2019-01-03T00:07:20.2033333Z",
+                    "modifiedDate": "2019-01-03T00:07:20.2033333Z",
+                    "createdByUserId": 31630,
+                    "modifiedByUserId": 31630
+                }
+            ],
+            "name": "Org2",
+            "organizationTypeId": 2,
+            "id": 73,
+            "statusCode": 1,
+            "createdDate": "0001-01-01T00:00:00Z",
+            "createdByUserId": 0
         }
     ],
-    "total": 1
+    "total": 2
 }
 </pre>
 
@@ -297,15 +339,9 @@ Postman-Token: c0acb400-6f5b-4685-b10e-1fa94f1fbbbd
 	<caption>Body Parameters</caption>
 	<tbody>
                 <tr>
-                    <td class="parameter-name">HospitalId</td>
+                    <td class="parameter-name">Id</td>
                     <td class="parameter-type">
                         integer
-                    </td>
-                </tr>
-                <tr>
-                    <td class="parameter-name">Locations</td>
-                    <td class="parameter-type">
-                                Collection of <a href="Data-Models#location">Location</a>
                     </td>
                 </tr>
                 <tr>
@@ -332,13 +368,19 @@ Postman-Token: c0acb400-6f5b-4685-b10e-1fa94f1fbbbd
                         1
                     </td>
                 </tr>
+                <tr>
+                    <td class="parameter-name">Locations</td>
+                    <td class="parameter-type">
+                                Collection of <a href="Data-Models#location">Location</a>
+                    </td>
+                </tr>
 	</tbody>
 </table>
 <br />
 <strong>sample request</strong>
 
 <pre>
-POST /api/v2/client/organizations HTTP/1.1
+PUT /api/v2/client/organizations?syncLocations=true HTTP/1.1
 Host: api.sandbox.connectedcare.md
 X-Developer-Id:  {{apiDeveloperId}}
 X-Api-Key:  {{apiKey}}
@@ -347,20 +389,26 @@ cache-control: no-cache
 Content-Type: application/json; charset=UTF-8
 Postman-Token: c0acb400-6f5b-4685-b10e-1fa94f1fbbbd
 {
-    "hospitalId": 126,
+    "id": 72,
+    "name": "Org1-1",
+    "organizationTypeId": 2,
+    "statusCode": 1,
     "locations": [
         {
-            "name": "Loc1",
+            "id": 82,
+            "name": "O1Loc1",
             "statusCode": 1
         },
         {
-            "name": "O2L2",
+            "id": 83,
+            "name": "O1L2",
+            "statusCode": 1
+        },
+        {
+            "name": "O1L3",
             "statusCode": 1
         }
-    ],
-    "name": "Org1",
-    "organizationTypeId": 2,
-    "statusCode": 1
+    ]
 }
 ------WebKitFormBoundary7MA4YWxkTrZu0gW--
 </pre>
@@ -375,32 +423,42 @@ Postman-Token: c0acb400-6f5b-4685-b10e-1fa94f1fbbbd
             "hospitalId": 126,
             "locations": [
                 {
-                    "name": "Loc1",
+                    "name": "O1Loc1",
                     "organizationId": 72,
                     "id": 82,
                     "statusCode": 1,
-                    "createdDate": "2019-01-02T21:13:36.5383856Z",
-                    "modifiedDate": "2019-01-02T21:13:36.5383856Z",
+                    "createdDate": "2019-01-02T21:13:36.54Z",
+                    "modifiedDate": "2019-01-02T23:57:06.8276704Z",
                     "createdByUserId": 31630,
                     "modifiedByUserId": 31630
                 },
                 {
-                    "name": "O2L2",
+                    "name": "O1L2",
                     "organizationId": 72,
                     "id": 83,
                     "statusCode": 1,
-                    "createdDate": "2019-01-02T21:13:36.5383856Z",
-                    "modifiedDate": "2019-01-02T21:13:36.5383856Z",
+                    "createdDate": "2019-01-02T21:13:36.54Z",
+                    "modifiedDate": "2019-01-02T23:57:06.8276704Z",
+                    "createdByUserId": 31630,
+                    "modifiedByUserId": 31630
+                },
+                {
+                    "name": "O1L3",
+                    "organizationId": 72,
+                    "id": 84,
+                    "statusCode": 1,
+                    "createdDate": "2019-01-02T23:57:06.8276704Z",
+                    "modifiedDate": "2019-01-02T23:57:06.8276704Z",
                     "createdByUserId": 31630,
                     "modifiedByUserId": 31630
                 }
             ],
-            "name": "Org1",
+            "name": "Org1-1",
             "organizationTypeId": 2,
             "id": 72,
             "statusCode": 1,
-            "createdDate": "2019-01-02T21:13:36.5383856Z",
-            "modifiedDate": "2019-01-02T21:13:36.5383856Z",
+            "createdDate": "2019-01-02T21:13:36.54Z",
+            "modifiedDate": "2019-01-02T23:57:06.8276704Z",
             "createdByUserId": 31630,
             "modifiedByUserId": 31630
         }
