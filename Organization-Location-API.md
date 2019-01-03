@@ -215,7 +215,7 @@ Postman-Token: 5738c8d8-7872-4ecb-b256-d584c8f711ed
                 <tr>
                     <td class="parameter-name">StatusCode</td>
                     <td class="parameter-type">
-                        1
+                        <a href="Data-Models#statuscode-enum">StatusCode</a>
                     </td>
                 </tr>
 	</tbody>
@@ -365,7 +365,7 @@ Postman-Token: c0acb400-6f5b-4685-b10e-1fa94f1fbbbd
                 <tr>
                     <td class="parameter-name">StatusCode</td>
                     <td class="parameter-type">
-                        1
+                        <a href="Data-Models#statuscode-enum">StatusCode</a>
                     </td>
                 </tr>
                 <tr>
