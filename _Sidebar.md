@@ -10,6 +10,7 @@
 * [Patient Management](Patient-Management)
 * [Staff Management](Staff-Management)
 * [Group API](Group-API)
+* [Organization Location API](Organization-Location-API)
 * [Scheduling Appointments](Scheduling-Appointments)
 * [Managing Availability](Managing-Availability)
 * [Event Notification](Event-Notification)
