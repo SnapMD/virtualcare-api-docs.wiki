@@ -189,33 +189,27 @@ Postman-Token: 5738c8d8-7872-4ecb-b256-d584c8f711ed
                     </td>
                 </tr>
                 <tr>
-                    <td class="parameter-name">Locations</td>
-                    <td class="parameter-type">
-                                Collection of <a href="Data-Models#location">Location</a>
-                    </td>
-                </tr>
-                <tr>
                     <td class="parameter-name">Name</td>
                     <td class="parameter-type">
                         string
                     </td>
                 </tr>
                 <tr>
-                    <td class="parameter-name">OrganizationType</td>
-                    <td class="parameter-type">
-                        2
-                    </td>
-                </tr>
-                <tr>
                     <td class="parameter-name">OrganizationTypeId</td>
                     <td class="parameter-type">
-                        integer
+                        2
                     </td>
                 </tr>
                 <tr>
                     <td class="parameter-name">StatusCode</td>
                     <td class="parameter-type">
                         <a href="Data-Models#statuscode-enum">StatusCode</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">Locations</td>
+                    <td class="parameter-type">
+                                Collection of <a href="Data-Models#location">Location</a>
                     </td>
                 </tr>
 	</tbody>
@@ -351,15 +345,9 @@ Postman-Token: c0acb400-6f5b-4685-b10e-1fa94f1fbbbd
                     </td>
                 </tr>
                 <tr>
-                    <td class="parameter-name">OrganizationType</td>
-                    <td class="parameter-type">
-                        2
-                    </td>
-                </tr>
-                <tr>
                     <td class="parameter-name">OrganizationTypeId</td>
                     <td class="parameter-type">
-                        integer
+                        2
                     </td>
                 </tr>
                 <tr>
@@ -459,6 +447,279 @@ Postman-Token: c0acb400-6f5b-4685-b10e-1fa94f1fbbbd
             "statusCode": 1,
             "createdDate": "2019-01-02T21:13:36.54Z",
             "modifiedDate": "2019-01-02T23:57:06.8276704Z",
+            "createdByUserId": 31630,
+            "modifiedByUserId": 31630
+        }
+    ],
+    "total": 1
+}
+</pre>
+
+<hr />
+
+<h3>Get locations for logged in user's hospital.</h3>
+<br />
+<strong>GET v2/locations</strong><br />
+<br />
+<strong>Request</strong>
+
+<table cellpadding="1" cellspacing="1">
+	<caption>Headers</caption>
+	<tbody>
+		<tr>
+			<td><strong>X-Developer-Id</strong></td>
+			<td><em>developer id</em></td>
+		</tr>
+		<tr>
+			<td><strong>X-Api-Key</strong></td>
+			<td><em>api key</em></td>
+		</tr>
+		<tr>
+			<td><strong>Authorization</strong></td>
+			<td>Bearer {{access_token}}</td>
+		</tr>
+	</tbody>
+</table>
+<br />
+<br />
+<strong>sample request</strong>
+
+<pre>
+GET /api/v2/locations HTTP/1.1
+Host: api.sandbox.connectedcare.md
+X-Developer-Id:  {{apiDeveloperId}}
+X-Api-Key:  {{apiKey}}
+Authorization:  Bearer {{accessToken}}
+cache-control: no-cache
+Postman-Token: 5738c8d8-7872-4ecb-b256-d584c8f711ed
+</pre>
+<br />
+<strong>sample response</strong>:
+
+<pre>
+{
+    "data": [
+        {
+            "name": "O1L3+1",
+            "organizationId": 72,
+            "id": 84,
+            "statusCode": 1,
+            "createdDate": "2019-01-02T23:57:06.827Z",
+            "modifiedDate": "2019-01-03T00:24:48.227Z",
+            "createdByUserId": 31630,
+            "modifiedByUserId": 31630
+        },
+        {
+            "name": "O1Loc1-1",
+            "organizationId": 72,
+            "id": 82,
+            "statusCode": 1,
+            "createdDate": "2019-01-02T21:13:36.54Z",
+            "modifiedDate": "2019-01-03T00:24:48.227Z",
+            "createdByUserId": 31630,
+            "modifiedByUserId": 31630
+        },
+        {
+            "name": "O2L1",
+            "organizationId": 73,
+            "id": 85,
+            "statusCode": 1,
+            "createdDate": "2019-01-03T00:07:20.203Z",
+            "modifiedDate": "2019-01-03T00:07:20.203Z",
+            "createdByUserId": 31630,
+            "modifiedByUserId": 31630
+        },
+        {
+            "name": "O2L2",
+            "organizationId": 73,
+            "id": 86,
+            "statusCode": 1,
+            "createdDate": "2019-01-03T00:07:20.203Z",
+            "modifiedDate": "2019-01-03T00:07:20.203Z",
+            "createdByUserId": 31630,
+            "modifiedByUserId": 31630
+        }
+    ],
+    "total": 4
+}
+</pre>
+
+<hr />
+
+<h3>Create a new location.</h3>
+<br />
+<strong>POST v2/client/locations</strong><br />
+<br />
+<strong>Request</strong>
+
+<table cellpadding="1" cellspacing="1">
+	<caption>Headers</caption>
+	<tbody>
+		<tr>
+			<td><strong>X-Developer-Id</strong></td>
+			<td><em>developer id</em></td>
+		</tr>
+		<tr>
+			<td><strong>X-Api-Key</strong></td>
+			<td><em>api key</em></td>
+		</tr>
+		<tr>
+			<td><strong>Authorization</strong></td>
+			<td>Bearer {{access_token}}</td>
+		</tr>
+	</tbody>
+</table>
+&nbsp;<br />
+&nbsp;
+<table cellpadding="10" cellspacing="1">
+	<caption>Body Parameters</caption>
+	<tbody>
+                <tr>
+                    <td class="parameter-name">OrganizationId</td>
+                    <td class="parameter-type">
+                        integer
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">Name</td>
+                    <td class="parameter-type">
+                        string
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">StatusCode</td>
+                    <td class="parameter-type">
+                        <a href="Data-Models#statuscode-enum">StatusCode</a>
+                    </td>
+                </tr>
+	</tbody>
+</table>
+<br />
+<strong>sample request</strong>
+
+<pre>
+POST /api/v2/client/organizations HTTP/1.1
+Host: api.sandbox.connectedcare.md
+X-Developer-Id:  {{apiDeveloperId}}
+X-Api-Key:  {{apiKey}}
+Authorization:  Bearer {{accessToken}}
+cache-control: no-cache
+Content-Type: application/json; charset=UTF-8
+Postman-Token: c0acb400-6f5b-4685-b10e-1fa94f1fbbbd
+{
+    "organizationId": 73,
+    "name": "O2Loc3",
+    "statusCode": 1
+}
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+</pre>
+<br />
+<strong>sample response</strong>:
+
+<pre>
+{
+    "data": [
+        {
+            "name": "O2Loc3",
+            "organizationId": 73,
+            "id": 87,
+            "statusCode": 1,
+            "createdDate": "2019-01-03T19:00:54.4878473Z",
+            "modifiedDate": "2019-01-03T19:00:54.4878473Z",
+            "createdByUserId": 31630,
+            "modifiedByUserId": 31630
+        }
+    ],
+    "total": 1
+}
+</pre>
+<hr />
+<h3>Update a location name and status.</h3>
+<br />
+<strong>PUT v2/client/organizations</strong><br />
+<br />
+<strong>Request</strong>
+
+<table cellpadding="1" cellspacing="1">
+	<caption>Headers</caption>
+	<tbody>
+		<tr>
+			<td><strong>X-Developer-Id</strong></td>
+			<td><em>developer id</em></td>
+		</tr>
+		<tr>
+			<td><strong>X-Api-Key</strong></td>
+			<td><em>api key</em></td>
+		</tr>
+		<tr>
+			<td><strong>Authorization</strong></td>
+			<td>Bearer {{access_token}}</td>
+		</tr>
+	</tbody>
+</table>
+&nbsp;<br />
+<table cellpadding="10" cellspacing="1">
+	<caption>Body Parameters</caption>
+	<tbody>
+                <tr>
+                    <td class="parameter-name">OrganizationId</td>
+                    <td class="parameter-type">
+                        integer
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">Id</td>
+                    <td class="parameter-type">
+                        integer
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">Name</td>
+                    <td class="parameter-type">
+                        string
+                    </td>
+                </tr>
+                <tr>
+                    <td class="parameter-name">StatusCode</td>
+                    <td class="parameter-type">
+                        <a href="Data-Models#statuscode-enum">StatusCode</a>
+                    </td>
+                </tr>
+	</tbody>
+</table>
+<br />
+<strong>sample request</strong>
+
+<pre>
+PUT /api/v2/client/locations HTTP/1.1
+Host: api.sandbox.connectedcare.md
+X-Developer-Id:  {{apiDeveloperId}}
+X-Api-Key:  {{apiKey}}
+Authorization:  Bearer {{accessToken}}
+cache-control: no-cache
+Content-Type: application/json; charset=UTF-8
+Postman-Token: c0acb400-6f5b-4685-b10e-1fa94f1fbbbd
+{
+    "organizationId": 73,
+    "id": 87,
+    "name": "O2Loc3-1",
+    "statusCode": 1
+}
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+</pre>
+<br />
+<strong>sample response</strong>:
+
+<pre>
+{
+    "data": [
+        {
+            "name": "O2Loc3-1",
+            "organizationId": 73,
+            "id": 87,
+            "statusCode": 1,
+            "createdDate": "2019-01-03T19:00:54.487Z",
+            "modifiedDate": "2019-01-03T19:20:00.1017855Z",
             "createdByUserId": 31630,
             "modifiedByUserId": 31630
         }
