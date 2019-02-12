@@ -12,8 +12,8 @@
 * [Group API](Group-API)
 * [Organization Location API](Organization-Location-API)
 * [Scheduling Appointments](Scheduling-Appointments)
+* [AvailabilityBlocks](Availability-Blocks-API)
 * [Managing Availability](Managing-Availability)
-* [Event Notification](Event-Notification)
 * V3 API
   * [User Sessions](V3-API-User-Sessions)
   * [Appointments](V3-API-Appointments)
