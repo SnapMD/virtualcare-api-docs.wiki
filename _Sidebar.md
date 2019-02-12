@@ -13,7 +13,6 @@
 * [Organization Location API](Organization-Location-API)
 * [Scheduling Appointments](Scheduling-Appointments)
 * [Availability Blocks](Availability-Blocks-API)
-* [Managing Availability](Managing-Availability)
 * V3 API
   * [User Sessions](V3-API-User-Sessions)
   * [Appointments](V3-API-Appointments)
