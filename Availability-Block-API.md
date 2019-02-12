@@ -569,3 +569,147 @@ Postman-Token: b8c81053-3c40-49c6-bb89-eb209becf77f
     "total": 1
 }
 </pre>
+<hr />
+
+<h3>Update an availability-block.</h3>
+<br />
+<strong>PUT v2.1/clinicians/availability-blocks/{{availabilityBlockId}}</strong><br />
+<br />
+<strong>Request</strong>
+
+<table cellpadding="1" cellspacing="1">
+	<caption>Headers</caption>
+	<tbody>
+		<tr>
+			<td><strong>X-Developer-Id</strong></td>
+			<td><em>developer id</em></td>
+		</tr>
+		<tr>
+			<td><strong>X-Api-Key</strong></td>
+			<td><em>api key</em></td>
+		</tr>
+		<tr>
+			<td><strong>Authorization</strong></td>
+			<td>Bearer {{access_token}}</td>
+		</tr>
+		<tr>
+			<td>Time-Zone</td>
+			<td>optional, timezone of time fields in request and response.<br />default: UTC</td>
+		</tr>
+	</tbody>
+</table>
+&nbsp;
+<br />
+
+<table cellpadding="1" cellspacing="1">
+	<caption>Parameters (Body)</caption>
+	<tbody>
+		<tr>
+			<td>startDate</td>
+			<td>datetime</td>
+			<td><strong>required</stron></td>
+		</tr>
+		<tr>
+			<td>endDate</td>
+			<td>datetime</td>
+			<td><strong>required</stron></td>
+		</tr>
+                <tr>
+                    <td>clinician</td>
+                    <td>{clinicianId:int, locked:bool, private:bool}</td>
+                    <td><strong>required</stron></td>
+                </tr>
+		<tr>
+			<td>allowOnDemandAppt</td>
+			<td>bool</td>
+			<td>default: false</td>
+		</tr>
+		<tr>
+			<td>allowProviderAppt</td>
+			<td>bool</td>
+			<td>default: false</td>
+		</tr>
+		<tr>
+			<td>allowSelfAppt</td>
+			<td>bool</td>
+			<td>default: false</td>
+		</tr>
+		<tr>
+			<td>isAllDay</td>
+			<td>bool</td>
+			<td>default: false</td>
+		</tr>
+		<tr>
+			<td>isAvailable</td>
+			<td>bool</td>
+			<td>default: false</td>
+		</tr>
+		<tr>
+			<td>optimizationTypeCodeId</td>
+			<td>int</td>
+			<td>1 single booking, 2 double booking</td>
+		</tr>
+	</tbody>
+</table>
+<br />
+<strong>sample request</strong>
+<pre>
+PUT /api/v2.1/clinicians/availability-blocks/e41364d1-9f78-4143-9dbd-4b1c1d7bcdd9 HTTP/1.1
+Host: api.qa2.snapvcm.com
+Content-Type: application/json; charset=UTF-8
+X-Developer-Id:  {{apiDeveloperId}}
+X-Api-Key:  {{apiKey}}
+Authorization:  Bearer {{accessToken}}
+time-zone:  Alaskan Standard Time
+cache-control: no-cache
+Postman-Token: b8c81053-3c40-49c6-bb89-eb209becf77f
+{
+	"isAllDay":false,
+	"allowOnDemandAppt":true,
+	"allowProviderAppt":true,
+	"allowSelfAppt":false,
+	"isAvailable":true,
+	"optimizationTypeCodeId":1,
+	"clinician":{
+		"clinicianId":2338,
+		"locked":false,
+		"private":false
+	},
+	"startTime":"2019-02-12T21:00:00",
+	"endTime":"2019-02-12T22:00:00"
+}------WebKitFormBoundary7MA4YWxkTrZu0gW--
+</pre>
+<br />
+<strong>sample response</strong>:
+<pre>
+{
+    "data": [
+        {
+            "id": "e41364d1-9f78-4143-9dbd-4b1c1d7bcdd9",
+            "clinician": {
+                "availabilityBlockId": "e41364d1-9f78-4143-9dbd-4b1c1d7bcdd9",
+                "createdByUserId": 2301,
+                "modifiedByUserId": 2301,
+                "createdDate": "2019-02-12T12:26:17.8966667-09:00",
+                "modifiedDate": "2019-02-12T13:10:11.4026518-09:00",
+                "clinicianId": 2338,
+                "locked": false,
+                "private": false
+            },
+            "createdByUserId": 2301,
+            "modifiedByUserId": 2301,
+            "createdDate": "2019-02-12T12:26:17.897-09:00",
+            "modifiedDate": "2019-02-12T13:10:11.4026518-09:00",
+            "modifiedByUserName": "First Last",
+            "endTime": "2019-02-12T22:00:00-09:00",
+            "startTime": "2019-02-12T21:00:00-09:00",
+            "allowOnDemandAppt": true,
+            "allowProviderAppt": true,
+            "allowSelfAppt": false,
+            "isAvailable": true,
+            "optimizationTypeCode": 0
+        }
+    ],
+    "total": 1
+}
+</pre>
