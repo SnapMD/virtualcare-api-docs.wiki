@@ -192,14 +192,12 @@ Response Code (Success): 200 OK
 }
 ```
 
-## <a name="userDelete"></a>Deactivating A Patient
+## <a name="userDelete"></a>Deactivating (Deleting) A Patient
 If you need to remove a patient's access to the VCM system, it's very easy to deactivate their account. Note that you will not remove any data from the system, but rather just render their account inactive. This preserves data that may be required in the future and allows you to re-activate a user should it be needed.
 
 To use this endpoint, make a delete request to `v2/admin/patients/ID` where ID is the patient ID for the user. You can find the patient ID by requesting the [details](#userDetails) for the patient's e-mail address.
 
 If the call is successful, a 204 status code will be returned with no response body. If the ID passed does not exist in the system, a 404 will be returned.
-
-*Note:* Once deactivated, there is currently no way to re-activate a patient via the API directly.
 
 ### Example:
 
@@ -217,3 +215,45 @@ Headers Sent:
 Response Code (Success): 204 No Content
 
 No content is returned from this call, just the status code.
+
+## <a name="patientStatusUpdate"></a>Acivate / Deactivate Patients
+_PUT v2/clinicians/patients_ can be used to update the status of patients.  
+The payload is a JSON of an array (data) of patient info:
+* patientId: int
+* userId: int (userId of the adult patient; if userId is not null, dependents will be activated / deactivated along with the adult patient)
+* status: int (1 activate, 0 deactivate)
+
+### Example:
+
+The following example shows us activating a patient user patientId 1234, userId 1001 and deactivating a patient with the patientId 2345.
+
+#### Request
+**PUT** https://sandbox.connectedcare.md/api/v2/clinicians/patients
+
+Headers Sent:
+* X-Developer-Id: ****
+* X-Api-Key: ****
+* Authorization: Bearer ****
+
+Request Body:
+```json
+{
+  "data": [
+    {
+      "patientId": 1234,
+      "userId": 1001,
+      "status": 1
+    },
+    {
+      "patientId": 2345,
+      "status": 0
+    }
+  ]
+}
+```
+
+#### Response
+Response Code (Success): 204 No Content
+
+No content is returned from this call, just the status code.
+
