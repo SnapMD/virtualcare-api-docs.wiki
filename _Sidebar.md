@@ -6,6 +6,7 @@
   * [PHP Example](SSO-Example-PHP)
   * [Python Example](SSO-Example-Python)
   * [Mobile SSO](Mobile-SSO)
+  * [New Options](SSO-Secured-Session-Option-and-Language-Parameters)
 * [Utility Calls](Utility-Calls)
 * [Patient Management](Patient-Management)
 * [Staff Management](Staff-Management)
