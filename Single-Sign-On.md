@@ -22,6 +22,7 @@ For most purposes, clients should use a JWT library in the programming language 
 
 SnapMD validates the following fields in JWT:
 
+* **jti** (string): A unique identifier for the JWT.  Should be in GUID format if [Secured Session Option](SSO-Secured-Session-Option-and-Language-Parameters) is included.
 * **email** (string): The e-mail address for the user. This is used to identify the account in the SnapMD system.
 * **role** (string): The role of the user to be logged on. Currently, "patient", "clinican" and "admin" are supported.
 * **iss** (string): The issuer. This should be the issuer name that you verified with SnapMD support when setting up SSO.
