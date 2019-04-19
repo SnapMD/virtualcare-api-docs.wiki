@@ -3,7 +3,7 @@
 ### Secured Session Option `op`
 1. You will need a secret key for AES encryption. The key size must be 16bytes. 
 2. This value should be shared with SnapMD to be updated in `SSO Session Option Secret` field for your account.
-3. While creating JWT token you will have generate a 16-byte unique value to pass JTI.
+3. Generate a 16-byte unique id to pass JTI in the JWT toke.
 
 For example:
 ```
@@ -18,8 +18,8 @@ protected virtual List CreateClaims(string name, string email, Guid? jti = null)
 }
 ```
 
-4. JTI should be UUID value. It will be used as IV for encryption.
-5. The custom consultation fee will be in a JSON to be encrypted.  e.g. `{"fee": 123}`
+4. JTI should be a UUID value. It will be used as IV for encryption.
+5. The consultation fee override will be in a JSON to be encrypted.  e.g. `{"fee": 123}`
 6. Use the JTI UUID as IV bytes.  If you are using C#, make sure you don't use Guid.ToByteArray() function since it changes the byte array in different from the string representation of guid.  You can do the following for converting guid to byte array
 
 ```
