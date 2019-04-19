@@ -39,7 +39,7 @@ The JWT library, from the data provided by the client, generates a string of cha
 
 This token is combined with a client's web site address to create the login URL that the user will access. The formats are:
 
-* Patient access: `https://DOMAIN/customer.access?jwt=TOKEN[&page=selfscheduling&searchtext=PROVIDER_NAME]`
+* Patient access: `https://DOMAIN/customer.access?jwt=TOKEN[&page=selfscheduling&searchtext=PROVIDER_NAME&op=SECURED_SESSION_OPTION&language=[en|en-GB|es|es-MX]]`
 * Clinician access: `https://DOMAIN/clinician.access?jwt=TOKEN`
 * Admin access: `https://DOMAIN/admin.access?jwt=TOKEN`
 
