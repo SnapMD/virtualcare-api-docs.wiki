@@ -54,7 +54,7 @@ _C# example_
 var jti = Guid.NewGuid() ; /// to be included in jti claim as part of JWT
 var secret = "TextSizeMustBe16";
 var option = JsonConvert.SerializeObject(new { fee = 20 });
-var secOpBase64 = Encrypt($"{option}", secret, jti.HexStringToBytes());
+var secOpBase64 = Uri.EscapeDataString(Encrypt($"{option}", secret, jti.HexStringToBytes()));
 
 public static string Encrypt(string input, string key, byte[] iv)
 {
@@ -100,7 +100,7 @@ var encrypt = function (key, iv, data) {
 let option = {fee : 20}
 let textBytes = aesjs.utils.utf8.toBytes(JSON.stringify(option));
 
-let secOpBase64 = encrypt(secret, Buffer.from(jti), textBytes)
+let secOpBase64 = encodeURIComponent(encrypt(secret, Buffer.from(jti), textBytes))
 ```
 
 8. Pass encrypted json as "op" query parameter in the SSO redirect URL.  e.g. https://mycompany.connectedcare.md/patient.access?jwt=JWT_TOKEN&op=secOpBase64&language=es
