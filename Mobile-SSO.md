@@ -108,7 +108,7 @@ public IAuthResponse Login(LoginModel model)
 
 	// Authenticate the user with the client back end.
 	// If authentication fails, return an error.
-	var response = YourLoginImplementation.Authenticate(model.UserName, model.Password);
+	var response = YourLoginImplementation.Authenticate(model.Email, model.Password);
 	if (response.Status == ResponseStatus.Error)
 	{
 		return new AuthResponse(false, "User Name or Password is invalid.");
@@ -125,11 +125,11 @@ public IAuthResponse Login(LoginModel model)
 	// Use the patient admin API to retrieve the patient ID.
 	// If the patient doesn't exist in the system, their record must be created first.
 	_patientAdminApi = new PatientAdminApi(apiUrl, token, developerId, apiKey, new WebClientWrapper(new WebClient()));
-	var patient = _patientAdminApi.GetPatient(model.UserName);
+	var patient = _patientAdminApi.GetPatient(model.Email);
 	var patientId = 0;
 	if (patient == null)
 	{
-		var record = YourPatientProfileRepository.GetPatient(model.UserName);
+		var record = YourPatientProfileRepository.GetPatient(model.Email);
 		patientId = _patientAdminApi.AddPatient(new PatientOnBoardShortDetail
 		{
 			// The patient's record data should be placed here.
