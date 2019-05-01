@@ -141,7 +141,7 @@ public IAuthResponse Login(LoginModel model)
 	}
 
 	// Create the SSO token (JWT).
-	var jwtToken = BuildToken(patientName, model.UserName, "patient");
+	var jwtToken = BuildToken(patientName, model.Email, "patient");
 
 	// Get an authentication bearer token from SnapMD.
 	var patientBearerToken = _tokenApi.GetToken(jwtToken);
@@ -169,7 +169,7 @@ public IAuthResponse Register(RegistrationModel model)
 	// Use the patient admin API to retrieve the patient ID.
 	// If the patient doesn't exist in the system, their record must be created first.
 	_patientAdminApi = new PatientAdminApi(apiUrl, token, developerId, apiKey, new WebClientWrapper(new WebClient()));
-	var patient = _patientAdminApi.GetPatient(model.UserName);
+	var patient = _patientAdminApi.GetPatient(model.Email);
 	var patientId = 0;
 	if (patient == null)
 	{
@@ -184,7 +184,7 @@ public IAuthResponse Register(RegistrationModel model)
 	}
 
 	// Create the SSO token (JWT).
-	var jwtToken = BuildToken(patientName, model.UserName, "patient");
+	var jwtToken = BuildToken(patientName, model.Email, "patient");
 
 	// Get an authentication bearer token from SnapMD.
 	var patientBearerToken = _tokenApi.GetToken(jwtToken);
