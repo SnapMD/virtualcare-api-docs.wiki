@@ -48,7 +48,7 @@ Many calls, including checking for availability blocks and scheduling appointmen
 The following example demonstrates how to request all staff accounts.
 
 ##### Request
-**GET** https://sandbox.connectedcare.md/api/v2/clinicians/staffaccounts
+**GET** `https://sandbox.connectedcare.md/api/v2/clinicians/staffaccounts`
 
 Headers Sent:
 * X-Developer-Id: ****
