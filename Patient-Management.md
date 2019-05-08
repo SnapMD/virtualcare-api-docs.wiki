@@ -7,10 +7,10 @@ To use this endpoint, make a get request to `v2/admin/patients`. Include the que
 
 ### Example:
 
-The following example shows us checking for a patient account with the e-mail address of 'patient@example.com'.
+The following example shows us checking for a patient account with the e-mail address of `patient@example.com`.
 
 #### Request
-**GET** https://sandbox.connectedcare.md/api/v2/admin/patients?email=patient@example.com
+**GET** `https://sandbox.connectedcare.md/api/v2/admin/patients?email=patient@example.com`
 
 Headers Sent:
 * X-Developer-Id: ****
@@ -64,7 +64,7 @@ To use this endpoint, make a get request to `v2/patients/profile/PATIENT_ID`, wh
 The following example shows us requesting address info for the patient with ID 3381.
 
 #### Request
-**GET** https://sandbox.connectedcare.md/api/v2/patients/profile/3381?include=addresses
+**GET** `https://sandbox.connectedcare.md/api/v2/patients/profile/3381?include=addresses`
 
 Headers Sent:
 * X-Developer-Id: ****
@@ -134,7 +134,7 @@ To create a user, you will need to post a JSON request to `/api/v2/admin/patient
 * timeZoneId - (integer) The ID of the timezone for the user. You can find a list of timezones with the [Utility-Calls#getTz](Get Timezone) API call
 * mobileNumberWithCountryCode - (string) The user's mobile number (used for SMS appointment reminders)
 * gender - (character) Either M for male or F for female
-* preventSendingInvitation - (boolean) Optional. Set to "true" if you want to supress the patient getting an account creation e-mail from the VCM system. Useful for account creation for SSO purposes. Defaults to "false".
+* preventSendingInvitation - (boolean) Optional. Set to "true" if you want to suppress the patient getting an account creation e-mail from the VCM system. Useful for account creation for SSO purposes. Defaults to "false".
 * status - (integer) Optional. Set to "1" if you want the user activated immediately. This makes the most sense if you set `preventSendingInvitation` to true. Defaults to "-1" which means the user account is not active.
 * createUserWithoutEmail - (bool) The user can be created without email.  Set to true if you want to create user without email address (login).
 
@@ -147,7 +147,7 @@ Note that you must provide a bearer authentication token for a user that has per
 The following example shows the creation of a patient and a successful response.
 
 #### Request
-**POST** https://sandbox.connectedcare.md/api/v2/admin/patients
+**POST** `https://sandbox.connectedcare.md/api/v2/admin/patients`
 
 Headers Sent:
 * X-Developer-Id: ****
@@ -204,7 +204,7 @@ If the call is successful, a 204 status code will be returned with no response b
 The following example shows us deactivating a patient with the ID 3338.
 
 #### Request
-**DELETE** https://sandbox.connectedcare.md/api/v2/admin/patients/3338
+**DELETE** `https://sandbox.connectedcare.md/api/v2/admin/patients/3338`
 
 Headers Sent:
 * X-Developer-Id: ****
@@ -216,8 +216,8 @@ Response Code (Success): 204 No Content
 
 No content is returned from this call, just the status code.
 
-## <a name="patientStatusUpdate"></a>Acivate / Deactivate Patients
-_PUT v2/clinicians/patients_ can be used to update the status of patients.  
+## <a name="patientStatusUpdate"></a>Activate / Deactivate Patients
+**PUT** `v2/clinicians/patients` can be used to update the status of patients.  
 The payload is a JSON of an array (data) of patient info:
 * patientId: int
 * userId: int (userId of the adult patient; if userId is not null, dependents will be activated / deactivated along with the adult patient)
@@ -228,7 +228,7 @@ The payload is a JSON of an array (data) of patient info:
 The following example shows us activating a patient user patientId 1234, userId 1001 and deactivating a patient with the patientId 2345.
 
 #### Request
-**PUT** https://sandbox.connectedcare.md/api/v2/clinicians/patients
+**PUT** `https://sandbox.connectedcare.md/api/v2/clinicians/patients`
 
 Headers Sent:
 * X-Developer-Id: ****
