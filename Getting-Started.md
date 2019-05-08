@@ -84,8 +84,3 @@ Response Code (Success): 200 OK
 When you send requests to the VCM API, you will need to provide your assigned developer ID and API access key to verify your access. These are sent to our API via the headers `X-Developer-Id` and `X-Api-Key`. The values for these are assigned when you sign up for the API program. For most actions, you will also need to send an OAuth 2.0 Bearer token gained by logging in as an authorized user. Click [here](https://github.com/SnapMD/virtualcare-api-docs/wiki/Utility-Calls) for more information on obtaining these tokens. 
 
 *Note:* You will be assigned test keys for our "sandbox" environment initially. This environment allows you to experiment and develop your solution against test data. When you are ready, we will certify your implementation and issue production credentials.
-
-
-### API Reference
-
-While we feel that 90% of our customer's needs will be documented here, we also offer a full [API Reference](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/) for our clients. Please note that while we can provide support for the "core" API demonstrated here on the wiki, API calls documented in the reference and not here are considered part of our "extended" API, which is supported only on a best-effort basis.
