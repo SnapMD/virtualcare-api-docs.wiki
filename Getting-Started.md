@@ -20,14 +20,14 @@ Both users and co-users require validated tokens to access the system.
 ### Patient Management
 Common uses for the Patient Management API include listing existing patients, creating patient accounts, and updating patient profiles, among other uses.
 
-* To begin, first use __[*GET* v2/admin/patients](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Administrative_Functions/get_v2_admin_patients)__ to determine if a user exists in the system. This endpoint requires physician or administrative permissions to run properly.
+* To begin, first use __*GET* v2/admin/patients__ to determine if a user exists in the system. This endpoint requires physician or administrative permissions to run properly.
 
 ##### Creating Patients, Dependents, and Co-Users
 
 * Use __*POST*__ on the following endpoints to create a patient, dependent, or co-user. The administrative functions require physician or administrative permissions to run properly, but patients can add co-users to their profiles themselves.
 
-* Create Patient: __[*POST* v2/admin/patients](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Administrative_Functions/post_v2_admin_patients)__
-* Create Dependent: __[*POST* v2/admin/patient/{patientId}/dependent](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Patients/post_v2_admin_patient_patientId_dependent)__
+* Create Patient: __*POST* v2/admin/patients__
+* Create Dependent: __*POST* v2/admin/patient/{patientId}/dependent__
 
 ###### Click [here](https://github.com/SnapMD/virtualcare-api-docs/wiki/Patients) for more detailed information on Patient API.
 
