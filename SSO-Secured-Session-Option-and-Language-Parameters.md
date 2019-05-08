@@ -103,7 +103,7 @@ let textBytes = aesjs.utils.utf8.toBytes(JSON.stringify(option));
 let secOpBase64 = encodeURIComponent(encrypt(secret, Buffer.from(jti), textBytes))
 ```
 
-8. Pass encrypted json as "op" query parameter in the SSO redirect URL.  e.g. https://mycompany.connectedcare.md/patient.access?jwt=JWT_TOKEN&op=secOpBase64&language=es
+8. Pass encrypted json as "op" query parameter in the SSO redirect URL.  e.g. `https://mycompany.connectedcare.md/patient.access?jwt=JWT_TOKEN&op=secOpBase64&language=es`
 
 ### Language Option `language`
 Currently supported values: [en|en-GB|es|es-MX]
