@@ -21,6 +21,8 @@ The Account Management and SSO API handles account details and SSO information. 
 * v2/patient/onboard/createPassword
 * v2/patients/account-activation
 * v2/patients/accountsettings
+* v3/auth/user-sessions
+* v3/auth/user-sessions/renewal
 
 The following endpoints can be considered part of the "Account Management and SSO" category, as well as the "Patients" category.
 
