@@ -65,7 +65,7 @@ Use *GET* `v2/admin/patients` to determine if a user exists in the system. This 
 ## Clients
 
 1. Use __*GET*__ or __*POST* v2/admin/clients__ to get details of clients in the system, or to create new clients.
-2. Use __v2/admin/clients/{hospitalId}__ to get, update, or deactivate client details by hospital ID. Use _*GET*__, __*PUT*__, or __*DELETE*__, not __*POST*__.
+2. Use __v2/admin/clients/{hospitalId}__ to get, update, or deactivate client details by hospital ID. Use __*GET*__, __*PUT*__, or __*DELETE*__, not __*POST*__.
 3. Use __*PUT* v2/admin/clients/{hospitalId}/contacts/{contactId}__ to edit a hospital contact entry.
 4. Use __*GET* v2/admin/clients/{hospitalId}/seats__ to get the available client seats for a hospital.
 5. Use __*GET*__ or __*POST* v2/admin/clients/{hospitalId}/sites__ to get a list of hospital sites or create a new hospital site.
