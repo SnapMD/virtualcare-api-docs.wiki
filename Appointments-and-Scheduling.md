@@ -21,13 +21,18 @@ The Appointments and Scheduling API works with appointments, which are blocks of
 * v2.1/patients/filtered-appointments
 * v2.1/patients/ondemand/availability
 * v2.1/patients/scheduled-appointments
+* v3/admin/appointments
+* v3/admin/appointments/{appointmentId:guid}
+* v3/patients/appointments
+* v3/patients/appointments/{appointmentId:guid}
+* v3/admin/appointments/find-block
 
 ### _The following appointment and scheduling endpoints are deprecated.  If you are currently using these endpoints, please update to the newest version:_
 
 * v2.1/clinicians/appointments
-* v2.1/clinicians/appointments/{appointmentId}
+* v2.1/clinicians/appointments/{appointmentId:guid}
 * v2.1/patients/appointments
-* v2.1/patients/appointments/{appointmentId}
+* v2.1/patients/appointments/{appointmentId:guid}
 
 ## Recipes
 
@@ -58,21 +63,16 @@ Availability blocks are stretches of time in which appointments can be scheduled
 1. Use __*DELETE* v2.1/clinicians/availability-blocks/{availabilityBlockId}/rule/{availabilityBlockRuleId}__ to delete an availability block rule, and all blocks that contain that rule.
 2. Use __*GET* v2.1/clinicians/availability-block-rules/{ruleId}/availability-blocks__ to get all availability blocks which contain a particular availability block rule.
 
-# DEPRECATED BELOW? --- 
-
-
 ### Creating and Managing Appointments
 
-1. Use __*GET* v2.1/clinicians/appointments__ to get a list of all appointments. This will ensure that a specific appointment hasn't already been made. This step may be skipped if one is certain an appointment is new, but is a good double-check to make.
-2. Use __*POST* v2.1/clinicians/appointments__ to create a new appointment, and note the appointment ID returned.
-3. Use __*PUT* v2.1/clinicians/appointments/{appointmentId}__ to set and modify the appointment details.
-4. Use __*DELETE* v2.1/clinicians/appointments/{appointmentId}__ to delete an appointment from the system.
-
+1.  Use __*GET* v3/admin/appointments/{appointmentId:guid}__ to get appointments by 'appointmentId'.
+2.  Use __*POST* v3/admin/appointments__ to create a new appointment (note the appointmentID returned).
+3.  Use __*PUT* v3/admin/appointments{appointmentId:guid}__ to update an existing appointment.
+4.  Use __*DELETE* v3/admin/appointments{appointmentId:guid}__ to cancel an existing appointment.
+    
 The same logic can be used for the equivalent patient endpoints:
-1. __v2.1/patients/appointments__ (and alias __v2.1/patients/scheduled-appointments__)
-2. __v2.1/patients/appointments/{appointmentId}__
-
-# DEPRECATED ABOVE?# -------------
+1. __v3/patients/appointments__
+2. __v3/patients/appointments/{appointmentId:guid}__
 
 The difference between these endpoints is that physicians have permission to access and modify more information than patients.
 
