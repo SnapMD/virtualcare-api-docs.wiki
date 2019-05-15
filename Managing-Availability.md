@@ -1,3 +1,5 @@
+## Managing Availability
+
 The VCM system uses the concept of availability to determine if an appointment can be scheduled and for what purpose. You manage your telemedicine schedule by adding, editing, and removing availability blocks.
 
 *Note:* This page is still being built out. If you don't see what you feel you need, please contact us for support.
@@ -14,7 +16,7 @@ There are many query string parameters you can use to narrow the list, but if yo
 
 It is important to set at least a startDate when requesting a list. If you do not provide either parameter, you will get back all appointments at all times for your site.
 
-If you have appointments in the date range, you will get back an object with an array of [availability blocks](https://sandbox.connectedcare.md/api/Help/ResourceModel?modelName=AvailabilityBlockResponse) in the data field.
+If you have appointments in the date range, you will get back an object with an array of `availability blocks` in the data field.
 
 Note that you must provide a bearer authentication token for a user that has permission to view availability blocks for the provider.
 
@@ -23,7 +25,7 @@ Note that you must provide a bearer authentication token for a user that has per
 The following example shows us requesting the availability blocks for one specific day.
 
 #### Request
-**GET** https://sandbox.connectedcare.md/api/v2.1/clinicians/availability-blocks?providerId=131&startDate=2016-05-06T00%3A00%3A00%2B0100&endDate=2016-05-06T23%3A59%3A59%2B0100
+**GET** _`https://sandbox.connectedcare.md/api/v2.1/clinicians/availability-blocks?providerId=131&startDate=2016-05-06T00%3A00%3A00%2B0100&endDate=2016-05-06T23%3A59%3A59%2B0100`_
 
 Headers Sent:
 * X-Developer-Id: ****

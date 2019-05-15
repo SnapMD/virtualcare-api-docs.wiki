@@ -1,22 +1,24 @@
-### Steps to Create and Update Patient and Patient Profile
+## Steps to Create and Update Patient and Patient Profile
 
 #### 1. Create access token with SnapMD issued credential, which has proper permissions 
-* Call [Token API](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Account32Management32and32SSO/post_v2_account_token) to create access token
+* Call `Token API` to create access token
 ```
-POST v2/account/token
+POST v3/auth/user-sessions
 ```
 &nbsp;&nbsp;&nbsp;headers:
 ```
-X-Api-Key:your_api_key
-X-Developer-Id:your_developer_id
+X-Api-Key: your_api_key
+X-Developer-Id: your_developer_id
 ```
 &nbsp;&nbsp;&nbsp;body:
 ```
 {
-  "userTypeId": 2,
-  "hospitalId": "your_hospital_id",
-  "email": "your_admin@domain.com",
-  "password": "your_password"
+  "userTypeId":2,
+	"hospitalId":126,
+	"email":"{{adminUser}}",
+	"password":"{{adminPwd}}",
+	"interfaceTypeId": 3,
+	"deviceId": "Postman:30336add-c604-4591-8ce2-0f417f656c10"
 }
 ```
 

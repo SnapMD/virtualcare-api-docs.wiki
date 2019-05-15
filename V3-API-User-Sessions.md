@@ -1,7 +1,14 @@
-<h3>Create a user session.</h3>
 
-<p><strong>POST v3/auth/user-sessions</strong><br />
-<br />
+## User Sessions
+
+-----
+
+### Create a User Session
+
+*POST* `v3/auth/user-session`
+
+###
+
 <strong>Request</strong></p>
 
 <table cellpadding="&quot;1&quot;" cellspacing="&quot;1&quot;">
@@ -75,10 +82,12 @@
 </table>
 
 [Sample Request / Response](V3-API-User-Sessions-Samples)
-<hr />
-<h3>Delete current user session.</h3>
-<strong>DELETE v3/auth/user-sessions</strong><br />
-<br />
+
+______
+### Delete Current User Session
+
+*DELETE* `v3/auth/user-session`
+
 <strong>Request</strong>
 
 <table cellpadding="&quot;1&quot;" cellspacing="&quot;1&quot;">
@@ -100,10 +109,12 @@
 </table>
 &nbsp;
 
-<hr />
-<h3>Renew a user session base on earlier unclosed session.&nbsp; earlier session will be closed after renewed.</h3>
-<strong>POST v3/auth/user-sessions/renewal</strong><br />
-<br />
+------
+
+### Renew a User Session Based on Earlier Unclosed Session
+#### NOTE: _Will be closed after renewed._
+*POST* `v3/auth/user-sessions/renewal`
+
 <strong>Request</strong>
 
 <table cellpadding="&quot;1&quot;" cellspacing="&quot;1&quot;">

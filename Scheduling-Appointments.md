@@ -1,8 +1,14 @@
+# IMPORTANT NOTE:
+# The  _v2.1/clinicians/appointments_ API has been deprecated in favor of [_v3/admin/appointments_](https://github.com/SnapMD/virtualcare-api-docs/wiki/V3-API-Appointments#get-a-list-appointments-for-given-parameters).
+
+
+## The information below is intended to support those still using the _v2.1/clinicians/appointments_ API.  Documentation for the most recent version of the scheduling API can be found [here](https://github.com/SnapMD/virtualcare-api-docs/wiki/V3-API-Appointments#get-a-list-appointments-for-given-parameters).
+
+--------------------------------
+
 A central point of the Virtual Care Management system is handling appointments between patients and clinicians. In the system, this means managing both availability blocks and scheduling encounters within those blocks.
 
 While each call is itself a standalone action, managing appointments requires organizing each action into a series of steps to complete the process.
-
-*Note:* This page is still being built out. If you don't see what you feel you need, please contact us for support.
 
 ## The Process of Scheduling an Appointment
 
@@ -30,7 +36,7 @@ To create an appointment, you will need to post a JSON request to `/api/v2.1/cli
 * participants -  (array) An array of [participants](https://sandbox.connectedcare.md/api/Help/ResourceModel?modelName=AppointmentParticipantRequest)
 * waiveFee - (boolean) Optional. A boolean indicating if the appointment fee should be waived or not. Defaults to false.
 
-If the scheduling was a success, you will get back an object with an [appointment](https://sandbox.connectedcare.md/api/Help/ResourceModel?modelName=AppointmentResponse) in the data field.
+If the scheduling was a success, you will get back an object with an appointment in the data field.
 
 If an availability block does not exist for the appointment time, you will get back an error message with a 400 status code. If there is a conflicting appointment, you will get back an error message with a 409 status code.
 
@@ -41,7 +47,7 @@ Note that you must provide a bearer authentication token for a user that has per
 The following example shows us scheduling an appointment to an existing availability block.
 
 #### Request
-**POST** https://sandbox.connectedcare.md/api/v2.1/clinicians/appointments
+**POST** `https://sandbox.connectedcare.md/api/v2.1/clinicians/appointments`
 
 Headers Sent:
 * X-Developer-Id: ****
@@ -225,7 +231,7 @@ There are many query string parameters you can use to narrow the list, but if yo
 
 It is important to set at least a startDate when requesting a list. If you do not provide either parameter, you will get back all appointments at all times for your site.
 
-If you have appointments in the date range, you will get back an object with an [appointment](https://sandbox.connectedcare.md/api/Help/ResourceModel?modelName=AppointmentResponse) in the data field.
+If you have appointments in the date range, you will get back an object with an appointment in the data field.
 
 Note that you must provide a bearer authentication token for a user that has permission to view appointments for the provider.
 
@@ -234,7 +240,7 @@ Note that you must provide a bearer authentication token for a user that has per
 The following example shows us requesting a list of all upcoming appointments.
 
 #### Request
-**GET** https://sandbox.connectedcare.md/api/v2.1/clinicians/appointments?excludeTotalCount=true
+**GET** `https://sandbox.connectedcare.md/api/v2.1/clinicians/appointments?excludeTotalCount=true`
 
 Headers Sent:
 * X-Developer-Id: ****

@@ -8,23 +8,26 @@ The Appointments and Scheduling API works with appointments, which are blocks of
 
 * v2/clinicians/appointment-optimization-types
 * v2/clinicians/appointment-optimization-types/{code}
-^ v2.1/appointments/{appointmentId}/dismiss
+* v2.1/appointments/{appointmentId}/dismiss
 * v2.1/clinician/appointments/{appointmentId}/flag
-* v2.1/clinicians/appointments
-* v2.1/clinicians/appointments/{appointmentId}
 * v2.1/clinicians/availability-block-rules/{ruleId}/availability-blocks
 * v2.1/clinicians/availability-blocks
 * v2.1/clinicians/availability-blocks/{availabilityBlockId}
 * v2.1/clinicians/availability-blocks/{availabilityBlockId}/rule/{availabilityBlockRuleId}
 * v2.1/clinicians/availability-blocks/coverage
-* v2.1/patients/appointments
-* v2.1/patients/appointments/{appointmentId}
 * v2.1/patients/appointments/notify
 * v2.1/patients/appointments/self-scheduling/clinicians
 * v2.1/patients/appointments/self-scheduling/clinicians/{userId}
 * v2.1/patients/filtered-appointments
 * v2.1/patients/ondemand/availability
 * v2.1/patients/scheduled-appointments
+
+### _The following appointment and scheduling endpoints are deprecated.  If you are currently using these endpoints, please update to the newest version:_
+
+* v2.1/clinicians/appointments
+* v2.1/clinicians/appointments/{appointmentId}
+* v2.1/patients/appointments
+* v2.1/patients/appointments/{appointmentId}
 
 ## Recipes
 
@@ -55,6 +58,9 @@ Availability blocks are stretches of time in which appointments can be scheduled
 1. Use __*DELETE* v2.1/clinicians/availability-blocks/{availabilityBlockId}/rule/{availabilityBlockRuleId}__ to delete an availability block rule, and all blocks that contain that rule.
 2. Use __*GET* v2.1/clinicians/availability-block-rules/{ruleId}/availability-blocks__ to get all availability blocks which contain a particular availability block rule.
 
+# DEPRECATED BELOW? --- 
+
+
 ### Creating and Managing Appointments
 
 1. Use __*GET* v2.1/clinicians/appointments__ to get a list of all appointments. This will ensure that a specific appointment hasn't already been made. This step may be skipped if one is certain an appointment is new, but is a good double-check to make.
@@ -65,6 +71,8 @@ Availability blocks are stretches of time in which appointments can be scheduled
 The same logic can be used for the equivalent patient endpoints:
 1. __v2.1/patients/appointments__ (and alias __v2.1/patients/scheduled-appointments__)
 2. __v2.1/patients/appointments/{appointmentId}__
+
+# DEPRECATED ABOVE?# -------------
 
 The difference between these endpoints is that physicians have permission to access and modify more information than patients.
 

@@ -8,6 +8,6 @@ The callback should be implemented with GET method
 
 More information can then be retrieved by calling additional API.
 ```
-GET v2/patients/consultations/{consultationId}/all
+GET v3/admin/consultations/{{consultationId}}
 ``` 
 

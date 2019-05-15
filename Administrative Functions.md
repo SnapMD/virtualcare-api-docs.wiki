@@ -2,7 +2,7 @@
 
 Administrative functions are usually part of various other APIs as places where certain data are only available to those with the proper privileges, but there are some functions which are unique to this section. All administrative functions are consolidated in this section, but they are also present in the APIs they are normally encapuslated in. When the APIs are standardized in the future, these endpoints will likely be structured differently, but it will remain obvious that they require administrative privileges.
 
-All endpoints which are listed as hyperlinks can be followed to our [official documentation](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/). Links connected to endpoints navigate directly to that particular endpoint's documentation, which contains data models, usage examples, and response structures.
+All endpoints which are listed as hyperlinks navigate directly to that particular endpoint's documentation, which contains data models, usage examples, and response structures.
 
 # Endpoint List
 
@@ -21,13 +21,9 @@ All endpoints which are listed as hyperlinks can be followed to our [official do
 * v2/admin/integration-logs
 * v2/admin/log-messages
 * v2/admin/patient/{patientId}/dependent
-  ([POST](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Patients/post_v2_admin_patient_patientId_dependent))
 * v2/admin/patient/{patientId}/dependent/{dependentId}/relationship
 * v2/admin/patients
-  ([GET](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Administrative_Functions/get_v2_admin_patients))
-  ([POST](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Administrative_Functions/post_v2_admin_patients))
 * v2/admin/patients/{id}
-  ([DELETE](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Administrative_Functions/delete_v2_admin_patients_id))
 * v2/admin/patients/onboardEmailSetting
 * v2/admin/patients/send-onboarding-email
 * v2/admin/pendingaccounts
@@ -64,7 +60,7 @@ All endpoints which are listed as hyperlinks can be followed to our [official do
 
 ## Checking For a Patient's Presence in the System
 
-Use __[*GET* v2/admin/patients](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Administrative_Functions/get_v2_admin_patients)__ to determine if a user exists in the system. This endpoint requires physician or administrative permissions to run properly.
+Use *GET* `v2/admin/patients` to determine if a user exists in the system. This endpoint requires physician or administrative permissions to run properly.
 
 ## Clients
 
@@ -80,12 +76,15 @@ Use __[*GET* v2/admin/patients](https://snapmd.github.io/virtualcare-api-docs/sw
 
 Use __*POST*__ on the following endpoints to create a patient or dependent.
 
-* Create Patient: __[*POST* v2/admin/patients](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Administrative_Functions/post_v2_admin_patients)__
-* Create Dependent: __[*POST* v2/admin/patient/{patientId}/dependent](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Patients/post_v2_admin_patient_patientId_dependent)__
+* Create Patient: 
+  
+  *POST* `v2/admin/patients`
+* Create Dependent:
 
+  *POST* `v2/admin/patient/{patientId}/dependent`
 ## Deactivating a Patient
 
-Use __[*DELETE* v2/admin/patients/{id}](https://snapmd.github.io/virtualcare-api-docs/swagger-ui/#!/Administrative_Functions/delete_v2_admin_patients_id)__ to deactivate a patient. This does not remove the patient from the SnapMD system, but it sets its status to "Inactive." This endpoint requires administrative privileges.
+Use *DELETE* `v2/admin/patients/{id}` to deactivate a patient. This does not remove the patient from the SnapMD system, but it sets its status to "Inactive." This endpoint requires administrative privileges.
 
 ## Dependents
 

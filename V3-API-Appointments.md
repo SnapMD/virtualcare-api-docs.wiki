@@ -1,5 +1,7 @@
 <h3>Get a list appointments for given parameters.</h3>
 
+
+# TO BE DELETED
 <strong>GET v3/admin/appointments</strong><br />
 <br />
 <br />

@@ -1,3 +1,5 @@
+# Staff Management
+
 There are many tasks you can accomplish with staff accounts, and the below calls should cover most of what you will need in order to add staff into our system and manage them. You will need to be logged in as a user with the correct roles in order to use these calls.
 
 *Note:* This page is still being built out. If you need to do tasks other than those listed here, please contact us for support.
@@ -16,7 +18,7 @@ To use this endpoint, make a get request to `v2/clinicians/staffaccounts`. There
 ### The following example shows us requesting all staff accounts.
 
 #### Request
-**GET** https://yourdomain.com/api/v2/clinicians/staffaccounts?staffNameFilter=john%20doe
+**GET** `https://yourdomain.com/api/v2/clinicians/staffaccounts?staffNameFilter=john%20doe`
 
 Headers Sent:
 * X-Developer-Id: ****
@@ -59,7 +61,7 @@ GET v2/organizations
 ```
 
 #### Request
-**POST** https://yourservice.sandbox.connectedcare.md/api/v2/clinicians/staffprofile
+**POST** `https://yourservice.sandbox.connectedcare.md/api/v2/clinicians/staffprofile`
 
 Headers Sent:
 * X-Developer-Id: ****

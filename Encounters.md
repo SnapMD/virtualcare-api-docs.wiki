@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The Encounters API handles interactions between patients and medical staff. Medical staff can be doctors, nurses, or a number of other hospital positions. The v2 API refers to encounters in multiple terms, and their functionality can be found under a variety of resources. These endpoints will be standardized under the "encounters" resource in a future version of the API. All endpoints listed here are part of the Encounters API. Some duplications exist among the v2 and v2.1 endpoints, where the same functionality exists under renamed endpoints.
+The Encounters API handles interactions between patients and medical staff. Medical staff can be doctors, nurses, or a number of other hospital positions. The Encounters API refers to encounters in multiple terms, and their functionality can be found under a variety of resources. All endpoints listed here are part of the Encounters API. Some duplications exist among the v2 and v2.1 endpoints, where the same functionality exists under renamed endpoints.
 
 ## Endpoint List
 
@@ -17,7 +17,6 @@ The Encounters API handles interactions between patients and medical staff. Medi
 * v2/patients/activeconsultations/{consultationId}/alive-timestamp
 * v2/patients/availableconsultations
 * v2/patients/consultations
-* v2/patients/consultations/{consultationId}/all
 * v2/patients/consultations/{consultationId}/connection-status
 * v2/patients/consultations/{consultationId}/intake
 * v2/patients/consultations/{consultationId}/participants
@@ -42,6 +41,10 @@ The Encounters API handles interactions between patients and medical staff. Medi
 * v2.1/patients/{personId}/encounters
 * v2.1/patients/consultations/{consultationid}/markasfullfill
 * v2.1/patients/consultations/on-demand
+* v3/admin/consultations/{{consultationId}}
+
+### Deprecated Endpoints
+* v2/patients/consultations/{consultationId}/all
 
 ## Recipes
 
@@ -110,7 +113,7 @@ Use __*POST*__ on the following two endpoints to create an on-demand encounter:
 
 Use __*GET*__ on one of the following endpoints to retrieve information about patients who were involved in the encounters.
 
-1. __v2/patients/consultations/{consultationId}/all__: Get all available information about encounter patients
+1. __v3/admin/consultations/{{consultationId}}__: Get all available information about encounter patients
 2. __v2/clinicians/dashboard/consultations/{startDate}/{endDate}__: Get patient information from encounters between the specified dates
 
 ### Participants in Encounters

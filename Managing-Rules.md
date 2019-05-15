@@ -20,7 +20,7 @@ A bearer authentication token must be provided for a user that has permission to
 This rule means "Allow patients to register if they meet certain criteria." The following example demonstrates requesting the availability blocks for one specific day.
 
 #### Request
-**GET** https://sandbox.connectedcare.md/api/v2.1/admin/rules?providerId=126&statusCode=1
+**GET** `https://sandbox.connectedcare.md/api/v2.1/admin/rules?providerId=126&statusCode=1`
 
 Headers Sent:
 * X-Developer-Id: ****

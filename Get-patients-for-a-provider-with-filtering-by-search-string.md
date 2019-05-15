@@ -1,6 +1,8 @@
-<h1>GET v2.1/providers/{hospitalId}/patients?caregiver={caregiver}&amp;clinician={clinician}&amp;highlightedPatientId={highlightedPatientId}&amp;search={search}&amp;take={take}&amp;skip={skip}&amp;onlyWithEmail={onlyWithEmail}&amp;groupsIds[0]={groupsIds[0]}&amp;groupsIds[1]={groupsIds[1]}</h1>
+## Get patients for a provider with filtering by search string.
+
+*GET* _v2.1/providers/{hospitalId}/patients?caregiver={caregiver}&amp;clinician={clinician}&amp;highlightedPatientId={highlightedPatientId}&amp;search={search}&amp;take={take}&amp;skip={skip}&amp;onlyWithEmail={onlyWithEmail}&amp;groupsIds[0]={groupsIds[0]}&amp;groupsIds[1]={groupsIds[1]}_
 <div>
-<p>Get patients for a provider with filtering by search string.</p>
+
 
 <h2>Request Information</h2>
 

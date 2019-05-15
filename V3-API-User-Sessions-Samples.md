@@ -1,4 +1,10 @@
-POST v3/auth/user-sessions<br />
+## User Sessions Samples
+
+
+### Create Access Token
+
+*POST* `v3/auth/user-sessions`
+
 Request
 <pre>
 POST /api/v3/auth/user-sessions HTTP/1.1

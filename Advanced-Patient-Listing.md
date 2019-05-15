@@ -5,7 +5,7 @@ See [Body Parameters](#params) for details.
 
 ### Example:
 #### Request
-**POST** https://yourservice.sandbox.connectedcare.md/api/v2/clinicians/get-patients
+**POST** `https://yourservice.sandbox.connectedcare.md/api/v2/clinicians/get-patients`
 
 Headers Sent:
 * X-Developer-Id: ****

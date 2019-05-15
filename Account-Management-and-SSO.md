@@ -16,7 +16,7 @@ The Account Management and SSO API handles account details and SSO information. 
 * v2/admin/pendingaccounts/{id}
 * v2/clinicians/staffaccounts
 * v2/clinicians/staffs/activation
-* /v2/mail/resetPassword
+* v2/mail/resetPassword
 * v2.1/hello/api-keys
 * v2/patient/onboard/createPassword
 * v2/patients/account-activation

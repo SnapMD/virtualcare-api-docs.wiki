@@ -1,3 +1,7 @@
+
+#TO BE DELETED
+
+
 <h3>Get a consultation for given consultationId.</h3>
 <br />
 <strong>GET v3/admin/consultations/{{consultationId}}</strong><br />
