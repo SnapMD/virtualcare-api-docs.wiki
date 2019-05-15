@@ -65,10 +65,10 @@ Availability blocks are stretches of time in which appointments can be scheduled
 
 ### Creating and Managing Appointments
 
-1.  Use __*GET* v3/admin/appointments/{appointmentId:guid}__ to get appointments by 'appointmentId'.
-2.  Use __*POST* v3/admin/appointments__ to create a new appointment (note the appointmentId returned).
-3.  Use __*PUT* v3/admin/appointments{appointmentId:guid}__ to update an existing appointment.
-4.  Use __*DELETE* v3/admin/appointments{appointmentId:guid}__ to cancel an existing appointment.
+1.  Use __*GET* v3/admin/appointments/{appointmentId:guid}__ to [get appointments by 'appointmentId'](https://github.com/SnapMD/virtualcare-api-docs/wiki/V3-API-Get-Appointment-By-ID#get-appointment-by-id).
+2.  Use __*POST* v3/admin/appointments__ to [create a new appointment](https://github.com/SnapMD/virtualcare-api-docs/wiki/V3-API-Create_Update-Appointment#createupdate-appointment) (note the appointmentId returned).
+3.  Use __*PUT* v3/admin/appointments{appointmentId:guid}__ to [update an existing appointment](https://github.com/SnapMD/virtualcare-api-docs/wiki/V3-API-Create_Update-Appointment#createupdate-appointment).
+4.  Use __*DELETE* v3/admin/appointments{appointmentId:guid}__ to [cancel an existing appointment](https://github.com/SnapMD/virtualcare-api-docs/wiki/V3-API-Delete-Appointment#delete-appointment).
     
 The same logic can be used for the equivalent patient endpoints:
 1. __v3/patients/appointments__
