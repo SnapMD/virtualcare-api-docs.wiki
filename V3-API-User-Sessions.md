@@ -153,6 +153,8 @@
 	</tbody>
 </table>
 
+[Sample Request / Response](V3-API-User-Sessions-Samples#create-access-token-with-jwt-token)
+
 ______
 ### Delete Current User Session
 
