@@ -129,7 +129,7 @@
 		<tr>
 			<td><strong>userSessionOptions</strong></td>
 			<td>UserSessionOptions</td>
-			<td>{"encryptedFields":<a href="SSO-Secured-Session-Option-and-Language-Parameters">"secure option"</a>,"language":"es"}</td>
+			<td>{"encryptedFields":<a href="SSO-Secured-Session-Option-and-Language-Parameters">"secure option"</a>, "language":"es"}</td>
 		</tr>
 	</tbody>
 </table>
