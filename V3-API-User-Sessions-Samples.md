@@ -23,6 +23,31 @@ Postman-Token: 52291c16-e052-44ec-997a-7d5192ee61df
 	&quot;deviceId&quot;: &quot;Postman:30336add-c604-4591-8ce2-0f417f656c10&quot;
 }------WebKitFormBoundary7MA4YWxkTrZu0gW--
 </pre>
+
+
+*** 
+
+### Create Access Token with jwt token
+
+*POST* `v3/auth/user-sessions/sso`
+
+Request
+<pre>
+POST /api/v3/auth/user-sessions/sso HTTP/1.1
+Host: api.dev2.snapvcm.com
+X-Developer-Id:  {{apiDeveloperId}}
+X-Api-Key:  {{apiKey}}
+Content-Type: application/json
+cache-control: no-cache
+Postman-Token: 52291c16-e052-44ec-997a-7d5192ee61df
+{
+	&quot;hospitalId&quot;:126,
+	&quot;jwt&quot;:&quot;{{jwtToken}}&quot;,
+	"userSessionOptions":{"encryptedFields":"secOpBase64","language":null}
+}------WebKitFormBoundary7MA4YWxkTrZu0gW--
+</pre>
+
+<hr />
 Response
 
 <pre>
@@ -32,5 +57,3 @@ Response
     &quot;expires&quot;: &quot;2018-11-29T15:58:02.0005981+00:00&quot;
 }
 </pre>
-
-<hr />
