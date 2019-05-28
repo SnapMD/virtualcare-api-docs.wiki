@@ -3,7 +3,7 @@
 #### _The information below is intended ONLY for those clients that are currently using the `*deprecated*` *POST* `v2/account/token` API._
 
 
-#### The most recent version of the `Token API` can be found [here](insertthelinktov3authtokenAPI).
+#### The most recent version of the `Token API` can be found [here](https://github.com/SnapMD/virtualcare-api-docs/wiki/V3-API-User-Sessions)
 
 -----
 
