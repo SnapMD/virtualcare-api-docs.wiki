@@ -21,9 +21,9 @@ Hospital staff should have one of the following role functions:
 * Manage_Own_Appointments
 * Patient_Proxy
 
-`Manage_Own_Appointments` allows to create/updated only appolntments where clinician is a participant.
+`Manage_Own_Appointments` allows to create/updated only appointments where clinician is a participant.
 
-Patients are allowed to create/updated only their own appointments and appopintments of their authorized dependents.
+Patients are allowed to create/update only their own appointments and appointments of their authorized dependents.
 
 Anyway, only appointments from user's hospital are accessible.
 
