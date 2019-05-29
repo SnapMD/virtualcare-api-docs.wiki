@@ -16,5 +16,5 @@
 * [Availability Blocks](Availability-Blocks-API)
 * V3 API
   * [User Sessions](V3-API-User-Sessions)
-  * [Appointments](V3-API-Appointments)
+  * [Appointments](Appointments_and_consultations)
   * [Consultations](V3-API-Consultations)
