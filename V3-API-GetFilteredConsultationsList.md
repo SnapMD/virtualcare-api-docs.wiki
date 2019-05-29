@@ -22,7 +22,7 @@ Patient presenters should have `Patient_Proxy` role function and can view only c
 <tr><th>name</th><th>type</th><th>description</th><th>value</th></tr>
 <tr><td>startDate</td><td rowspan="2">DateTime</td><td rowspan="2">Range for consultation start time (in current user time zone).</td><td rowspan="2">Default - any.</td></tr>
 <tr><td>endDate</td></tr>
-<tr><td>onsultationStatus</td><td>string</td><td>Status of desired consultations.</td><td>One of the following values: 'Scheduled', 'Past', 'Dropped', 'DNA' or 'Active'. <br/> Required.</td></tr>
+<tr><td>consultationStatus</td><td>string</td><td>Status of desired consultations.</td><td>One of the following values: 'Scheduled', 'Past', 'Dropped', 'DNA' or 'Active'. <br/> Required.</td></tr>
 
 <tr><td>physicianUserId</td><td>int?</td><td>UserId of clinician to filter consultations.</td><td>Default - all.</td></tr>
 <tr><td>patientId</td><td>int?</td><td>PatientId of a patient fo filter consultations.</td><td>Default - current patient id.</td></tr>
