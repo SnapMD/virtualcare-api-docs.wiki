@@ -1,5 +1,5 @@
 # IMPORTANT NOTE:
-# The  _v2.1/clinicians/appointments_ API has been deprecated in favor of [_v3/admin/appointments_](get-a-list-appointments-for-given-parameters).
+# The  _v2.1/clinicians/appointments_ API has been deprecated in favor of [_v3/admin/appointments_](V3-API-Appointments-and-Scheduling).
 
 
 ## The information below is intended to support those still using the _v2.1/clinicians/appointments_ API.  Documentation for the most recent version of the scheduling API can be found [here](get-a-list-appointments-for-given-parameters).
