@@ -1,4 +1,4 @@
-We have added an Event Notification feature.  When a patient queue event occurs, we do a callback on the provided client callback url. 
+We have added an Event Notification feature.  When a user event occurs, we do a callback on the provided client callback url. 
 
 #### Patient Queue Events (EventName):
 1. PatientQueuePatientWaitingroomEnter
@@ -7,6 +7,17 @@ We have added an Event Notification feature.  When a patient queue event occurs,
 4. PatientQueuePatientRemovedByProvider
 5. PatientQueuePatientDismissed
 6. PatientQueueConsultationDropped
+
+### _Upcoming_
+
+#### Appointment Events (EventName, Array):
+1. Appointment.Created
+2. Appointment.Updated
+3. Appointment.Created
+
+#### PatientProfile Events (EventName, Array):
+1. PatientProfile.Created
+2. PatientProfile.Completed
 ---
 Provide secret and callback url in the Help Desk 
 ![Secret-Callback.png](Secret-Callback.png)
