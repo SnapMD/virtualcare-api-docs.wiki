@@ -11,7 +11,7 @@
                     <p>1</p>
                 </td>
                 <td class="enum-description">
-                    <p>Text Chat Consultation</p>
+                    <p>Text chat consultation</p>
                 </td>
             </tr>
             <tr>
@@ -20,7 +20,7 @@
                     <p>2</p>
                 </td>
                 <td class="enum-description">
-                    <p>Phone Consultation</p>
+                    <p>Phone consultation</p>
                 </td>
             </tr>
             <tr>
@@ -29,7 +29,7 @@
                     <p>3</p>
                 </td>
                 <td class="enum-description">
-                    <p>Video Consultation</p>
+                    <p>Video consultation</p>
                 </td>
             </tr>
             <tr>
