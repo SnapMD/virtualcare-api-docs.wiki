@@ -43,6 +43,7 @@ if (!string.Equals(hash1, hash2))
 ```
 
 _Request body of the received callback as HTTPPOST_
+Patient Queue callback content
 ```
 {
  "ConsultationId" : 41005,
@@ -412,4 +413,86 @@ In identityserver we have added HTTPGET method `https://snapmd-sso.azurewebsites
 
 Client can make additional call to get profile details
 
+***
+Appointment Created callback content
+```
+[
+    {
+        "AppointmentId": "7377a8f2-92dc-4bc2-ad24-45414de6a640",
+        "AppointmentStatusCode": 1,
+        "AppointmentTypeCode": 1,
+        "PatientId": 29523,
+        "ProviderId": 10662,
+        "EventName": "Appointment.Created",
+        "EventTime": "2019-06-11T06:02:15.4818331Z",
+        "HospitalId": 277,
+        "ActingUserId": 10662
+    }
+]
+```
 
+Appointment Updated callback content
+```
+[
+    {
+        "AppointmentId": "7377a8f2-92dc-4bc2-ad24-45414de6a640",
+        "AppointmentStatusCode": 1,
+        "AppointmentTypeCode": 1,
+        "PatientId": 29523,
+        "ProviderId": 10662,
+        "EventName": "Appointment.Updated",
+        "EventTime": "2019-06-11T06:04:51.2851616Z",
+        "HospitalId": 277,
+        "ActingUserId": 10662
+    }
+]
+```
+
+Appointment Cancelled callback content
+```
+[
+    {
+        "AppointmentId": "7377a8f2-92dc-4bc2-ad24-45414de6a640",
+        "AppointmentStatusCode": null,
+        "AppointmentTypeCode": null,
+        "PatientId": null,
+        "ProviderId": null,
+        "EventName": "Appointment.Cancelled",
+        "EventTime": "2019-06-11T06:07:21.532198Z",
+        "HospitalId": 277,
+        "ActingUserId": 10662
+    }
+]
+```
+
+PatientProfile Created callback content
+```
+[
+    {
+        "PatientId": 30860,
+        "PatientUserId": 12869,
+        "PatientPersonId": "faa480f5-c029-493a-ba1c-64904958d25c",
+        "PatientProfileStatus": 1,
+        "EventName": "PatientProfile.Created",
+        "EventTime": "2019-06-11T06:11:31.4075966Z",
+        "HospitalId": 277,
+        "ActingUserId": 10662
+    }
+]
+```
+
+PatientProfile Completed callback content
+```
+[
+    {
+        "PatientId": 30860,
+        "PatientUserId": 12869,
+        "PatientPersonId": "faa480f5-c029-493a-ba1c-64904958d25c",
+        "PatientProfileStatus": 1,
+        "EventName": "PatientProfile.Completed",
+        "EventTime": "2019-06-11T06:11:31.8635773Z",
+        "HospitalId": 277,
+        "ActingUserId": 10662
+    }
+]
+```
