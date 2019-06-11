@@ -1,0 +1,82 @@
+## ConsultationStatusCode
+
+
+<table class="help-page-table">
+    <thead>
+        <tr><th>Name</th><th>Value</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+                <td class="enum-name"><b>PaymentDone</b></td>
+                <td class="enum-value">
+                    <p>68</p>
+                </td>
+                <td class="enum-description">
+                    <p>Payment done</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="enum-name"><b>DoctorAssigned</b></td>
+                <td class="enum-value">
+                    <p>69</p>
+                </td>
+                <td class="enum-description">
+                    <p>Doctor assigned</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="enum-name"><b>DoctorInitiatedConsultation</b></td>
+                <td class="enum-value">
+                    <p>70</p>
+                </td>
+                <td class="enum-description">
+                    <p>Doctor initiated consultation</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="enum-name"><b>StartedConsultation</b></td>
+                <td class="enum-value">
+                    <p>71</p>
+                </td>
+                <td class="enum-description">
+                    <p>Started consultation</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="enum-name"><b>EndedConsultation</b></td>
+                <td class="enum-value">
+                    <p>72</p>
+                </td>
+                <td class="enum-description">
+                    <p>Ended consultation</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="enum-name"><b>CancelConsultaion</b></td>
+                <td class="enum-value">
+                    <p>79</p>
+                </td>
+                <td class="enum-description">
+                    <p>Cancelled consultaion</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="enum-name"><b>InProgress</b></td>
+                <td class="enum-value">
+                    <p>80</p>
+                </td>
+                <td class="enum-description">
+                    <p>In progress</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="enum-name"><b>CustomerInWaiting</b></td>
+                <td class="enum-value">
+                    <p>82</p>
+                </td>
+                <td class="enum-description">
+                    <p>Customer in waiting</p>
+                </td>
+            </tr>
+    </tbody>
+</table>
