@@ -78,5 +78,23 @@
                     <p>Customer in waiting</p>
                 </td>
             </tr>
+            <tr>
+                <td class="enum-name"><b>DisconnectedConsultation</b></td>
+                <td class="enum-value">
+                    <p>83</p>
+                </td>
+                <td class="enum-description">
+                    <p>Disconnected consultation</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="enum-name"><b>DoctorReviewConsultation</b></td>
+                <td class="enum-value">
+                    <p>154</p>
+                </td>
+                <td class="enum-description">
+                    <p>Doctor review consultation</p>
+                </td>
+            </tr>
     </tbody>
 </table>
