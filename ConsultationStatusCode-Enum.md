@@ -70,6 +70,15 @@
                 </td>
             </tr>
             <tr>
+                <td class="enum-name"><b>DroppedConsultation</b></td>
+                <td class="enum-value">
+                    <p>81</p>
+                </td>
+                <td class="enum-description">
+                    <p>Dropped consultation</p>
+                </td>
+            </tr>
+            <tr>
                 <td class="enum-name"><b>CustomerInWaiting</b></td>
                 <td class="enum-value">
                     <p>82</p>
