@@ -52,6 +52,15 @@
                 </td>
             </tr>
             <tr>
+                <td class="enum-name"><b>PatientEndConsultation</b></td>
+                <td class="enum-value">
+                    <p>73</p>
+                </td>
+                <td class="enum-description">
+                    <p>Patient Ended consultation</p>
+                </td>
+            </tr>
+            <tr>
                 <td class="enum-name"><b>CancelConsultaion</b></td>
                 <td class="enum-value">
                     <p>79</p>
