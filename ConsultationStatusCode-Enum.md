@@ -57,7 +57,7 @@
                     <p>73</p>
                 </td>
                 <td class="enum-description">
-                    <p>Patient Ended consultation</p>
+                    <p>Patient end consultation</p>
                 </td>
             </tr>
             <tr>
