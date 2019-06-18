@@ -105,5 +105,14 @@
                     <p>Doctor review consultation</p>
                 </td>
             </tr>
+            <tr>
+                <td class="enum-name"><b>Dismissed</b></td>
+                <td class="enum-value">
+                    <p>163</p>
+                </td>
+                <td class="enum-description">
+                    <p>Dismissed consultation</p>
+                </td>
+            </tr>
     </tbody>
 </table>
