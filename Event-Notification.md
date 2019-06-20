@@ -48,7 +48,10 @@ Patient Queue callback content
 {
  "ConsultationId" : 41005,
  "HospitalId": 174,
- "EventName" : "PatientQueuePatientWaitingroomEnter"
+ "UserEventTypeCode": 2,
+ "EventName" : "PatientQueuePatientWaitingroomEnter",
+ "EventTime" : "2019-05-14T12:31:42.484058Z",
+ "ActingUserId": 12345
 }
 ```
 
