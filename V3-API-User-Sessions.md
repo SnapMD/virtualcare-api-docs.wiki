@@ -35,11 +35,6 @@
 			<td>&nbsp;</td>
 		</tr>
 		<tr>
-			<td><strong>userTypeId</strong></td>
-			<td>int</td>
-			<td><em>patient 1, provider (staff) 2, snapmd admin 3</em></td>
-		</tr>
-		<tr>
 			<td><strong>email</strong></td>
 			<td>string</td>
 			<td><em>username</em></td>
