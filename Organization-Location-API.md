@@ -598,7 +598,7 @@ Postman-Token: 5738c8d8-7872-4ecb-b256-d584c8f711ed
 <strong>sample request</strong>
 
 <pre>
-POST /api/v2/client/organizations HTTP/1.1
+POST /api/v2/client/locations HTTP/1.1
 Host: api.sandbox.connectedcare.md
 X-Developer-Id:  {{apiDeveloperId}}
 X-Api-Key:  {{apiKey}}
