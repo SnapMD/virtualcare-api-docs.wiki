@@ -636,7 +636,7 @@ Postman-Token: c0acb400-6f5b-4685-b10e-1fa94f1fbbbd
 <hr />
 <h3>Update a location name and status.</h3>
 <br />
-<strong>PUT v2/client/organizations</strong><br />
+<strong>PUT v2/client/locations</strong><br />
 <br />
 <strong>Request</strong>
 
