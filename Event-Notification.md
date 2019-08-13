@@ -22,7 +22,7 @@ We have added an Event Notification feature.  When a user event occurs, we do a 
 Provide secret and callback url in the Help Desk 
 ![Secret-Callback.png](Secret-Callback.png)
 
-Secret is mandatory field. When we do a callback we provide a hash value of {secret}{responsebody}{timestamp} so you can validate the callback
+Secret is mandatory field. When we do a callback we provide a hash value of {secret}{requestbody}{timestamp} so you can validate the callback
 
 We add the following two headers in request
 
