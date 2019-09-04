@@ -18,3 +18,6 @@
   * [User Sessions](V3-API-User-Sessions)
   * [Appointments](V3-API-Get-Appointment-By-ID)
   * [Consultations](V3-API-Consultations)
+* Webhooks
+  * [Event Notification](Event-Notification)
+  * [Consultation Fee](Consultation-Fee-Webhook)
