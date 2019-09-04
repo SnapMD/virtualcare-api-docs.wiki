@@ -8,8 +8,6 @@ We have added an Event Notification feature.  When a user event occurs, we do a 
 5. PatientQueuePatientDismissed
 6. PatientQueueConsultationDropped
 
-### _Upcoming_
-
 #### Appointment Events (EventName, Array):
 1. Appointment.Created
 2. Appointment.Updated
