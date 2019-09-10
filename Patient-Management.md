@@ -408,7 +408,6 @@ Postman-Token: aeeb6af5-9f6c-426e-8efa-36326e0ffafb
     "patientProfileData": {
         "patientName": "LAURIE Jr1",
         "lastName": "BOYER",
-        "relationCodeId": 37283,
         "dob": "10/23/2000",
         "gender": "F",
         "homePhone": "+1701-223-6421",
