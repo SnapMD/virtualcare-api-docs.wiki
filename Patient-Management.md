@@ -257,3 +257,196 @@ Response Code (Success): 204 No Content
 
 No content is returned from this call, just the status code.
 
+## Creating a Dependent Patient
+You can create a dependent of given patientId with the following call.
+
+To create a dependent patient, you will need to post a JSON request to `/api/v2/admin/patient/{patientId}/dependent` with the following parameters:
+
+```
+{
+  "relationship": {
+    "$id": "2",
+    "relationCodeId": 1,
+    "isAuthorized": "sample string 2"
+  },
+  "createUserWithoutEmail": true,
+  "emailAddress": "sample string 2",
+  "patientProfileData": {
+    "$id": "3",
+    "patientId": 1,
+    "patientName": "sample string 2",
+    "lastName": "sample string 3",
+    "dob": "2019-09-10T17:56:50.8341994Z",
+    "bloodType": 1,
+    "eyeColor": 1,
+    "gender": "sample string 4",
+    "ethnicity": 1,
+    "hairColor": 1,
+    "homePhone": "sample string 5",
+    "mobilePhone": "sample string 6",
+    "schoolName": "sample string 7",
+    "schoolContact": "sample string 8",
+    "primaryPhysician": "sample string 9",
+    "primaryPhysicianContact": "sample string 10",
+    "physicianSpecialist": "sample string 11",
+    "physicianSpecialistContact": "sample string 12",
+    "preferedPharmacy": "sample string 13",
+    "pharmacyContact": "sample string 14",
+    "address": "sample string 15",
+    "addressObject": {
+      "$id": "4",
+      "line1": "sample string 1",
+      "line2": "sample string 2",
+      "city": "sample string 3",
+      "state": "sample string 4",
+      "stateCode": "sample string 5",
+      "postalCode": "sample string 6",
+      "country": "sample string 7",
+      "countryCode": "sample string 8",
+      "addressText": "sample string 1, sample string 2, sample string 3, sample string 5 sample string 6, sample string 8"
+    },
+    "profileImagePath": "sample string 16",
+    "height": "sample string 17",
+    "weight": "sample string 18",
+    "heightUnit": 1,
+    "weightUnit": 1,
+    "organization": "sample string 19",
+    "location": "sample string 20",
+    "organizationId": 1,
+    "locationId": 1,
+    "identifiers": [
+      {
+        "$id": "5",
+        "identifierUsageCode": "none",
+        "identifierUsageTitle": "sample string 1",
+        "identifierTypeCode": "None",
+        "identifierTypeTitle": "sample string 2",
+        "namespace": "sample string 3",
+        "value": "sample string 4",
+        "effectiveDate": "2019-09-10T17:56:50.8505118Z",
+        "expiredDate": "2019-09-10T17:56:50.8505118Z",
+        "assignerOrg": "sample string 6",
+        "statusCode": 0,
+        "readOnly": true
+      },
+      {
+        "$ref": "5"
+      }
+    ],
+    "countryCode": "sample string 21",
+    "mobilePhoneCountryCodeId": 1,
+    "homePhoneCountryCodeId": 1
+  },
+  "patientMedicalHistoryData": {
+    "$id": "6",
+    "allergicMedication1": 1,
+    "allergicMedication2": 1,
+    "allergicMedication3": 1,
+    "allergicMedication4": 1,
+    "isChildBornFullTerm": "sample string 1",
+    "isChildBornVaginally": "sample string 2",
+    "isChildDischargeMother": "sample string 3",
+    "isOneYearBelowChild": "sample string 4",
+    "isVaccinationUpToDate": "sample string 5",
+    "medicalCondition1": 1,
+    "medicalCondition2": 1,
+    "medicalCondition3": 1,
+    "medicalCondition4": 1,
+    "patientId": 6,
+    "priorSurgery1": "sample string 7",
+    "priorSurgery2": "sample string 8",
+    "priorSurgery3": "sample string 9",
+    "surgery1Month": 1,
+    "surgery1Year": 1,
+    "surgery2Month": 1,
+    "surgery2Year": 1,
+    "surgery3Month": 1,
+    "surgery3Year": 1,
+    "takingMedication1": 1,
+    "takingMedication2": 1,
+    "takingMedication3": 1,
+    "takingMedication4": "sample string 10"
+  },
+  "medicationAllergies": [
+    {
+      "$id": "7",
+      "asserterPersonId": "080efbd8-f030-4e40-8a83-eff21b3daca3",
+      "asserterFullName": "sample string 1",
+      "recorderPersonId": "e9ed877b-beac-41eb-8f51-efd18e917a52",
+      "recorderFullName": "sample string 2",
+      "assertedDate": "2019-09-10T17:56:50.8702963Z",
+      "recordedDate": "2019-09-10T17:56:50.8702963Z",
+      "onsetDate": "2019-09-10T17:56:50.8702963Z",
+      "lastOccurrenceDate": "2019-09-10T17:56:50.8702963Z",
+      "criticalityId": 0,
+      "typeId": 0,
+      "categoryId": 0,
+      "code": 3,
+      "description": "sample string 4",
+      "notes": "sample string 5"
+    },
+    {
+      "$ref": "7"
+    }
+  ],
+  "timeZoneId": 87
+}
+```
+
+### Sample Request and Response
+
+```
+POST /api/v2/admin/patient/31730/Dependent HTTP/1.1
+Host: api.qa1.snapvcm.com
+Authorization: Bearer {{accesstoken}}
+Content-Type: application/json; charset=UTF-8
+X-Developer-Id: {{developerId}}
+X-Api-Key: {{apikey}}
+cache-control: no-cache
+Postman-Token: aeeb6af5-9f6c-426e-8efa-36326e0ffafb
+{
+    "patientProfileData": {
+        "patientName": "LAURIE Jr1",
+        "lastName": "BOYER",
+        "relationCodeId": 37283,
+        "dob": "10/23/2000",
+        "gender": "F",
+        "homePhone": "+1701-223-6421",
+        "mobilePhone": "+1701-226-4034",
+        "addressObject": {
+            "line1": "2201 Harbor Dr",
+            "line2": null,
+            "city": "Bismarck",
+            "state": "North Dakota",
+            "stateCode": "ND",
+            "postalCode": "58504",
+            "country": "US",
+            "countryCode": "US"
+        },
+        "height": "5|5",
+        "weight": "170",
+        "heightUnit": 4623,
+        "weightUnit": 4621
+    },
+    "patientMedicalHistoryData": {}
+}------WebKitFormBoundary7MA4YWxkTrZu0gW--
+```
+
+response
+
+```
+{
+    "data": [
+        {
+            "patientId": 31765,
+            "securityToken": "",
+            "patientName": "LAURIE Jr1",
+            "lastName": "BOYER",
+            "mobilePhone": "+1701-226-4034",
+            "homePhone": "+1701-223-6421",
+            "location": ""
+        }
+    ],
+    "total": 1
+}
+```
