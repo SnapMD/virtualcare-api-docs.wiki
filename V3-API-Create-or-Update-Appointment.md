@@ -34,8 +34,8 @@ New appointment details are sent to API as JSON object in request body.
 <table style="text-align: left">
 <tr><th>name</th><th>type</th><th>description</th><th>value</th></tr>
 <tr><td>availabilityBlockId</td><td>Guid</td><td>For POST - id of the block where appointment should be created.</td><td></td></tr>
-<tr><td>start</td><td rowspan="2">DateTime</td><td rowspan="2">Appointment start/end time (in current user time zone).</td><td></td></tr>
-<tr><td>end</td><td></td></tr>
+<tr><td>startTime</td><td rowspan="2">DateTime</td><td rowspan="2">Appointment start/end time (in current user time zone).</td><td></td></tr>
+<tr><td>endTime</td><td></td></tr>
 <tr><td>waiveFee</td><td>bool?</td><td>Is appointment chargeless?</td><td>Default - false</td></tr>
 <tr><td>patientQueueId</td><td>Guid?</td><td>Id of the patient queue record.</td><td>Default - null.</td></tr>
 <tr><td>appointmentTypeCode</td><td>int</td><td>Code of appointment type (on-demand, self-scheduled etc).</td><td>Required. See <a href="Appointment_Encounter_Enums">enum values.</a></td></tr>
