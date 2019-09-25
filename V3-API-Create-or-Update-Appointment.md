@@ -51,8 +51,8 @@ New appointment details are sent to API as JSON object in request body.
 <tr><td>serviceTypeId</td><td>int</td><td>Reference to service type.</td><td>Required.</td></tr>
 <tr><td>zonedTime</td><td>ZonedTime (object)</td><td>Appointment start/end time with time zone info.</td><td>Optional, but if provided, takes precedence over start/end parameters above.</td></tr>
 <tr><td>zonedTime.timeZoneId</td><td>int</td><td>Id of the timezone.</td><td></td></tr>
-<tr><td>zonedTime.start</td><td rowspan="2">DateTime</td><td rowspan="2">Appointment start/end time in time zone specified above.</td><td></td></tr>
-<tr><td>zonedTime.end</td><td></td></tr>
+<tr><td>zonedTime.startTime</td><td rowspan="2">DateTime</td><td rowspan="2">Appointment start/end time in time zone specified above.</td><td></td></tr>
+<tr><td>zonedTime.endTime</td><td></td></tr>
 
 </table>
 
