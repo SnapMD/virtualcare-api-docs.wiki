@@ -114,6 +114,70 @@ Response Code (Success): 200 OK
 }
 ```
 
+### Example:
+
+The following example shows us requesting locations info for the patient with ID 2806.
+
+#### Request
+**GET** `https://sandbox.connectedcare.md/api/v2/patients/profile/2806?include=locations`
+
+Headers Sent:
+* X-Developer-Id: ****
+* Authorization: Bearer ****
+* X-Api-Key: ****
+
+#### Response (User Found)
+Response Code (Success): 200 OK
+```json
+{
+  "data": [
+    {
+      "addressObject": {
+        "line1": "",
+        "line2": "",
+        "city": "Glendale",
+        "state": "California",
+        "stateCode": "CA",
+        "postalCode": "91203",
+        "country": "United States",
+        "countryCode": "US",
+        "addressText": "Glendale, CA 91203, US"
+      },
+      "addressLocation": {
+        "addressText": "82515 Shipleys Choice Circle, Apt. 1849E, Glendale, CA  91203",
+        "country": "United States",
+        "countryCode": "US",
+        "state": "California",
+        "stateCode": "CA",
+        "zip": "91203",
+        "city": "Glendale"
+      },
+      "encounterAddressLocation": {
+        "addressText": "82515 Shipleys Choice Circle, Apt. 1849E, Glendale, CA  91203",
+        "country": "United States",
+        "countryCode": "US",
+        "state": "California",
+        "stateCode": "CA",
+        "zip": "91203",
+        "city": "Glendale"
+      },
+      "country": "1",
+      "countryCode": "+1",
+      "createDate": "0001-01-01T00:00:00Z",
+      "dob": "3/03/1971",
+      "gender": "M",
+      "homePhone": "",
+      "lastName": "Customer",
+      "mobilePhone": "+14436188251",
+      "patientName": "Karen",
+      "personId": "bfde4ae8-bb97-459c-ad3f-afc888bd30bd",
+      "mobilePhoneCountryCodeId": 1
+    }
+  ],
+  "total": 1
+}
+```
+
 ## <a name="userCreate"></a>Creating a Patient
 For a patient to have a consultation on the VCM system, they must have an account on it. If you have confirmed that the patient isn't in our system, you can create an account for them with the following call.
 
