@@ -57,7 +57,7 @@ Response Code (User Not Found): 404 Not Found
 ## <a name="userProfile"></a>Getting Patient Profile Information
 You can check the data the Virtual Consultation Management system has about a patient once you know their internal patient ID. Information includes basic and full profile, medical history, and other related data.
 
-To use this endpoint, make a get request to `v2/patients/profile/PATIENT_ID`, where "PATIENT_ID" is the internal ID number of the patient in the VCM platform. Include the query string value `include` with one of the following words, which indicate the profile detail you want to see: "AccountDetails, Physician, Pharmacy, Anatomy, Addresses, Consultations, Tracking, All". If a patient with the ID exists in your account, the requested information is returned. If the patient does not exist, a 404 error will be returned.
+To use this endpoint, make a get request to `v2/patients/profile/PATIENT_ID`, where "PATIENT_ID" is the internal ID number of the patient in the VCM platform. Include the query string value `include` with one of the following words, which indicate the profile detail you want to see: "AccountDetails, Physician, Pharmacy, Anatomy, Addresses, Identifiers, Locations, Consultations, Tracking, All". If a patient with the ID exists in your account, the requested information is returned. If the patient does not exist, a 404 error will be returned.
 
 ### Example:
 
