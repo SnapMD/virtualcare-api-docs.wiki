@@ -153,7 +153,7 @@
 ______
 ### Delete Current User Session
 
-*DELETE* `v3/auth/user-session`
+*DELETE* `v3/auth/user-sessions`
 
 <strong>Request</strong>
 
