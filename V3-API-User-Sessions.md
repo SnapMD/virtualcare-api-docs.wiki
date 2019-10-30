@@ -5,7 +5,7 @@
 
 ### Create a User Session
 
-*POST* `v3/auth/user-session`
+*POST* `v3/auth/user-sessions`
 
 ###
 
@@ -87,7 +87,7 @@
 
 ### Create a SSO User Session
 
-*POST* `v3/auth/user-session/sso`
+*POST* `v3/auth/user-sessions/sso`
 
 ###
 
