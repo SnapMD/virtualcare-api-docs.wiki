@@ -123,5 +123,14 @@
                     <p>Dismissed consultation</p>
                 </td>
             </tr>
+            <tr>
+                <td class="enum-name"><b>ProviderDNA</b></td>
+                <td class="enum-value">
+                    <p>199</p>
+                </td>
+                <td class="enum-description">
+                    <p>Provider did not attend consultation</p>
+                </td>
+            </tr>
     </tbody>
 </table>
