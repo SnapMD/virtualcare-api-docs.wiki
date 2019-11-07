@@ -32,6 +32,10 @@ content.Headers.Add("timestamp", currentTime.ToString());`
 
 Once you receive the callback you can validate the request like the following
 ```
+// req: full payload content
+var req = Request.Content.ReadAsStringAsync().Result;
+// ...
+
 var hash1 = Request.Headers.GetValues("client-hash").FirstOrDefault();
 var timeStamp = Request.Headers.GetValues("timestamp").FirstOrDefault();
 
