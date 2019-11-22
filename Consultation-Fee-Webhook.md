@@ -42,6 +42,24 @@ _Request body of the received callback as HTTPPOST_ request callback content
 }
 ```
 
+Another example (Admin Appointment)
+```
+{
+  "PatientId": 508,
+  "ServiceTypeId": 234,
+  "ServiceDescription": "Admin Scheduled",
+  "ConsultationLength": 15,
+  "AppointmentTypeCode": 1,
+  "ServiceKindCode": null,
+  "UserEventTypeCode": 5,
+  "EventName": "ConsultationOption.Fee",
+  "EventTime": "2019-11-22T18:52:44.89845Z",
+  "HospitalId": 126,
+  "ActingUserId": 31630,
+  "EventId": "38f419e4-0178-4491-9f70-dbfa40d2dfb6"
+}
+```
+
 The same hash mechanism used for preparing the request should be used for the response of the webhook.
 
 _Sample response of callback_
