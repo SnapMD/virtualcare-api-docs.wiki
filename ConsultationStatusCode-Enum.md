@@ -129,7 +129,7 @@
                     <p>198</p>
                 </td>
                 <td class="enum-description">
-                    <p>Consultation marked as Unresolved (needs to be resolved by provider or admin)</p>
+                    <p>Consultation marked as Unresolved <br />(needs to be resolved by provider or admin)</p>
                 </td>
             </tr>
             <tr>
