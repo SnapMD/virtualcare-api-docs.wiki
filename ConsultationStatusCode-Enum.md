@@ -124,6 +124,15 @@
                 </td>
             </tr>
             <tr>
+                <td class="enum-name"><b>Unresolved</b></td>
+                <td class="enum-value">
+                    <p>198</p>
+                </td>
+                <td class="enum-description">
+                    <p>Consultation marked as Unresolved (needs to be resolved by provider or admin)</p>
+                </td>
+            </tr>
+            <tr>
                 <td class="enum-name"><b>ProviderDNA</b></td>
                 <td class="enum-value">
                     <p>199</p>
