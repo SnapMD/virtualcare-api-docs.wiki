@@ -11,7 +11,7 @@ We have added an Event Notification feature.  When a user event occurs, we do a 
 #### Appointment Events (EventName, Array):
 1. Appointment.Created
 2. Appointment.Updated
-3. Appointment.Created
+3. Appointment.Cancelled
 
 #### PatientProfile Events (EventName, Array):
 1. PatientProfile.Created
