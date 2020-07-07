@@ -56,6 +56,8 @@ New appointment details are sent to API as JSON object in request body.
 
 </table>
 
+#### CodeSet for concerns `GET api/v2/codesets?hospitalId={hospitalId}&fields=consultprimaryconcerns%2Cconsultsecondaryconcerns`
+
 ### Result
 
 Result is new appointment details (`AppointmentResponse`) or HTTP code 400 with detailed message in the body.
