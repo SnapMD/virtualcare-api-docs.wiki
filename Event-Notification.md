@@ -24,6 +24,25 @@ Secret is mandatory field. When we do a callback we provide a hash value of {sec
 
 We add the following two headers in request
 
+##### hash process
+```
+        /// <summary>
+        /// String sha256 hash.
+        /// </summary>
+        /// <param name="value">The value to hashed.</param>
+        /// <returns>base64 string</returns>
+        public static string SHA256Hash(this string value)
+        {
+            using (SHA256 hash = SHA256.Create())
+            {
+                byte[] result = hash.ComputeHash(Encoding.UTF8.GetBytes(value));
+
+                return Convert.ToBase64String(result);
+            }
+        }
+
+```
+
 ```
 var hash = $"{subscriber.Secret}{body}{currentTime}".SHA256Hash();`
 content.Headers.Add("client-hash", hash);`
