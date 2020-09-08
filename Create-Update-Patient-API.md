@@ -98,34 +98,34 @@ Authorization:Bearer token_from_token_api
 &nbsp;&nbsp;&nbsp;_patientId is from previous step_<br/>
 &nbsp;&nbsp;&nbsp;_some fields such as heightUnit and weightUnit are using codes from Step 2_<br/>
 &nbsp;&nbsp;&nbsp;body:<br/>
-```
+```json
 {
-"emailAddress": "jdoe+001@example.com",
-"patientProfileData": {
-"patientId": 7413,
-"patientName": "John",
-"lastName": "Doe",
-"dob": "1990-1-1",
-"eyeColor": 2199,
-"gender": "M",
-"ethnicity": 2205,
-"hairColor": 2233,
-"homePhone": "",
-"mobilePhone": "+1213-555-1212",
-"address": "1234 main street, Los Angeles, CA 90015",
-"height": "5|2",
-"weight": 90,
-"heightUnit": 3615,
-"weightUnit": 3613,
-"organizationId": null,
-"locationId": null,
-"identifiers": []
-},
-"timeZoneId": 83,
-"patientMedicalHistoryData": {
-"patientId": 7413,
-"medicalCondition1": 2212,
-"takingMedication1": 2225
-}
+ "emailAddress": "jdoe+001@example.com",
+ "patientProfileData": {
+  "patientId": 7413,
+  "patientName": "John",
+  "lastName": "Doe",
+  "dob": "1990-1-1",
+  "eyeColor": 2199,
+  "gender": "M",
+  "ethnicity": 2205,
+  "hairColor": 2233,
+  "homePhone": "",
+  "mobilePhone": "+1213-555-1212",
+  "address": "1234 main street, Los Angeles, CA 90015",
+  "height": "5|2",
+  "weight": 90,
+  "heightUnit": 3615,
+  "weightUnit": 3613,
+  "organizationId": null,
+  "locationId": null,
+  "identifiers": []
+ },
+ "timeZoneId": 83,
+ "patientMedicalHistoryData": {
+  "patientId": 7413,
+  "medicalCondition1": 2212,
+  "takingMedication1": 2225
+ }
 }
 ```
