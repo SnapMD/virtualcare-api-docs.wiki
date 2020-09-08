@@ -117,6 +117,8 @@ Authorization:Bearer token_from_token_api
 "weight": 90,
 "heightUnit": 3615,
 "weightUnit": 3613,
+"organizationId": null,
+"locationId": null,
 "identifiers": []
 },
 "timeZoneId": 83,
