@@ -38,6 +38,7 @@ Returns an appointment by appointmentId.
 `PUT v3/patients/appointments/{appointmentId:guid}`
 
 Creates (POST) new or updates (PUT) existing appointment.
+[Appointment creation / update request model](https://snap.sandbox.connectedcare.md/api/Help/ResourceModel?modelName=AppointmentApiRequest)
 
 ------------
 
