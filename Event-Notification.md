@@ -16,6 +16,7 @@ We have added an Event Notification feature.  When a user event occurs, we do a 
 #### PatientProfile Events (EventName, Array):
 1. PatientProfile.Created
 2. PatientProfile.Completed
+3. PatientProfile.Updated
 ---
 Provide secret and callback url in the Help Desk 
 ![Secret-Callback.png](Secret-Callback.png)
