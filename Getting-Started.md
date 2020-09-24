@@ -8,7 +8,7 @@ Both the developerId and apiKey are required for all API requests. Most of these
 
 Both Authentication and Single-Sign On (SSO) require access tokens, either generated with a username/password, or, for SSO, a JWT token that is generated through your client backend. 
 
-  * Use __*GET* v2/account/token__ to get an access token for the system.
+  * Use __[POST v3/auth/user-sessions](V3-API-User-Sessions)__ to get an access token for the system.
 
 Both users and co-users require validated tokens to access the system. 
 
