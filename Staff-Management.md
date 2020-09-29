@@ -83,10 +83,7 @@ Payload:
 	"doctorProfileDetails": {
 		"dob": "1990-01-01",
 		"practicingSinceYear": 2010,
-		"department": "",
-		"serviceOrganizations":[
-			{"id":14,"locations":[{"id":40}]}
-		]
+		"department": ""
 	},
 	"roles":[{"description":"Patient Presenter"}],
 	"tags":""
