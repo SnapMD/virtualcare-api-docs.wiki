@@ -2,9 +2,9 @@
 
 ```
 GET https://{host}/api/v3.1/admin/visits?{parameters}
-GET https://{host}/api/v3.1/admin/clinicians?{parameters}
-GET https://{host}/api/v3.1/admin/patients?{parameters}
-GET https://{host}/api/v3.1/admin/caregivers?{parameters}
+GET https://{host}/api/v3.1/clinicians/visits?{parameters}
+GET https://{host}/api/v3.1/patients/visits?{parameters}
+GET https://{host}/api/v3.1/caregivers/visits?{parameters}
 ```
 
 ## Summary
