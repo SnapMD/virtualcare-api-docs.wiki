@@ -1,4 +1,5 @@
 # Patient Group API Request / Response Structures
+Depending of the API method, only a part of field set can be used.
 ---
 ## PatientsGroupRequest
 |Name|Description|Type|Additional information|
