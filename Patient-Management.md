@@ -321,6 +321,30 @@ Response Code (Success): 204 No Content
 
 No content is returned from this call, just the status code.
 
+## <a name="cancelAppointments"></a>Cancel all patient's future appointments
+If you need to cancel all patient's future appointments in the VCM system, [instead of only one](https://github.com/SnapMD/virtualcare-api-docs/wiki/V3-API-Delete-Appointment) you can use this endpoint. Note that the corresponding notifications will be sent to the involved persons.
+
+To use this endpoint, make a delete request to `v2/admin/patients/ID/appointments` where ID is the patient ID for the user. You can find the patient ID by requesting the details for the patient's e-mail address.
+
+If the call is successful, a 200 status code will be returned with no response body. If the ID passed does not exist in the system or doesn't belong to the caller's hospital, a 400 will be returned. This endpoint is intended for use only by hospital staff, if not, a 401 status code will be returned.
+
+### Example:
+
+The following example shows us canceling all future appointments for the patient with ID 3338.
+
+#### Request
+**DELETE** `https://sandbox.connectedcare.md/api/v2/admin/patients/3338/appointments`
+
+Headers Sent:
+* X-Developer-Id: ****
+* Authorization: Bearer ****
+* X-Api-Key: ****
+
+#### Response
+Response Code (Success): 200 OK
+
+No content is returned from this call, just the status code.
+
 ## Creating a Dependent Patient
 You can create a dependent of given patientId with the following call.
 
