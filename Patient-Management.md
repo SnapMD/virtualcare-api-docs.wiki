@@ -322,7 +322,7 @@ Response Code (Success): 204 No Content
 No content is returned from this call, just the status code.
 
 ## <a name="cancelAppointments"></a>Cancel all patient's future appointments
-If you need to cancel all patient's future appointments in the VCM system, [instead of only one](https://github.com/SnapMD/virtualcare-api-docs/wiki/V3-API-Delete-Appointment) you can use this endpoint. Note that the corresponding notifications will be sent to the involved persons.
+If you need to cancel all patient's future appointments in the VCM system, [instead of only one](https://github.com/SnapMD/virtualcare-api-docs/wiki/V3-API-Delete-Appointment), you can use this endpoint. Note that the corresponding notifications will be sent to the involved persons.
 
 To use this endpoint, make a delete request to `v2/admin/patients/ID/appointments` where ID is the patient ID for the user. You can find the patient ID by requesting the details for the patient's e-mail address.
 
